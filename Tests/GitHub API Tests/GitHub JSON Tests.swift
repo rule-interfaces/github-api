@@ -24,22 +24,24 @@ enum `GitHub JSON Tests` {
         #expect(describes(coder.shape, try JSON.parse(text)), "the shape does not describe \(text)")
     }
 
-    static func describes(_ shape: JSON.Shape, _ value: JSON) -> Bool {
+    static func describes(_ shape: JSON.Shape, _ value: JSON, names: [String: JSON.Shape] = [:]) -> Bool {
         switch shape {
+        case .named(let name, let inner): describes(inner, value, names: names.merging([name: inner]) { $1 })
+        case .reference(let name): names[name].map { describes($0, value, names: names) } ?? false
         case .any: true
         case .string: value.isString
         case .boolean: value.isBool
         case .integer, .number: value.isNumber
-        case .array(let element): value.array?.allSatisfy { describes(element, $0) } ?? false
-        case .dictionary(let element): value.object?.allSatisfy { describes(element, $0.value) } ?? false
+        case .array(let element): value.array?.allSatisfy { describes(element, $0, names: names) } ?? false
+        case .dictionary(let element): value.object?.allSatisfy { describes(element, $0.value, names: names) } ?? false
 
         case .object(let members):
             value.object.map { object in
-                object.allSatisfy { entry in members.contains { $0.key == entry.key && describes($0.shape, entry.value) } }
+                object.allSatisfy { entry in members.contains { $0.key == entry.key && describes($0.shape, entry.value, names: names) } }
                     && members.allSatisfy { member in !member.isRequired || object.contains { $0.key == member.key } }
             } ?? false
 
-        case .optional(let wrapped): value.isNull || describes(wrapped, value)
+        case .optional(let wrapped): value.isNull || describes(wrapped, value, names: names)
         case .choice(let values): value.isString && values.contains(String(value))
         }
     }

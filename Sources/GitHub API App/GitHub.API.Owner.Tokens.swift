@@ -7,8 +7,6 @@
 
     extension GitHub.API.Owner {
         public struct Tokens: Sendable {
-            public typealias Login = GitHub.API.Owner.Login
-
             public let owners: [Login]
             public let installed: [Login]
             let control: Login
@@ -46,6 +44,8 @@
     }
 
     extension GitHub.API.Owner.Tokens {
+        public typealias Login = GitHub.API.Owner.Login
+
         public func variable(_ owner: Login) -> String {
             Self.variable(owner, prefix: prefix)
         }
