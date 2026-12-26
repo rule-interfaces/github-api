@@ -16,17 +16,6 @@ struct `GitHub.API.Webhook Tests` {
         #expect(!GitHub.API.Webhook.Signature.verifies("sha256=zzzz", body: body, secret: "Jefe"))
     }
 
-    @Test
-    func `Project Addition and Workflow.Run.Job id construct cleanly`() {
-        let add = GitHub.API.Project.Addition(project: "PVT_1", content: "I_1")
-        #expect(add.project == "PVT_1")
-        #expect(GitHub.API.Project.Addition.mutation.contains("addProjectV2ItemById"))
-
-        let job = GitHub.API.Workflow.Run.Job(id: 42, name: "build")
-        #expect(job.id == 42)
-        #expect(job.name == "build")
-    }
-
     static func run(repository: String = "octo/widgets", head: String = "0123456789abcdef0123456789abcdef01234567", id: String = "42") -> [UInt8] {
         Array(
             """
@@ -151,12 +140,12 @@ struct `GitHub.API.Webhook Tests` {
             "error: Build failed",
             "ok",
         ].joined(separator: "\n")
-        let failure = try #require(GitHub.API.Workflow.Run.Job.Log.Failure(log: log))
+        let failure = try #require(GitHub.API.Workflow.Run.Log.Failure(log: log))
         #expect(failure.text == "cannot find 'x' in scope")
         #expect(failure.excerpt == ["/src/A.swift:1:2: error: cannot find 'x' in scope", "Test \"adds\" recorded an issue at A.swift:3:4: Expectation failed"])
-        #expect(GitHub.API.Workflow.Run.Job.Log.Failure.reported(failure.excerpt[1][...]) == "Test \"adds\": Expectation failed")
-        #expect(GitHub.API.Workflow.Run.Job.Log.Failure(log: "all passed") == nil)
+        #expect(GitHub.API.Workflow.Run.Log.Failure.reported(failure.excerpt[1][...]) == "Test \"adds\": Expectation failed")
+        #expect(GitHub.API.Workflow.Run.Log.Failure(log: "all passed") == nil)
         let bare = #"Test "adds" recorded an issue at A.swift:3"#
-        #expect(GitHub.API.Workflow.Run.Job.Log.Failure.reported(bare[...]) == #"Test "adds": A.swift:3"#)
+        #expect(GitHub.API.Workflow.Run.Log.Failure.reported(bare[...]) == #"Test "adds": A.swift:3"#)
     }
 }

@@ -4,6 +4,7 @@
     import GitHub_API
     @testable import GitHub_API_App
     import GitHub_API_HTTP_Client
+    import GitHub_API_Test_Support
     import HTTP
     import HTTP_Client
     import HTTP_Router_Interface
@@ -16,7 +17,7 @@
     @Suite struct `GitHub.API.Owner.Tokens.Asked Tests` {
         typealias Tokens = GitHub.API.Owner.Tokens
 
-        static let key = `GitHub.API.App.Tokens Tests`.pkcs1
+        static let key = `GitHub.App.Tokens Tests`.pkcs1
 
         static let reading = ["actions": "read", "contents": "read", "issues": "read", "metadata": "read"]
 
@@ -56,7 +57,7 @@
                             guard !refusing, let index = Self.owners.firstIndex(where: { path == "/orgs/\($0)/installation" }) else {
                                 return Self.answer(.notFound, #"{"message":"Not Found"}"#)
                             }
-                            return Self.answer(.ok, #"{"id":\#(index + 1)}"#)
+                            return Self.answer(.ok, GitHub.Example.text(#"{"id":\#(index + 1)}"#, of: GitHub.Installation.self))
                         }
                         if path.hasPrefix("/app/installations/") {
                             state.assertions.append(bearer)
@@ -92,8 +93,8 @@
 
         static let installed: [GitHub.API.Owner.Login] = owners.filter { $0 != "outsider" }
 
-        static func app(over github: Stand) throws -> GitHub.API.App.Tokens {
-            try GitHub.API.App.Tokens(identity: "42", key: .init(pem: key), agent: "tests", version: "2022-11-28", over: github.client)
+        static func app(over github: Stand) throws -> GitHub.App.Tokens {
+            try GitHub.App.Tokens(identity: "42", key: .init(pem: key), agent: "tests", version: "2022-11-28", over: github.client)
         }
 
         static func tokens(_ github: Stand, app: Bool = true, _ settings: [String: String] = [:]) throws -> Tokens {
@@ -103,14 +104,17 @@
             }
         }
 
-        static func api(_ tokens: Tokens, over github: Stand, deleting: Bool = false) throws -> GitHub.API {
-            let client = try GitHub.client(
+        static func client(_ tokens: Tokens, over github: Stand, deleting: Bool = false) throws -> HTTP.Client {
+            try GitHub.client(
                 token: try #require(tokens.primary),
                 agent: "tests",
                 version: "2022-11-28",
                 over: tokens.authorizing(github.client, deleting: deleting)
             )
-            return GitHub.API(over: client)
+        }
+
+        static func api(_ tokens: Tokens, over github: Stand, deleting: Bool = false) throws -> GitHub.Path {
+            GitHub.Path(GitHub.API(over: try client(tokens, over: github, deleting: deleting)))
         }
 
         static func send(
@@ -147,9 +151,9 @@
 
         @Test func `a query asks for a token that only reads, of the owner it names or else of acme`() async throws {
             let github = Stand()
-            let api = try Self.api(try Self.tokens(github), over: github)
-            _ = try? await api.owners.repositories(.init(owner: "acme-law"))
-            _ = try? await api.repositories.authors(try #require(GitHub.API.Commit.Authors(nodes: ["C_invented"])))
+            let api = GitHub.GraphQL(over: try Self.client(try Self.tokens(github), over: github))
+            _ = try? await api.repositories(.init(owner: "acme-law"))
+            _ = try? await api.authors(try #require(GitHub.GraphQL.Commit.Authors(nodes: ["C_invented"])))
             #expect(github.calls.map(\.owner) == ["acme-law", "acme"])
             #expect(github.calls.allSatisfy { $0.line == "POST /graphql" && $0.permissions == Self.reading })
         }
@@ -157,7 +161,7 @@
         @Test func `starting a workflow asks for actions, and nothing else`() async throws {
             let github = Stand()
             let api = try Self.api(try Self.tokens(github), over: github)
-            try await api.workflows.dispatch(Self.slug, workflow: .file("ci.yml"), .init(branch: "main"))
+            _ = try await api.repos(Self.slug).actions.workflow(.text("ci.yml")).dispatches(ref: "refs/heads/main")
             #expect(github.calls.map(\.permissions) == [["actions": "write"]])
             #expect(github.calls.map(\.owner) == ["acme-works"])
         }
@@ -165,14 +169,14 @@
         @Test func `starting the failed jobs of a run again asks for actions, and nothing else`() async throws {
             let github = Stand()
             let api = try Self.api(try Self.tokens(github), over: github)
-            try await api.workflows.rerun(Self.slug, run: 7)
+            try await api.repos(Self.slug).actions.run(7).rerunFailedJobs()
             #expect(github.calls == [.init(line: "POST /repos/acme-works/invented/actions/runs/7/rerun-failed-jobs", owner: "acme-works", permissions: ["actions": "write"])])
         }
 
         @Test func `adding an issue to the project asks for the organization's projects, and nothing else`() async throws {
             let github = Stand()
-            let api = try Self.api(try Self.tokens(github), over: github)
-            _ = try? await api.projects.add(.init(project: "PVT_invented", content: "I_invented"))
+            let api = GitHub.GraphQL(over: try Self.client(try Self.tokens(github), over: github))
+            _ = try? await api.add(.init(project: "PVT_invented", content: "I_invented"))
             #expect(github.calls == [.init(line: "POST /graphql", owner: "acme", permissions: ["organization_projects": "write"])])
         }
 
@@ -180,12 +184,12 @@
             let github = Stand()
             let tokens = try Self.tokens(github)
             let other = try Self.api(tokens, over: github)
-            await #expect(throws: GitHub.API.Failure.self) { try await other.branches.delete(Self.slug, name: "claude/merged") }
+            await #expect(throws: GitHub.Failure.self) { try await other.repos(Self.slug).git.refs("heads/claude/merged").delete() }
             #expect(github.calls.isEmpty)
             let pass = try Self.api(tokens, over: github, deleting: true)
-            try await pass.branches.delete(Self.slug, name: "claude/merged")
+            try await pass.repos(Self.slug).git.refs("heads/claude/merged").delete()
             #expect(github.calls.map(\.permissions) == [["contents": "write"]])
-            _ = try? await pass.branches.head(Self.slug, name: "main")
+            _ = try? await pass.repos(Self.slug).branch("main").get()
             #expect(github.calls.last?.permissions == Self.reading)
         }
 
@@ -273,8 +277,8 @@
                 let tokens = try Self.tokens(github, ["TOKEN_OUTSIDER": "own-invented"])
                 let api = try Self.api(tokens, over: github)
                 texts.append(tokens.announcement)
-                do throws(GitHub.API.Failure) {
-                    _ = try await api.repositories.metadata(Self.slug)
+                do throws(GitHub.Failure) {
+                    _ = try await api.repos(Self.slug).get()
                     Issue.record("the call was answered")
                 } catch {
                     texts += ["\(error)", String(reflecting: error)]
