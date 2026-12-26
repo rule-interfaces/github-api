@@ -71,6 +71,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-9945", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_3986", "IETF_RFC_6570", "Macros"]),
         .package(url: "https://github.com/rule-codes/keychain", branch: "main", traits: ["Process"]),
+        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: [.trait(name: "Clock", condition: .when(traits: ["App"]))]),
         .package(url: "https://github.com/rule-codes/openapi", branch: "main", traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]),
         .package(url: "https://github.com/rule-codes/operation", branch: "main", traits: [.defaults, "Walk"]),
         .package(url: "https://github.com/rule-codes/process", branch: "main", traits: [.trait(name: "IO", condition: .when(traits: ["CLI"]))]),
@@ -607,6 +608,7 @@ let package = Package(
                 .product(name: "ISO 9945 Kernel Time", package: "iso-9945", condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux], traits: ["App"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["App"])),
                 .product(name: "Keychain Process", package: "keychain", condition: .when(traits: ["App"])),
+                .product(name: "Microsoft Windows 32 Kernel Time", package: "microsoft-windows-32", condition: .when(platforms: [.windows], traits: ["App"])),
                 .product(name: "Operation Walk", package: "operation", condition: .when(traits: ["Git"])),
                 .product(name: "Time", package: "time", condition: .when(traits: ["App"])),
             ]

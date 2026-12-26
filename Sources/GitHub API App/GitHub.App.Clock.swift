@@ -2,7 +2,9 @@
     public import GitHub_API
     private import Time
 
-    #if !os(Windows)
+    #if os(Windows)
+        private import Microsoft_Windows_32_Kernel_Time
+    #else
         private import ISO_9945_Kernel_Time
     #endif
 
