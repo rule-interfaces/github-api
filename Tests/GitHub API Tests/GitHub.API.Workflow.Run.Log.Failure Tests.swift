@@ -1,6 +1,5 @@
-import Testing
-
 import GitHub_API
+import Testing
 
 @Suite struct `GitHub.API.Workflow.Run.Log.Failure Tests` {
     @Test(arguments: ["\u{1B}\\", "\u{7}"])
