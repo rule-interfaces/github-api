@@ -33,6 +33,16 @@ struct `GitHub.API.Webhook.Repository Tests` {
         #expect(GitHub.API.Webhook.Repository(Self.body(action)) == Self.event(.init(rawValue: action)))
     }
 
+    @Test func `each named action is the word GitHub writes`() {
+        let actions: [GitHub.API.Webhook.Repository.Action] = [
+            .created, .deleted, .renamed, .transferred, .archived, .unarchived, .privatized, .publicized,
+        ]
+        #expect(
+            actions.map(\.description)
+                == ["created", "deleted", "renamed", "transferred", "archived", "unarchived", "privatized", "publicized"]
+        )
+    }
+
     @Test func `the visibility and the archived state are read, and a delivery that does not say is private`() {
         #expect(GitHub.API.Webhook.Repository(Self.body("privatized", #""private":true,"visibility":"private","archived":true"#)) == Self.event(.privatized, visibility: .private, archived: true))
         #expect(GitHub.API.Webhook.Repository(Self.body("created", #""private":true,"visibility":"internal""#)) == Self.event(.created, visibility: .internal))
