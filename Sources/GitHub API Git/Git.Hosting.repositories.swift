@@ -65,7 +65,7 @@
                 }
                 for commit in list.items where count < limit {
                     commits.append(Git.Commit(commit))
-                    count += .one
+                    count = count.add.saturating(.one)
                 }
                 request = list.next(after: page)
             }
