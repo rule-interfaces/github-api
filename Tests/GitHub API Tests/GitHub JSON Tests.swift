@@ -269,11 +269,12 @@ extension `GitHub JSON Tests` {
         func `workflows keep GitHub's text`() throws {
             let job = try `GitHub JSON Tests`.fixture(
                 #"{"id":5,"name":"build","created_at":"2026-12-01T10:20:30Z","started_at":null,"completed_at":null,"#
-                    + #""conclusion":"success","runner_name":null}"#,
+                    + #""conclusion":"success","runner_name":null,"run_attempt":2}"#,
                 GitHub.API.Workflow.Run.Job.coder
             )
             #expect(job.conclusion == .success)
             #expect(job.started == nil)
+            #expect(job.attempt == 2)
             let unknown = try GitHub.API.Workflow.Run.Job.coder.parse(#"{"name":"build","started_at":"","conclusion":"stale"}"#)
             #expect(unknown.conclusion == nil)
             #expect(unknown.started == nil)

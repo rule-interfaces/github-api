@@ -132,7 +132,7 @@ extension `GitHub.Coder Tests` {
             )
             _ = try `GitHub JSON Tests`.fixture(
                 #"{"id":5,"name":"build","created_at":"2026-12-01T10:20:30Z","started_at":"2026-12-01T10:20:30Z","#
-                    + #""completed_at":"2026-12-01T10:20:30Z","conclusion":"success","runner_name":"r"}"#,
+                    + #""completed_at":"2026-12-01T10:20:30Z","conclusion":"success","runner_name":"r","run_attempt":2}"#,
                 GitHub.API.Workflow.Run.Job.coder
             )
             _ = try `GitHub JSON Tests`.fixture(

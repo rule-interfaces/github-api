@@ -18,5 +18,7 @@ extension GitHub.API.Workflow.Run {
         public let conclusion: Conclusion?
         @Default(nil)
         public let runner: String?
+        @Default(nil)
+        public let attempt: UInt64?
     }
 }

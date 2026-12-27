@@ -102,6 +102,11 @@ extension `GitHub.Part Tests` {
                 "/rule-codes/http.router/actions/runs/42/jobs?per_page=30&page=2"
             )
             try Self.trip(
+                GitHub.API.Workflow.Run.Jobs.Part(),
+                GitHub.API.Workflow.Run.Jobs(repository: Self.slug, run: .init(42), filter: .all, page: page, size: size),
+                "/rule-codes/http.router/actions/runs/42/jobs?filter=all&per_page=30&page=2"
+            )
+            try Self.trip(
                 GitHub.API.Workflow.Runs.Part(),
                 GitHub.API.Workflow.Runs(
                     repository: Self.slug,

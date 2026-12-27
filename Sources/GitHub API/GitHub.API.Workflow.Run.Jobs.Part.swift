@@ -26,19 +26,21 @@ extension GitHub.API.Workflow.Run.Jobs.Part: Coding {
             "actions/runs"
             HTTP.Segment.Value<UInt64>()
             "jobs"
+            HTTP.Query.Field<GitHub.API.Workflow.Run.Jobs.Filter>.Optional("filter")
             HTTP.Query.Field<GitHub.API.Page.Size>("per_page")
             HTTP.Query.Field<GitHub.API.Page.Number>("page")
         }
         .map(
             to: { parts in
                 GitHub.API.Workflow.Run.Jobs(
-                    repository: parts.first.first.first,
-                    run: .init(parts.first.first.second),
+                    repository: parts.first.first.first.first,
+                    run: .init(parts.first.first.first.second),
+                    filter: parts.first.first.second,
                     page: parts.second,
                     size: parts.first.second
                 )
             },
-            from: { jobs in Pair(Pair(Pair(jobs.repository, jobs.run.underlying), jobs.size), jobs.page) }
+            from: { jobs in Pair(Pair(Pair(Pair(jobs.repository, jobs.run.underlying), jobs.filter), jobs.size), jobs.page) }
         )
     }
 }
@@ -47,7 +49,7 @@ extension GitHub.API.Workflow.Run.Jobs: GitHub.API.Paged {
     public static var member: String? { "jobs" }
 
     public func page(_ number: GitHub.API.Page.Number, size: GitHub.API.Page.Size?) -> Self {
-        Self(repository: repository, run: run, page: number, size: size ?? self.size)
+        Self(repository: repository, run: run, filter: filter, page: number, size: size ?? self.size)
     }
 }
 
