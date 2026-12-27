@@ -296,6 +296,59 @@ extension `GitHub JSON Tests` {
         }
 
         @Test
+        func `the requests that shape a repository read back what they write`() throws {
+            try `GitHub JSON Tests`.trip(
+                GitHub.API.Repository.Draft(name: "anvil", description: "An anvil.", isPrivate: true, hasWiki: false, initialized: true),
+                GitHub.API.Repository.Draft.coder
+            )
+            try `GitHub JSON Tests`.trip(
+                GitHub.API.Repository.Fork(organization: .init("acme"), name: .init("anvil"), isDefaultBranchOnly: true),
+                GitHub.API.Repository.Fork.coder
+            )
+            try `GitHub JSON Tests`.trip(
+                GitHub.API.Installation.Permissions([.init(name: "contents", level: "read"), .init(name: "issues", level: "write")]),
+                GitHub.API.Installation.Permissions.coder
+            )
+            var written: [UInt8] = []
+            try GitHub.API.Installation.Permissions.coder.serialize(
+                .init([.init(name: "contents", level: "read"), .init(name: "contents", level: "write")]),
+                into: &written
+            )
+            #expect(String(decoding: written, as: UTF8.self) == #"{"permissions":{"contents":"write"}}"#)
+        }
+
+        @Test
+        func `a ruleset and a security configuration read back what they write`() throws {
+            let configuration = GitHub.API.Repository.Security.Configuration(
+                id: 1,
+                name: "rule",
+                enforcement: "enforced",
+                secretScanning: .enabled,
+                privateReporting: .unset
+            )
+            try `GitHub JSON Tests`.trip(configuration, GitHub.API.Repository.Security.Configuration.coder)
+            try `GitHub JSON Tests`.trip(
+                GitHub.API.Repository.Security.Attachment(state: .attached, configuration: configuration),
+                GitHub.API.Repository.Security.Attachment.coder
+            )
+            try `GitHub JSON Tests`.trip(
+                GitHub.API.Ruleset.Detail(id: 7, target: "branch", enforcement: "active", include: ["~ALL"], rules: [], bypass: "never"),
+                GitHub.API.Ruleset.Detail.coder
+            )
+        }
+
+        @Test
+        func `the named states of a security configuration are GitHub's words`() {
+            let states: [GitHub.API.Repository.Security.Attachment.State] = [
+                .attached, .attaching, .detached, .removed, .enforced, .failed, .updating, .removedByEnterprise,
+            ]
+            #expect(
+                states.map(\.rawValue)
+                    == ["attached", "attaching", "detached", "removed", "enforced", "failed", "updating", "removed_by_enterprise"]
+            )
+        }
+
+        @Test
         func `the GraphQL calls and OAuth keep GitHub's text`() throws {
             let item = try `GitHub JSON Tests`.fixture(
                 #"{"data":{"addProjectV2ItemById":{"item":{"id":"PVTI_1"}}}}"#,

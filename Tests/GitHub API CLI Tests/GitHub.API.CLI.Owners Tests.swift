@@ -83,6 +83,7 @@
             ["repo", "create", "globex/rocket", "--public"],
             ["repo", "fork", "https://github.com/globex/rocket"],
             ["repo", "list", "globex", "--limit", "5"],
+            ["issue", "transfer", "7", "globex/rocket"],
             ["issue", "view", "https://github.com/globex/rocket/issues/7"],
             ["issue", "comment", "https://github.com/globex/rocket/issues/7#issuecomment-1", "-b", "b"],
             ["pr", "checks", "https://github.com/globex/rocket/pull/3", "--watch"],
