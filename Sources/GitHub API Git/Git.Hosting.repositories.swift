@@ -65,7 +65,7 @@
                     page = try .init(reply.body, link: reply.headers.link)
                     for commit in page.elements where count < limit {
                         commits.append(try Git.Commit(commit))
-                        count += .one
+                        count = count.add.saturating(.one)
                     }
                 } catch {
                     throw Git.Hosting.Failure(error)
