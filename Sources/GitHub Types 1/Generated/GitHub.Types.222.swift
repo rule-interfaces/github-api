@@ -4,41 +4,79 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProtectedBranchRequiredStatusCheck: Hashable, Sendable, JSON.Coded {
-        public var contexts: [Swift.String]
-        public var checks: [GitHub.ProtectedBranchRequiredStatusCheck.Checks]
-        public var url: Swift.String?
-        public var enforcementLevel: Swift.String?
-        public var contextsUrl: Swift.String?
-        public var strict: Bool?
+    public struct PullRequestMinimal: Hashable, Sendable, JSON.Coded {
+        public var id: Int64
+        public var number: Int64
+        public var url: Swift.String
+        public var head: GitHub.PullRequestMinimal.Head
+        public var base: GitHub.PullRequestMinimal.Base
 
-        public init(
-            contexts: [Swift.String],
-            checks: [GitHub.ProtectedBranchRequiredStatusCheck.Checks],
-            url: Swift.String? = nil,
-            enforcementLevel: Swift.String? = nil,
-            contextsUrl: Swift.String? = nil,
-            strict: Bool? = nil
-        ) {
-            self.contexts = contexts
-            self.checks = checks
+        public init(id: Int64, number: Int64, url: Swift.String, head: GitHub.PullRequestMinimal.Head, base: GitHub.PullRequestMinimal.Base) {
+            self.id = id
+            self.number = number
             self.url = url
-            self.enforcementLevel = enforcementLevel
-            self.contextsUrl = contextsUrl
-            self.strict = strict
+            self.head = head
+            self.base = base
         }
     }
 }
 
-extension GitHub.ProtectedBranchRequiredStatusCheck {
+extension GitHub.PullRequestMinimal.Head {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Checks: Hashable, Sendable, JSON.Coded {
-        public var context: Swift.String
-        public var appId: Int64?
+    public struct Repo: Hashable, Sendable, JSON.Coded {
+        public var id: Int64
+        public var url: Swift.String
+        public var name: Swift.String
 
-        public init(context: Swift.String, appId: Int64? = nil) {
-            self.context = context
-            self.appId = appId
+        public init(id: Int64, url: Swift.String, name: Swift.String) {
+            self.id = id
+            self.url = url
+            self.name = name
+        }
+    }
+}
+
+extension GitHub.PullRequestMinimal.Base {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Repo: Hashable, Sendable, JSON.Coded {
+        public var id: Int64
+        public var url: Swift.String
+        public var name: Swift.String
+
+        public init(id: Int64, url: Swift.String, name: Swift.String) {
+            self.id = id
+            self.url = url
+            self.name = name
+        }
+    }
+}
+
+extension GitHub.PullRequestMinimal {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Head: Hashable, Sendable, JSON.Coded {
+        public var ref: Swift.String
+        public var sha: Swift.String
+        public var repo: GitHub.PullRequestMinimal.Head.Repo
+
+        public init(ref: Swift.String, sha: Swift.String, repo: GitHub.PullRequestMinimal.Head.Repo) {
+            self.ref = ref
+            self.sha = sha
+            self.repo = repo
+        }
+    }
+}
+
+extension GitHub.PullRequestMinimal {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Base: Hashable, Sendable, JSON.Coded {
+        public var ref: Swift.String
+        public var sha: Swift.String
+        public var repo: GitHub.PullRequestMinimal.Base.Repo
+
+        public init(ref: Swift.String, sha: Swift.String, repo: GitHub.PullRequestMinimal.Base.Repo) {
+            self.ref = ref
+            self.sha = sha
+            self.repo = repo
         }
     }
 }

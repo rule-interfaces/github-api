@@ -4,25 +4,25 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleDeletion: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleDeletion.TypeValue
+    public struct RepositoryRuleCreation: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleCreation.TypeValue
 
         public init() {
-            self.type = .deletion
+            self.type = .creation
         }
 
-        private init(type: GitHub.RepositoryRuleDeletion.TypeValue) {
+        private init(type: GitHub.RepositoryRuleCreation.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension GitHub.RepositoryRuleDeletion.TypeValue {
+extension GitHub.RepositoryRuleCreation.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.RepositoryRuleDeletion {
+extension GitHub.RepositoryRuleCreation {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case deletion
+        case creation
     }
 }

@@ -5,7 +5,7 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BlockedByRemovedIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct BlockingAddedIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
@@ -15,7 +15,7 @@ extension GitHub {
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
-        public var blockedBy: GitHub.NullableIssueReference?
+        public var blocking: GitHub.NullableIssueReference?
 
         public init(
             id: Int64,
@@ -27,7 +27,7 @@ extension GitHub {
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
             performedViaGithubApp: GitHub.NullableIntegration? = nil,
-            blockedBy: GitHub.NullableIssueReference? = nil
+            blocking: GitHub.NullableIssueReference? = nil
         ) {
             self.id = id
             self.nodeId = nodeId
@@ -38,7 +38,7 @@ extension GitHub {
             self.commitId = commitId
             self.commitUrl = commitUrl
             self.performedViaGithubApp = performedViaGithubApp
-            self.blockedBy = blockedBy
+            self.blocking = blocking
         }
     }
 }

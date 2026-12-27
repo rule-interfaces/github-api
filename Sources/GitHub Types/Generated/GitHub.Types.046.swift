@@ -11,49 +11,105 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Hook: Hashable, Sendable, JSON.Coded {
-        public var type: Swift.String
+    public struct IssueComment: Hashable, Sendable, JSON.Coded {
         public var id: Int64
-        public var name: Swift.String
-        public var active: Bool
-        public var events: [Swift.String]
-        public var config: GitHub.WebhookConfig
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var nodeId: Swift.String
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var testUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var pingUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var lastResponse: GitHub.HookResponse
-        public var deliveriesUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var issueUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var body: Swift.String?
+        public var bodyText: Swift.String?
+        public var bodyHtml: Swift.String?
+        public var user: GitHub.NullableSimpleUser?
+        public var authorAssociation: GitHub.IssueComment.AuthorAssociation?
+        public var performedViaGithubApp: GitHub.NullableIntegration?
+        public var reactions: GitHub.ReactionRollup?
+        public var pin: GitHub.NullablePinnedIssueComment?
+        public var minimized: GitHub.NullableIssueCommentMinimized?
 
         public init(
-            type: Swift.String,
             id: Int64,
-            name: Swift.String,
-            active: Bool,
-            events: [Swift.String],
-            config: GitHub.WebhookConfig,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            nodeId: Swift.String,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            testUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            pingUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            lastResponse: GitHub.HookResponse,
-            deliveriesUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil
+            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            issueUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            body: Swift.String? = nil,
+            bodyText: Swift.String? = nil,
+            bodyHtml: Swift.String? = nil,
+            user: GitHub.NullableSimpleUser? = nil,
+            authorAssociation: GitHub.IssueComment.AuthorAssociation? = nil,
+            performedViaGithubApp: GitHub.NullableIntegration? = nil,
+            reactions: GitHub.ReactionRollup? = nil,
+            pin: GitHub.NullablePinnedIssueComment? = nil,
+            minimized: GitHub.NullableIssueCommentMinimized? = nil
         ) {
-            self.type = type
             self.id = id
-            self.name = name
-            self.active = active
-            self.events = events
-            self.config = config
-            self.updatedAt = updatedAt
-            self.createdAt = createdAt
+            self.nodeId = nodeId
             self.url = url
-            self.testUrl = testUrl
-            self.pingUrl = pingUrl
-            self.lastResponse = lastResponse
-            self.deliveriesUrl = deliveriesUrl
+            self.htmlUrl = htmlUrl
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.issueUrl = issueUrl
+            self.body = body
+            self.bodyText = bodyText
+            self.bodyHtml = bodyHtml
+            self.user = user
+            self.authorAssociation = authorAssociation
+            self.performedViaGithubApp = performedViaGithubApp
+            self.reactions = reactions
+            self.pin = pin
+            self.minimized = minimized
         }
+    }
+}
+
+extension GitHub.IssueComment.AuthorAssociation {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "COLLABORATOR": .collaborator
+            case "CONTRIBUTOR": .contributor
+            case "FIRST_TIMER": .firstTimer
+            case "FIRST_TIME_CONTRIBUTOR": .firstTimeContributor
+            case "MANNEQUIN": .mannequin
+            case "MEMBER": .member
+            case "NONE": .none
+            case "OWNER": .owner
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .collaborator: "COLLABORATOR"
+        case .contributor: "CONTRIBUTOR"
+        case .firstTimer: "FIRST_TIMER"
+        case .firstTimeContributor: "FIRST_TIME_CONTRIBUTOR"
+        case .mannequin: "MANNEQUIN"
+        case .member: "MEMBER"
+        case .none: "NONE"
+        case .owner: "OWNER"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.IssueComment {
+    public enum AuthorAssociation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case collaborator
+        case contributor
+        case firstTimer
+        case firstTimeContributor
+        case mannequin
+        case member
+        case none
+        case owner
+        case other(Swift.String)
     }
 }

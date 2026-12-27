@@ -4,57 +4,63 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecretScanningPatternOverride: Hashable, Sendable, JSON.Coded {
-        public var tokenType: Swift.String?
-        public var customPatternVersion: Swift.String?
-        public var slug: Swift.String?
-        public var displayName: Swift.String?
-        public var alertTotal: Int64?
-        public var alertTotalPercentage: Int64?
-        public var falsePositives: Int64?
-        public var falsePositiveRate: Int64?
-        public var bypassRate: Int64?
-        public var defaultSetting: GitHub.SecretScanningPatternOverride.DefaultSetting?
-        public var enterpriseSetting: GitHub.SecretScanningPatternOverride.EnterpriseSetting?
-        public var setting: GitHub.SecretScanningPatternOverride.Setting?
+    public struct RepositoryAdvisoryCredit: Hashable, Sendable, JSON.Coded {
+        public var user: GitHub.SimpleUser
+        public var type: GitHub.RepositoryAdvisoryCredit.TypeValue
+        public var state: GitHub.RepositoryAdvisoryCredit.State
 
-        public init(
-            tokenType: Swift.String? = nil,
-            customPatternVersion: Swift.String? = nil,
-            slug: Swift.String? = nil,
-            displayName: Swift.String? = nil,
-            alertTotal: Int64? = nil,
-            alertTotalPercentage: Int64? = nil,
-            falsePositives: Int64? = nil,
-            falsePositiveRate: Int64? = nil,
-            bypassRate: Int64? = nil,
-            defaultSetting: GitHub.SecretScanningPatternOverride.DefaultSetting? = nil,
-            enterpriseSetting: GitHub.SecretScanningPatternOverride.EnterpriseSetting? = nil,
-            setting: GitHub.SecretScanningPatternOverride.Setting? = nil
-        ) {
-            self.tokenType = tokenType
-            self.customPatternVersion = customPatternVersion
-            self.slug = slug
-            self.displayName = displayName
-            self.alertTotal = alertTotal
-            self.alertTotalPercentage = alertTotalPercentage
-            self.falsePositives = falsePositives
-            self.falsePositiveRate = falsePositiveRate
-            self.bypassRate = bypassRate
-            self.defaultSetting = defaultSetting
-            self.enterpriseSetting = enterpriseSetting
-            self.setting = setting
+        public init(user: GitHub.SimpleUser, type: GitHub.RepositoryAdvisoryCredit.TypeValue, state: GitHub.RepositoryAdvisoryCredit.State) {
+            self.user = user
+            self.type = type
+            self.state = state
         }
     }
 }
 
-extension GitHub.SecretScanningPatternOverride.DefaultSetting {
+extension GitHub.RepositoryAdvisoryCredit.TypeValue {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
-            case "not-set": .notSet
-            case "disabled": .disabled
-            case "enabled": .enabled
+            case "analyst": .analyst
+            case "finder": .finder
+            case "reporter": .reporter
+            case "coordinator": .coordinator
+            case "remediation_developer": .remediationDeveloper
+            case "remediation_reviewer": .remediationReviewer
+            case "remediation_verifier": .remediationVerifier
+            case "tool": .tool
+            case "sponsor": .sponsor
+            case "other": .other
+            default: .otherValue(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .analyst: "analyst"
+        case .finder: "finder"
+        case .reporter: "reporter"
+        case .coordinator: "coordinator"
+        case .remediationDeveloper: "remediation_developer"
+        case .remediationReviewer: "remediation_reviewer"
+        case .remediationVerifier: "remediation_verifier"
+        case .tool: "tool"
+        case .sponsor: "sponsor"
+        case .other: "other"
+        case .otherValue(let value): value
+        }
+    }
+}
+
+extension GitHub.RepositoryAdvisoryCredit.State {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "accepted": .accepted
+            case "declined": .declined
+            case "pending": .pending
             default: .other(rawValue)
             }
     }
@@ -63,83 +69,35 @@ extension GitHub.SecretScanningPatternOverride.DefaultSetting {
 
     public var description: Swift.String {
         switch self {
-        case .notSet: "not-set"
-        case .disabled: "disabled"
-        case .enabled: "enabled"
+        case .accepted: "accepted"
+        case .declined: "declined"
+        case .pending: "pending"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.SecretScanningPatternOverride.EnterpriseSetting {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "not-set": .notSet
-            case "disabled": .disabled
-            case "enabled": .enabled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .notSet: "not-set"
-        case .disabled: "disabled"
-        case .enabled: "enabled"
-        case .other(let value): value
-        }
+extension GitHub.RepositoryAdvisoryCredit {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case analyst
+        case finder
+        case reporter
+        case coordinator
+        case remediationDeveloper
+        case remediationReviewer
+        case remediationVerifier
+        case tool
+        case sponsor
+        case other
+        case otherValue(Swift.String)
     }
 }
 
-extension GitHub.SecretScanningPatternOverride.Setting {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "not-set": .notSet
-            case "disabled": .disabled
-            case "enabled": .enabled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .notSet: "not-set"
-        case .disabled: "disabled"
-        case .enabled: "enabled"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GitHub.SecretScanningPatternOverride {
-    public enum DefaultSetting: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case notSet
-        case disabled
-        case enabled
-        case other(Swift.String)
-    }
-}
-
-extension GitHub.SecretScanningPatternOverride {
-    public enum EnterpriseSetting: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case notSet
-        case disabled
-        case enabled
-        case other(Swift.String)
-    }
-}
-
-extension GitHub.SecretScanningPatternOverride {
-    public enum Setting: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case notSet
-        case disabled
-        case enabled
+extension GitHub.RepositoryAdvisoryCredit {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case accepted
+        case declined
+        case pending
         case other(Swift.String)
     }
 }

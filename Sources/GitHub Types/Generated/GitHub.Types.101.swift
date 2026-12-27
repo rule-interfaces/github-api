@@ -5,14 +5,16 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TimelineLineCommentedEvent: Hashable, Sendable, JSON.Coded {
+    public struct TimelineCommitCommentedEvent: Hashable, Sendable, JSON.Coded {
         public var event: Swift.String?
         public var nodeId: Swift.String?
-        public var comments: [GitHub.PullRequestReviewComment]?
+        public var commitId: Swift.String?
+        public var comments: [GitHub.CommitComment]?
 
-        public init(event: Swift.String? = nil, nodeId: Swift.String? = nil, comments: [GitHub.PullRequestReviewComment]? = nil) {
+        public init(event: Swift.String? = nil, nodeId: Swift.String? = nil, commitId: Swift.String? = nil, comments: [GitHub.CommitComment]? = nil) {
             self.event = event
             self.nodeId = nodeId
+            self.commitId = commitId
             self.comments = comments
         }
     }

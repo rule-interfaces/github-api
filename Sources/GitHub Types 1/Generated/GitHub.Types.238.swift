@@ -4,13 +4,15 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssueEventLabel: Hashable, Sendable, JSON.Coded {
-        public var name: Swift.String?
-        public var color: Swift.String?
+    public struct HookResponse: Hashable, Sendable, JSON.Coded {
+        public var code: Int64?
+        public var status: Swift.String?
+        public var message: Swift.String?
 
-        public init(name: Swift.String? = nil, color: Swift.String? = nil) {
-            self.name = name
-            self.color = color
+        public init(code: Int64? = nil, status: Swift.String? = nil, message: Swift.String? = nil) {
+            self.code = code
+            self.status = status
+            self.message = message
         }
     }
 }

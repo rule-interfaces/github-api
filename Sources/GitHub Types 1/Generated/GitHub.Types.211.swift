@@ -4,27 +4,27 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleTagNamePattern: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleTagNamePattern.TypeValue
-        public var parameters: GitHub.RepositoryRuleTagNamePattern.Parameters?
+    public struct RepositoryRuleCommitterEmailPattern: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleCommitterEmailPattern.TypeValue
+        public var parameters: GitHub.RepositoryRuleCommitterEmailPattern.Parameters?
 
-        public init(parameters: GitHub.RepositoryRuleTagNamePattern.Parameters? = nil) {
+        public init(parameters: GitHub.RepositoryRuleCommitterEmailPattern.Parameters? = nil) {
             self.parameters = parameters
-            self.type = .tagNamePattern
+            self.type = .committerEmailPattern
         }
 
-        private init(type: GitHub.RepositoryRuleTagNamePattern.TypeValue, parameters: GitHub.RepositoryRuleTagNamePattern.Parameters?) {
+        private init(type: GitHub.RepositoryRuleCommitterEmailPattern.TypeValue, parameters: GitHub.RepositoryRuleCommitterEmailPattern.Parameters?) {
             self.type = type
             self.parameters = parameters
         }
     }
 }
 
-extension GitHub.RepositoryRuleTagNamePattern.TypeValue {
+extension GitHub.RepositoryRuleCommitterEmailPattern.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.RepositoryRuleTagNamePattern.Parameters.Operator {
+extension GitHub.RepositoryRuleCommitterEmailPattern.Parameters.Operator {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
@@ -49,7 +49,7 @@ extension GitHub.RepositoryRuleTagNamePattern.Parameters.Operator {
     }
 }
 
-extension GitHub.RepositoryRuleTagNamePattern.Parameters {
+extension GitHub.RepositoryRuleCommitterEmailPattern.Parameters {
     public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case startsWith
         case endsWith
@@ -59,21 +59,21 @@ extension GitHub.RepositoryRuleTagNamePattern.Parameters {
     }
 }
 
-extension GitHub.RepositoryRuleTagNamePattern {
+extension GitHub.RepositoryRuleCommitterEmailPattern {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case tagNamePattern = "tag_name_pattern"
+        case committerEmailPattern = "committer_email_pattern"
     }
 }
 
-extension GitHub.RepositoryRuleTagNamePattern {
+extension GitHub.RepositoryRuleCommitterEmailPattern {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Parameters: Hashable, Sendable, JSON.Coded {
-        public var `operator`: GitHub.RepositoryRuleTagNamePattern.Parameters.Operator
+        public var `operator`: GitHub.RepositoryRuleCommitterEmailPattern.Parameters.Operator
         public var pattern: Swift.String
         public var name: Swift.String?
         public var negate: Bool?
 
-        public init(operator: GitHub.RepositoryRuleTagNamePattern.Parameters.Operator, pattern: Swift.String, name: Swift.String? = nil, negate: Bool? = nil) {
+        public init(operator: GitHub.RepositoryRuleCommitterEmailPattern.Parameters.Operator, pattern: Swift.String, name: Swift.String? = nil, negate: Bool? = nil) {
             self.`operator` = `operator`
             self.pattern = pattern
             self.name = name

@@ -1,63 +1,39 @@
+public import Coder
+public import Email
+import Email_JSON
 public import GitHub
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ActionsRuleParamsActor: Hashable, Sendable, JSON.Coded {
+    public struct MarketplaceAccount: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var id: Int64
-        public var type: GitHub.ActionsRuleParamsActor.TypeValue
+        public var type: Swift.String
+        public var login: Swift.String
+        public var nodeId: Swift.String?
+        public var email: Coder::Coder.Text<Email::Email.Address>?
+        public var organizationBillingEmail: Coder::Coder.Text<Email::Email.Address>?
 
-        public init(id: Int64, type: GitHub.ActionsRuleParamsActor.TypeValue) {
+        public init(
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            id: Int64,
+            type: Swift.String,
+            login: Swift.String,
+            nodeId: Swift.String? = nil,
+            email: Coder::Coder.Text<Email::Email.Address>? = nil,
+            organizationBillingEmail: Coder::Coder.Text<Email::Email.Address>? = nil
+        ) {
+            self.url = url
             self.id = id
             self.type = type
+            self.login = login
+            self.nodeId = nodeId
+            self.email = email
+            self.organizationBillingEmail = organizationBillingEmail
         }
-    }
-}
-
-extension GitHub.ActionsRuleParamsActor.TypeValue {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "User": .user
-            case "Bot": .bot
-            case "Team": .team
-            case "BusinessTeam": .businessTeam
-            case "EnterpriseTeam": .enterpriseTeam
-            case "IntegrationInstallation": .integrationInstallation
-            case "App": .app
-            case "RepositoryRole": .repositoryRole
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .user: "User"
-        case .bot: "Bot"
-        case .team: "Team"
-        case .businessTeam: "BusinessTeam"
-        case .enterpriseTeam: "EnterpriseTeam"
-        case .integrationInstallation: "IntegrationInstallation"
-        case .app: "App"
-        case .repositoryRole: "RepositoryRole"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GitHub.ActionsRuleParamsActor {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case user
-        case bot
-        case team
-        case businessTeam
-        case enterpriseTeam
-        case integrationInstallation
-        case app
-        case repositoryRole
-        case other(Swift.String)
     }
 }

@@ -4,19 +4,13 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecretScanningPatternConfiguration: Hashable, Sendable, JSON.Coded {
-        public var patternConfigVersion: Swift.String?
-        public var providerPatternOverrides: [GitHub.SecretScanningPatternOverride]?
-        public var customPatternOverrides: [GitHub.SecretScanningPatternOverride]?
+    public struct SecretScanningCustomPatternToDelete: Hashable, Sendable, JSON.Coded {
+        public var patternId: Int64
+        public var customPatternVersion: Swift.String?
 
-        public init(
-            patternConfigVersion: Swift.String? = nil,
-            providerPatternOverrides: [GitHub.SecretScanningPatternOverride]? = nil,
-            customPatternOverrides: [GitHub.SecretScanningPatternOverride]? = nil
-        ) {
-            self.patternConfigVersion = patternConfigVersion
-            self.providerPatternOverrides = providerPatternOverrides
-            self.customPatternOverrides = customPatternOverrides
+        public init(patternId: Int64, customPatternVersion: Swift.String? = nil) {
+            self.patternId = patternId
+            self.customPatternVersion = customPatternVersion
         }
     }
 }

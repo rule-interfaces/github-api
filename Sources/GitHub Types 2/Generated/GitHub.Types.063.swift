@@ -1,47 +1,66 @@
+import Coder_Macros
 public import GitHub
 public import JSON
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReviewCustomGatesStateRequired: Hashable, Sendable, JSON.Coded {
-        public var environmentName: Swift.String
-        public var state: GitHub.ReviewCustomGatesStateRequired.State
-        public var comment: Swift.String?
+    public struct WorkflowUsage: Hashable, Sendable, JSON.Coded {
+        public var billable: GitHub.WorkflowUsage.Billable
 
-        public init(environmentName: Swift.String, state: GitHub.ReviewCustomGatesStateRequired.State, comment: Swift.String? = nil) {
-            self.environmentName = environmentName
-            self.state = state
-            self.comment = comment
+        public init(billable: GitHub.WorkflowUsage.Billable) {
+            self.billable = billable
         }
     }
 }
 
-extension GitHub.ReviewCustomGatesStateRequired.State {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "approved": .approved
-            case "rejected": .rejected
-            default: .other(rawValue)
-            }
-    }
+extension GitHub.WorkflowUsage.Billable {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UBUNTU: Hashable, Sendable, JSON.Coded {
+        public var totalMs: Int64?
 
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .approved: "approved"
-        case .rejected: "rejected"
-        case .other(let value): value
+        public init(totalMs: Int64? = nil) {
+            self.totalMs = totalMs
         }
     }
 }
 
-extension GitHub.ReviewCustomGatesStateRequired {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case approved
-        case rejected
-        case other(Swift.String)
+extension GitHub.WorkflowUsage.Billable {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MACOS: Hashable, Sendable, JSON.Coded {
+        public var totalMs: Int64?
+
+        public init(totalMs: Int64? = nil) {
+            self.totalMs = totalMs
+        }
+    }
+}
+
+extension GitHub.WorkflowUsage.Billable {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct WINDOWS: Hashable, Sendable, JSON.Coded {
+        public var totalMs: Int64?
+
+        public init(totalMs: Int64? = nil) {
+            self.totalMs = totalMs
+        }
+    }
+}
+
+extension GitHub.WorkflowUsage {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Billable: Hashable, Sendable, JSON.Coded {
+        @Named("UBUNTU")
+        public var ubuntu: GitHub.WorkflowUsage.Billable.UBUNTU?
+        @Named("MACOS")
+        public var macos: GitHub.WorkflowUsage.Billable.MACOS?
+        @Named("WINDOWS")
+        public var windows: GitHub.WorkflowUsage.Billable.WINDOWS?
+
+        public init(ubuntu: GitHub.WorkflowUsage.Billable.UBUNTU? = nil, macos: GitHub.WorkflowUsage.Billable.MACOS? = nil, windows: GitHub.WorkflowUsage.Billable.WINDOWS? = nil) {
+            self.ubuntu = ubuntu
+            self.macos = macos
+            self.windows = windows
+        }
     }
 }

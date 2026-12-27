@@ -4,25 +4,39 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleNonFastForward: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleNonFastForward.TypeValue
+    public struct RepositoryRuleRequiredDeployments: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleRequiredDeployments.TypeValue
+        public var parameters: GitHub.RepositoryRuleRequiredDeployments.Parameters?
 
-        public init() {
-            self.type = .nonFastForward
+        public init(parameters: GitHub.RepositoryRuleRequiredDeployments.Parameters? = nil) {
+            self.parameters = parameters
+            self.type = .requiredDeployments
         }
 
-        private init(type: GitHub.RepositoryRuleNonFastForward.TypeValue) {
+        private init(type: GitHub.RepositoryRuleRequiredDeployments.TypeValue, parameters: GitHub.RepositoryRuleRequiredDeployments.Parameters?) {
             self.type = type
+            self.parameters = parameters
         }
     }
 }
 
-extension GitHub.RepositoryRuleNonFastForward.TypeValue {
+extension GitHub.RepositoryRuleRequiredDeployments.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.RepositoryRuleNonFastForward {
+extension GitHub.RepositoryRuleRequiredDeployments {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case nonFastForward = "non_fast_forward"
+        case requiredDeployments = "required_deployments"
+    }
+}
+
+extension GitHub.RepositoryRuleRequiredDeployments {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Parameters: Hashable, Sendable, JSON.Coded {
+        public var requiredDeploymentEnvironments: [Swift.String]
+
+        public init(requiredDeploymentEnvironments: [Swift.String]) {
+            self.requiredDeploymentEnvironments = requiredDeploymentEnvironments
+        }
     }
 }

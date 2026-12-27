@@ -5,7 +5,7 @@ import Form_IETF_RFC_3339
 public import Form_Macros
 public import GitHub
 public import GitHub_Types
-public import GitHub_Types_2
+public import GitHub_Types_1
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Form

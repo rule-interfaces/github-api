@@ -1,23 +1,27 @@
-public import Coder
 public import GitHub
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct KeySimple: Hashable, Sendable, JSON.Coded {
-        public var id: Int64
-        public var key: Swift.String
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var lastUsed: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct Hovercard: Hashable, Sendable, JSON.Coded {
+        public var contexts: [GitHub.Hovercard.Contexts]
 
-        public init(id: Int64, key: Swift.String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, lastUsed: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.id = id
-            self.key = key
-            self.createdAt = createdAt
-            self.lastUsed = lastUsed
+        public init(contexts: [GitHub.Hovercard.Contexts]) {
+            self.contexts = contexts
+        }
+    }
+}
+
+extension GitHub.Hovercard {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Contexts: Hashable, Sendable, JSON.Coded {
+        public var message: Swift.String
+        public var octicon: Swift.String
+
+        public init(message: Swift.String, octicon: Swift.String) {
+            self.message = message
+            self.octicon = octicon
         }
     }
 }

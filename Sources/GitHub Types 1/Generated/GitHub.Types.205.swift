@@ -4,25 +4,25 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleRequiredSignatures: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleRequiredSignatures.TypeValue
+    public struct RepositoryRuleRequiredLinearHistory: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleRequiredLinearHistory.TypeValue
 
         public init() {
-            self.type = .requiredSignatures
+            self.type = .requiredLinearHistory
         }
 
-        private init(type: GitHub.RepositoryRuleRequiredSignatures.TypeValue) {
+        private init(type: GitHub.RepositoryRuleRequiredLinearHistory.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension GitHub.RepositoryRuleRequiredSignatures.TypeValue {
+extension GitHub.RepositoryRuleRequiredLinearHistory.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.RepositoryRuleRequiredSignatures {
+extension GitHub.RepositoryRuleRequiredLinearHistory {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case requiredSignatures = "required_signatures"
+        case requiredLinearHistory = "required_linear_history"
     }
 }

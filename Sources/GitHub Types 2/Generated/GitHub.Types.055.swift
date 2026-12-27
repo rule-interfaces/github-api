@@ -7,92 +7,68 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TeamMember: Hashable, Sendable, JSON.Coded {
-        public var login: Swift.String
+    public struct TeamSimple: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
-        public var avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var membersUrl: Swift.String
+        public var name: Swift.String
+        public var permission: Swift.String
         public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var followingUrl: Swift.String
-        public var gistsUrl: Swift.String
-        public var starredUrl: Swift.String
-        public var subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var eventsUrl: Swift.String
-        public var receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var type: Swift.String
-        public var siteAdmin: Bool
-        public var name: Swift.String?
-        public var email: Swift.String?
-        public var gravatarId: Swift.String?
-        public var starredAt: Swift.String?
-        public var userViewType: Swift.String?
-        public var role: GitHub.TeamMember.Role?
-        public var inherited: Bool?
+        public var repositoriesUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var slug: Swift.String
+        public var type: GitHub.TeamSimple.TypeValue
+        public var description: Swift.String?
+        public var privacy: Swift.String?
+        public var notificationSetting: Swift.String?
+        public var ldapDn: Swift.String?
+        public var organizationId: Int64?
+        public var enterpriseId: Int64?
 
         public init(
-            login: Swift.String,
             id: Int64,
             nodeId: Swift.String,
-            avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            membersUrl: Swift.String,
+            name: Swift.String,
+            permission: Swift.String,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            followingUrl: Swift.String,
-            gistsUrl: Swift.String,
-            starredUrl: Swift.String,
-            subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            eventsUrl: Swift.String,
-            receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            type: Swift.String,
-            siteAdmin: Bool,
-            name: Swift.String? = nil,
-            email: Swift.String? = nil,
-            gravatarId: Swift.String? = nil,
-            starredAt: Swift.String? = nil,
-            userViewType: Swift.String? = nil,
-            role: GitHub.TeamMember.Role? = nil,
-            inherited: Bool? = nil
+            repositoriesUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            slug: Swift.String,
+            type: GitHub.TeamSimple.TypeValue,
+            description: Swift.String? = nil,
+            privacy: Swift.String? = nil,
+            notificationSetting: Swift.String? = nil,
+            ldapDn: Swift.String? = nil,
+            organizationId: Int64? = nil,
+            enterpriseId: Int64? = nil
         ) {
-            self.login = login
             self.id = id
             self.nodeId = nodeId
-            self.avatarUrl = avatarUrl
             self.url = url
-            self.htmlUrl = htmlUrl
-            self.followersUrl = followersUrl
-            self.followingUrl = followingUrl
-            self.gistsUrl = gistsUrl
-            self.starredUrl = starredUrl
-            self.subscriptionsUrl = subscriptionsUrl
-            self.organizationsUrl = organizationsUrl
-            self.reposUrl = reposUrl
-            self.eventsUrl = eventsUrl
-            self.receivedEventsUrl = receivedEventsUrl
-            self.type = type
-            self.siteAdmin = siteAdmin
+            self.membersUrl = membersUrl
             self.name = name
-            self.email = email
-            self.gravatarId = gravatarId
-            self.starredAt = starredAt
-            self.userViewType = userViewType
-            self.role = role
-            self.inherited = inherited
+            self.permission = permission
+            self.htmlUrl = htmlUrl
+            self.repositoriesUrl = repositoriesUrl
+            self.slug = slug
+            self.type = type
+            self.description = description
+            self.privacy = privacy
+            self.notificationSetting = notificationSetting
+            self.ldapDn = ldapDn
+            self.organizationId = organizationId
+            self.enterpriseId = enterpriseId
         }
     }
 }
 
-extension GitHub.TeamMember.Role {
+extension GitHub.TeamSimple.TypeValue {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
-            case "member": .member
-            case "maintainer": .maintainer
+            case "enterprise": .enterprise
+            case "organization": .organization
             default: .other(rawValue)
             }
     }
@@ -101,17 +77,17 @@ extension GitHub.TeamMember.Role {
 
     public var description: Swift.String {
         switch self {
-        case .member: "member"
-        case .maintainer: "maintainer"
+        case .enterprise: "enterprise"
+        case .organization: "organization"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.TeamMember {
-    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case member
-        case maintainer
+extension GitHub.TeamSimple {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enterprise
+        case organization
         case other(Swift.String)
     }
 }

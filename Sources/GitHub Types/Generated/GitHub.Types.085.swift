@@ -8,7 +8,7 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MovedColumnInProjectIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct RemovedFromProjectIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
@@ -18,7 +18,7 @@ extension GitHub {
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
-        public var projectCard: GitHub.MovedColumnInProjectIssueEvent.ProjectCard?
+        public var projectCard: GitHub.RemovedFromProjectIssueEvent.ProjectCard?
 
         public init(
             id: Int64,
@@ -30,7 +30,7 @@ extension GitHub {
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
             performedViaGithubApp: GitHub.NullableIntegration? = nil,
-            projectCard: GitHub.MovedColumnInProjectIssueEvent.ProjectCard? = nil
+            projectCard: GitHub.RemovedFromProjectIssueEvent.ProjectCard? = nil
         ) {
             self.id = id
             self.nodeId = nodeId
@@ -46,7 +46,7 @@ extension GitHub {
     }
 }
 
-extension GitHub.MovedColumnInProjectIssueEvent {
+extension GitHub.RemovedFromProjectIssueEvent {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ProjectCard: Hashable, Sendable, JSON.Coded {
         public var id: Int64

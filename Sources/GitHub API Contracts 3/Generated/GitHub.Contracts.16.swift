@@ -1,6 +1,6 @@
 public import GitHub
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON

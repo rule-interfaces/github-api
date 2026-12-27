@@ -1,5 +1,4 @@
 public import Coder
-import Coder_Macros
 public import GitHub
 public import IETF_RFC_3986
 public import JSON
@@ -8,42 +7,76 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReactionRollup: Hashable, Sendable, JSON.Coded {
+    public struct NullableSimpleUser: Hashable, Sendable, JSON.Coded {
+        public var login: Swift.String
+        public var id: Int64
+        public var nodeId: Swift.String
+        public var avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var totalCount: Int64
-        @Named("+1")
-        public var plusOne: Int64
-        @Named("-1")
-        public var minusOne: Int64
-        public var laugh: Int64
-        public var confused: Int64
-        public var heart: Int64
-        public var hooray: Int64
-        public var eyes: Int64
-        public var rocket: Int64
+        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var followingUrl: Swift.String
+        public var gistsUrl: Swift.String
+        public var starredUrl: Swift.String
+        public var subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var eventsUrl: Swift.String
+        public var receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var type: Swift.String
+        public var siteAdmin: Bool
+        public var name: Swift.String?
+        public var email: Swift.String?
+        public var gravatarId: Swift.String?
+        public var starredAt: Swift.String?
+        public var userViewType: Swift.String?
 
         public init(
+            login: Swift.String,
+            id: Int64,
+            nodeId: Swift.String,
+            avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            totalCount: Int64,
-            plusOne: Int64,
-            minusOne: Int64,
-            laugh: Int64,
-            confused: Int64,
-            heart: Int64,
-            hooray: Int64,
-            eyes: Int64,
-            rocket: Int64
+            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            followingUrl: Swift.String,
+            gistsUrl: Swift.String,
+            starredUrl: Swift.String,
+            subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            eventsUrl: Swift.String,
+            receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            type: Swift.String,
+            siteAdmin: Bool,
+            name: Swift.String? = nil,
+            email: Swift.String? = nil,
+            gravatarId: Swift.String? = nil,
+            starredAt: Swift.String? = nil,
+            userViewType: Swift.String? = nil
         ) {
+            self.login = login
+            self.id = id
+            self.nodeId = nodeId
+            self.avatarUrl = avatarUrl
             self.url = url
-            self.totalCount = totalCount
-            self.plusOne = plusOne
-            self.minusOne = minusOne
-            self.laugh = laugh
-            self.confused = confused
-            self.heart = heart
-            self.hooray = hooray
-            self.eyes = eyes
-            self.rocket = rocket
+            self.htmlUrl = htmlUrl
+            self.followersUrl = followersUrl
+            self.followingUrl = followingUrl
+            self.gistsUrl = gistsUrl
+            self.starredUrl = starredUrl
+            self.subscriptionsUrl = subscriptionsUrl
+            self.organizationsUrl = organizationsUrl
+            self.reposUrl = reposUrl
+            self.eventsUrl = eventsUrl
+            self.receivedEventsUrl = receivedEventsUrl
+            self.type = type
+            self.siteAdmin = siteAdmin
+            self.name = name
+            self.email = email
+            self.gravatarId = gravatarId
+            self.starredAt = starredAt
+            self.userViewType = userViewType
         }
     }
 }

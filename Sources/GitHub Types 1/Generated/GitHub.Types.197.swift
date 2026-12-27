@@ -4,43 +4,28 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProjectsV2SingleSelectOptions: Hashable, Sendable, JSON.Coded {
-        public var id: Swift.String
-        public var name: GitHub.ProjectsV2SingleSelectOptions.Name
-        public var description: GitHub.ProjectsV2SingleSelectOptions.Description
-        public var color: Swift.String
+    public struct CopilotOrganizationSeatBreakdown: Hashable, Sendable, JSON.Coded {
+        public var total: Int64?
+        public var addedThisCycle: Int64?
+        public var pendingCancellation: Int64?
+        public var pendingInvitation: Int64?
+        public var activeThisCycle: Int64?
+        public var inactiveThisCycle: Int64?
 
-        public init(id: Swift.String, name: GitHub.ProjectsV2SingleSelectOptions.Name, description: GitHub.ProjectsV2SingleSelectOptions.Description, color: Swift.String) {
-            self.id = id
-            self.name = name
-            self.description = description
-            self.color = color
-        }
-    }
-}
-
-extension GitHub.ProjectsV2SingleSelectOptions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Name: Hashable, Sendable, JSON.Coded {
-        public var raw: Swift.String
-        public var html: Swift.String
-
-        public init(raw: Swift.String, html: Swift.String) {
-            self.raw = raw
-            self.html = html
-        }
-    }
-}
-
-extension GitHub.ProjectsV2SingleSelectOptions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Description: Hashable, Sendable, JSON.Coded {
-        public var raw: Swift.String
-        public var html: Swift.String
-
-        public init(raw: Swift.String, html: Swift.String) {
-            self.raw = raw
-            self.html = html
+        public init(
+            total: Int64? = nil,
+            addedThisCycle: Int64? = nil,
+            pendingCancellation: Int64? = nil,
+            pendingInvitation: Int64? = nil,
+            activeThisCycle: Int64? = nil,
+            inactiveThisCycle: Int64? = nil
+        ) {
+            self.total = total
+            self.addedThisCycle = addedThisCycle
+            self.pendingCancellation = pendingCancellation
+            self.pendingInvitation = pendingInvitation
+            self.activeThisCycle = activeThisCycle
+            self.inactiveThisCycle = inactiveThisCycle
         }
     }
 }

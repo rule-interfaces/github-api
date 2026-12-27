@@ -1,65 +1,34 @@
+public import Coder
 public import GitHub
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssueTypeWebhook: Hashable, Sendable, JSON.Coded {
+    public struct IssueEventProjectCard: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var id: Int64
-        public var name: Swift.String
-        public var color: GitHub.IssueTypeWebhook.Color?
+        public var projectUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var projectId: Int64
+        public var columnName: Swift.String
+        public var previousColumnName: Swift.String?
 
-        public init(id: Int64, name: Swift.String, color: GitHub.IssueTypeWebhook.Color? = nil) {
+        public init(
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            id: Int64,
+            projectUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            projectId: Int64,
+            columnName: Swift.String,
+            previousColumnName: Swift.String? = nil
+        ) {
+            self.url = url
             self.id = id
-            self.name = name
-            self.color = color
+            self.projectUrl = projectUrl
+            self.projectId = projectId
+            self.columnName = columnName
+            self.previousColumnName = previousColumnName
         }
-    }
-}
-
-extension GitHub.IssueTypeWebhook.Color {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "gray": .gray
-            case "blue": .blue
-            case "green": .green
-            case "yellow": .yellow
-            case "orange": .orange
-            case "red": .red
-            case "pink": .pink
-            case "purple": .purple
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .gray: "gray"
-        case .blue: "blue"
-        case .green: "green"
-        case .yellow: "yellow"
-        case .orange: "orange"
-        case .red: "red"
-        case .pink: "pink"
-        case .purple: "purple"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GitHub.IssueTypeWebhook {
-    public enum Color: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case gray
-        case blue
-        case green
-        case yellow
-        case orange
-        case red
-        case pink
-        case purple
-        case other(Swift.String)
     }
 }

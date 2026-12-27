@@ -1,42 +1,23 @@
+public import Coder
 public import GitHub
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleUpdate: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleUpdate.TypeValue
-        public var parameters: GitHub.RepositoryRuleUpdate.Parameters?
+    public struct CodeOfConductSimple: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var key: Swift.String
+        public var name: Swift.String
+        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
-        public init(parameters: GitHub.RepositoryRuleUpdate.Parameters? = nil) {
-            self.parameters = parameters
-            self.type = .update
-        }
-
-        private init(type: GitHub.RepositoryRuleUpdate.TypeValue, parameters: GitHub.RepositoryRuleUpdate.Parameters?) {
-            self.type = type
-            self.parameters = parameters
-        }
-    }
-}
-
-extension GitHub.RepositoryRuleUpdate.TypeValue {
-    public var description: Swift.String { rawValue }
-}
-
-extension GitHub.RepositoryRuleUpdate {
-    public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case update
-    }
-}
-
-extension GitHub.RepositoryRuleUpdate {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Parameters: Hashable, Sendable, JSON.Coded {
-        public var updateAllowsFetchAndMerge: Bool
-
-        public init(updateAllowsFetchAndMerge: Bool) {
-            self.updateAllowsFetchAndMerge = updateAllowsFetchAndMerge
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, key: Swift.String, name: Swift.String, htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
+            self.url = url
+            self.key = key
+            self.name = name
+            self.htmlUrl = htmlUrl
         }
     }
 }

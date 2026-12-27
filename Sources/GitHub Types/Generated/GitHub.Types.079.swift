@@ -5,14 +5,14 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DemilestonedIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct RenamedIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
         public var actor: GitHub.SimpleUser
         public var event: Swift.String
         public var createdAt: Swift.String
-        public var milestone: GitHub.DemilestonedIssueEvent.Milestone
+        public var rename: GitHub.RenamedIssueEvent.Rename
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
@@ -24,7 +24,7 @@ extension GitHub {
             actor: GitHub.SimpleUser,
             event: Swift.String,
             createdAt: Swift.String,
-            milestone: GitHub.DemilestonedIssueEvent.Milestone,
+            rename: GitHub.RenamedIssueEvent.Rename,
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
             performedViaGithubApp: GitHub.NullableIntegration? = nil
@@ -35,7 +35,7 @@ extension GitHub {
             self.actor = actor
             self.event = event
             self.createdAt = createdAt
-            self.milestone = milestone
+            self.rename = rename
             self.commitId = commitId
             self.commitUrl = commitUrl
             self.performedViaGithubApp = performedViaGithubApp
@@ -43,13 +43,15 @@ extension GitHub {
     }
 }
 
-extension GitHub.DemilestonedIssueEvent {
+extension GitHub.RenamedIssueEvent {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Milestone: Hashable, Sendable, JSON.Coded {
-        public var title: Swift.String
+    public struct Rename: Hashable, Sendable, JSON.Coded {
+        public var from: Swift.String
+        public var to: Swift.String
 
-        public init(title: Swift.String) {
-            self.title = title
+        public init(from: Swift.String, to: Swift.String) {
+            self.from = from
+            self.to = to
         }
     }
 }

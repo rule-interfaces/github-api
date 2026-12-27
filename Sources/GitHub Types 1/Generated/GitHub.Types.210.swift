@@ -4,27 +4,27 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleBranchNamePattern: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleBranchNamePattern.TypeValue
-        public var parameters: GitHub.RepositoryRuleBranchNamePattern.Parameters?
+    public struct RepositoryRuleCommitAuthorEmailPattern: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleCommitAuthorEmailPattern.TypeValue
+        public var parameters: GitHub.RepositoryRuleCommitAuthorEmailPattern.Parameters?
 
-        public init(parameters: GitHub.RepositoryRuleBranchNamePattern.Parameters? = nil) {
+        public init(parameters: GitHub.RepositoryRuleCommitAuthorEmailPattern.Parameters? = nil) {
             self.parameters = parameters
-            self.type = .branchNamePattern
+            self.type = .commitAuthorEmailPattern
         }
 
-        private init(type: GitHub.RepositoryRuleBranchNamePattern.TypeValue, parameters: GitHub.RepositoryRuleBranchNamePattern.Parameters?) {
+        private init(type: GitHub.RepositoryRuleCommitAuthorEmailPattern.TypeValue, parameters: GitHub.RepositoryRuleCommitAuthorEmailPattern.Parameters?) {
             self.type = type
             self.parameters = parameters
         }
     }
 }
 
-extension GitHub.RepositoryRuleBranchNamePattern.TypeValue {
+extension GitHub.RepositoryRuleCommitAuthorEmailPattern.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.RepositoryRuleBranchNamePattern.Parameters.Operator {
+extension GitHub.RepositoryRuleCommitAuthorEmailPattern.Parameters.Operator {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
@@ -49,7 +49,7 @@ extension GitHub.RepositoryRuleBranchNamePattern.Parameters.Operator {
     }
 }
 
-extension GitHub.RepositoryRuleBranchNamePattern.Parameters {
+extension GitHub.RepositoryRuleCommitAuthorEmailPattern.Parameters {
     public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case startsWith
         case endsWith
@@ -59,21 +59,21 @@ extension GitHub.RepositoryRuleBranchNamePattern.Parameters {
     }
 }
 
-extension GitHub.RepositoryRuleBranchNamePattern {
+extension GitHub.RepositoryRuleCommitAuthorEmailPattern {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case branchNamePattern = "branch_name_pattern"
+        case commitAuthorEmailPattern = "commit_author_email_pattern"
     }
 }
 
-extension GitHub.RepositoryRuleBranchNamePattern {
+extension GitHub.RepositoryRuleCommitAuthorEmailPattern {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Parameters: Hashable, Sendable, JSON.Coded {
-        public var `operator`: GitHub.RepositoryRuleBranchNamePattern.Parameters.Operator
+        public var `operator`: GitHub.RepositoryRuleCommitAuthorEmailPattern.Parameters.Operator
         public var pattern: Swift.String
         public var name: Swift.String?
         public var negate: Bool?
 
-        public init(operator: GitHub.RepositoryRuleBranchNamePattern.Parameters.Operator, pattern: Swift.String, name: Swift.String? = nil, negate: Bool? = nil) {
+        public init(operator: GitHub.RepositoryRuleCommitAuthorEmailPattern.Parameters.Operator, pattern: Swift.String, name: Swift.String? = nil, negate: Bool? = nil) {
             self.`operator` = `operator`
             self.pattern = pattern
             self.name = name

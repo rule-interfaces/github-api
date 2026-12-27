@@ -4,22 +4,28 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ActionsWorkflowAccessToRepository: Hashable, Sendable, JSON.Coded {
-        public var accessLevel: GitHub.ActionsWorkflowAccessToRepository.AccessLevel
+    public struct ActionsRepositoryPermissions: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool
+        public var allowedActions: GitHub.ActionsRepositoryPermissions.AllowedActions?
+        public var selectedActionsUrl: Swift.String?
+        public var shaPinningRequired: Bool?
 
-        public init(accessLevel: GitHub.ActionsWorkflowAccessToRepository.AccessLevel) {
-            self.accessLevel = accessLevel
+        public init(enabled: Bool, allowedActions: GitHub.ActionsRepositoryPermissions.AllowedActions? = nil, selectedActionsUrl: Swift.String? = nil, shaPinningRequired: Bool? = nil) {
+            self.enabled = enabled
+            self.allowedActions = allowedActions
+            self.selectedActionsUrl = selectedActionsUrl
+            self.shaPinningRequired = shaPinningRequired
         }
     }
 }
 
-extension GitHub.ActionsWorkflowAccessToRepository.AccessLevel {
+extension GitHub.ActionsRepositoryPermissions.AllowedActions {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
-            case "none": .none
-            case "user": .user
-            case "organization": .organization
+            case "all": .all
+            case "local_only": .localOnly
+            case "selected": .selected
             default: .other(rawValue)
             }
     }
@@ -28,19 +34,19 @@ extension GitHub.ActionsWorkflowAccessToRepository.AccessLevel {
 
     public var description: Swift.String {
         switch self {
-        case .none: "none"
-        case .user: "user"
-        case .organization: "organization"
+        case .all: "all"
+        case .localOnly: "local_only"
+        case .selected: "selected"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.ActionsWorkflowAccessToRepository {
-    public enum AccessLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case user
-        case organization
+extension GitHub.ActionsRepositoryPermissions {
+    public enum AllowedActions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case all
+        case localOnly
+        case selected
         case other(Swift.String)
     }
 }

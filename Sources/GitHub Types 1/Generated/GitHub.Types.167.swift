@@ -11,7 +11,7 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PublicUser: Hashable, Sendable, JSON.Coded {
+    public struct PrivateUser: Hashable, Sendable, JSON.Coded {
         public var login: Swift.String
         public var id: Int64
         public var nodeId: Swift.String
@@ -35,6 +35,12 @@ extension GitHub {
         public var following: Int64
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var privateGists: Int64
+        public var totalPrivateRepos: Int64
+        public var ownedPrivateRepos: Int64
+        public var diskUsage: Int64
+        public var collaborators: Int64
+        public var twoFactorAuthentication: Bool
         public var userViewType: Swift.String?
         public var gravatarId: Swift.String?
         public var name: Swift.String?
@@ -46,12 +52,9 @@ extension GitHub {
         public var hireable: Bool?
         public var bio: Swift.String?
         public var twitterUsername: Swift.String?
-        public var plan: GitHub.PublicUser.Plan?
-        public var privateGists: Int64?
-        public var totalPrivateRepos: Int64?
-        public var ownedPrivateRepos: Int64?
-        public var diskUsage: Int64?
-        public var collaborators: Int64?
+        public var plan: GitHub.PrivateUser.Plan?
+        public var businessPlus: Bool?
+        public var ldapDn: Swift.String?
 
         public init(
             login: Swift.String,
@@ -77,6 +80,12 @@ extension GitHub {
             following: Int64,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            privateGists: Int64,
+            totalPrivateRepos: Int64,
+            ownedPrivateRepos: Int64,
+            diskUsage: Int64,
+            collaborators: Int64,
+            twoFactorAuthentication: Bool,
             userViewType: Swift.String? = nil,
             gravatarId: Swift.String? = nil,
             name: Swift.String? = nil,
@@ -88,12 +97,9 @@ extension GitHub {
             hireable: Bool? = nil,
             bio: Swift.String? = nil,
             twitterUsername: Swift.String? = nil,
-            plan: GitHub.PublicUser.Plan? = nil,
-            privateGists: Int64? = nil,
-            totalPrivateRepos: Int64? = nil,
-            ownedPrivateRepos: Int64? = nil,
-            diskUsage: Int64? = nil,
-            collaborators: Int64? = nil
+            plan: GitHub.PrivateUser.Plan? = nil,
+            businessPlus: Bool? = nil,
+            ldapDn: Swift.String? = nil
         ) {
             self.login = login
             self.id = id
@@ -118,6 +124,12 @@ extension GitHub {
             self.following = following
             self.createdAt = createdAt
             self.updatedAt = updatedAt
+            self.privateGists = privateGists
+            self.totalPrivateRepos = totalPrivateRepos
+            self.ownedPrivateRepos = ownedPrivateRepos
+            self.diskUsage = diskUsage
+            self.collaborators = collaborators
+            self.twoFactorAuthentication = twoFactorAuthentication
             self.userViewType = userViewType
             self.gravatarId = gravatarId
             self.name = name
@@ -130,16 +142,13 @@ extension GitHub {
             self.bio = bio
             self.twitterUsername = twitterUsername
             self.plan = plan
-            self.privateGists = privateGists
-            self.totalPrivateRepos = totalPrivateRepos
-            self.ownedPrivateRepos = ownedPrivateRepos
-            self.diskUsage = diskUsage
-            self.collaborators = collaborators
+            self.businessPlus = businessPlus
+            self.ldapDn = ldapDn
         }
     }
 }
 
-extension GitHub.PublicUser {
+extension GitHub.PrivateUser {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Plan: Hashable, Sendable, JSON.Coded {
         public var collaborators: Int64

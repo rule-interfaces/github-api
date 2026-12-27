@@ -1,43 +1,32 @@
+public import Coder
 public import GitHub
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CheckAnnotation: Hashable, Sendable, JSON.Coded {
-        public var path: Swift.String
-        public var startLine: Int64
-        public var endLine: Int64
-        public var blobHref: Swift.String
-        public var startColumn: Int64?
-        public var endColumn: Int64?
-        public var annotationLevel: Swift.String?
-        public var title: Swift.String?
-        public var message: Swift.String?
-        public var rawDetails: Swift.String?
+    public struct CheckAutomatedSecurityFixes: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool
+        public var paused: Bool
 
-        public init(
-            path: Swift.String,
-            startLine: Int64,
-            endLine: Int64,
-            blobHref: Swift.String,
-            startColumn: Int64? = nil,
-            endColumn: Int64? = nil,
-            annotationLevel: Swift.String? = nil,
-            title: Swift.String? = nil,
-            message: Swift.String? = nil,
-            rawDetails: Swift.String? = nil
-        ) {
-            self.path = path
-            self.startLine = startLine
-            self.endLine = endLine
-            self.blobHref = blobHref
-            self.startColumn = startColumn
-            self.endColumn = endColumn
-            self.annotationLevel = annotationLevel
-            self.title = title
-            self.message = message
-            self.rawDetails = rawDetails
+        public init(enabled: Bool, paused: Bool) {
+            self.enabled = enabled
+            self.paused = paused
+        }
+    }
+}
+
+extension GitHub {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProtectedBranchAdminEnforced: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var enabled: Bool
+
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, enabled: Bool) {
+            self.url = url
+            self.enabled = enabled
         }
     }
 }

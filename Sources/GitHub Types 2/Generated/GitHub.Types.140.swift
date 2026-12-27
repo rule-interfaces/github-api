@@ -5,41 +5,39 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleWorkflows: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleWorkflows.TypeValue
-        public var parameters: GitHub.RepositoryRuleWorkflows.Parameters?
+    public struct RepositoryRuleCodeScanning: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleCodeScanning.TypeValue
+        public var parameters: GitHub.RepositoryRuleCodeScanning.Parameters?
 
-        public init(parameters: GitHub.RepositoryRuleWorkflows.Parameters? = nil) {
+        public init(parameters: GitHub.RepositoryRuleCodeScanning.Parameters? = nil) {
             self.parameters = parameters
-            self.type = .workflows
+            self.type = .codeScanning
         }
 
-        private init(type: GitHub.RepositoryRuleWorkflows.TypeValue, parameters: GitHub.RepositoryRuleWorkflows.Parameters?) {
+        private init(type: GitHub.RepositoryRuleCodeScanning.TypeValue, parameters: GitHub.RepositoryRuleCodeScanning.Parameters?) {
             self.type = type
             self.parameters = parameters
         }
     }
 }
 
-extension GitHub.RepositoryRuleWorkflows.TypeValue {
+extension GitHub.RepositoryRuleCodeScanning.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.RepositoryRuleWorkflows {
+extension GitHub.RepositoryRuleCodeScanning {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case workflows
+        case codeScanning = "code_scanning"
     }
 }
 
-extension GitHub.RepositoryRuleWorkflows {
+extension GitHub.RepositoryRuleCodeScanning {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Parameters: Hashable, Sendable, JSON.Coded {
-        public var workflows: [GitHub.RepositoryRuleParamsWorkflowFileReference]
-        public var doNotEnforceOnCreate: Bool?
+        public var codeScanningTools: [GitHub.RepositoryRuleParamsCodeScanningTool]
 
-        public init(workflows: [GitHub.RepositoryRuleParamsWorkflowFileReference], doNotEnforceOnCreate: Bool? = nil) {
-            self.workflows = workflows
-            self.doNotEnforceOnCreate = doNotEnforceOnCreate
+        public init(codeScanningTools: [GitHub.RepositoryRuleParamsCodeScanningTool]) {
+            self.codeScanningTools = codeScanningTools
         }
     }
 }

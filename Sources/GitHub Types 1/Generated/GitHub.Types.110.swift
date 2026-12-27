@@ -8,84 +8,99 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ContentSymlink: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.ContentSymlink.TypeValue
-        public var target: Swift.String
+    public struct ContentFile: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.ContentFile.TypeValue
+        public var encoding: Swift.String
         public var size: Int64
         public var name: Swift.String
         public var path: Swift.String
+        public var content: Swift.String
         public var sha: Swift.String
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         @Named("_links")
-        public var links: GitHub.ContentSymlink.Links
+        public var links: GitHub.ContentFile.Links
         public var gitUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var downloadUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var target: Swift.String?
+        public var submoduleGitUrl: Swift.String?
 
         public init(
-            target: Swift.String,
+            encoding: Swift.String,
             size: Int64,
             name: Swift.String,
             path: Swift.String,
+            content: Swift.String,
             sha: Swift.String,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            links: GitHub.ContentSymlink.Links,
+            links: GitHub.ContentFile.Links,
             gitUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            downloadUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil
+            downloadUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            target: Swift.String? = nil,
+            submoduleGitUrl: Swift.String? = nil
         ) {
-            self.target = target
+            self.encoding = encoding
             self.size = size
             self.name = name
             self.path = path
+            self.content = content
             self.sha = sha
             self.url = url
             self.links = links
             self.gitUrl = gitUrl
             self.htmlUrl = htmlUrl
             self.downloadUrl = downloadUrl
-            self.type = .symlink
+            self.target = target
+            self.submoduleGitUrl = submoduleGitUrl
+            self.type = .file
         }
 
         private init(
-            type: GitHub.ContentSymlink.TypeValue,
-            target: Swift.String,
+            type: GitHub.ContentFile.TypeValue,
+            encoding: Swift.String,
             size: Int64,
             name: Swift.String,
             path: Swift.String,
+            content: Swift.String,
             sha: Swift.String,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            links: GitHub.ContentSymlink.Links,
+            links: GitHub.ContentFile.Links,
             gitUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
-            downloadUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+            downloadUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
+            target: Swift.String?,
+            submoduleGitUrl: Swift.String?
         ) {
             self.type = type
-            self.target = target
+            self.encoding = encoding
             self.size = size
             self.name = name
             self.path = path
+            self.content = content
             self.sha = sha
             self.url = url
             self.links = links
             self.gitUrl = gitUrl
             self.htmlUrl = htmlUrl
             self.downloadUrl = downloadUrl
+            self.target = target
+            self.submoduleGitUrl = submoduleGitUrl
         }
     }
 }
 
-extension GitHub.ContentSymlink.TypeValue {
+extension GitHub.ContentFile.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.ContentSymlink {
+extension GitHub.ContentFile {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case symlink
+        case file
     }
 }
 
-extension GitHub.ContentSymlink {
+extension GitHub.ContentFile {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Coder::Coder.Text<IETF.RFC.`3986`.URI>

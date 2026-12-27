@@ -11,63 +11,102 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssueComment: Hashable, Sendable, JSON.Coded {
+    public struct IssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var event: Swift.String
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var issueUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var body: Swift.String?
-        public var bodyText: Swift.String?
-        public var bodyHtml: Swift.String?
-        public var user: GitHub.NullableSimpleUser?
-        public var authorAssociation: GitHub.IssueComment.AuthorAssociation?
+        public var actor: GitHub.NullableSimpleUser?
+        public var commitId: Swift.String?
+        public var commitUrl: Swift.String?
+        public var issue: GitHub.Indirect<GitHub.NullableIssue>?
+        public var label: GitHub.IssueEventLabel?
+        public var assignee: GitHub.NullableSimpleUser?
+        public var assigner: GitHub.NullableSimpleUser?
+        public var reviewRequester: GitHub.NullableSimpleUser?
+        public var requestedReviewer: GitHub.NullableSimpleUser?
+        public var requestedTeam: GitHub.Team?
+        public var dismissedReview: GitHub.IssueEventDismissedReview?
+        public var milestone: GitHub.IssueEventMilestone?
+        public var projectCard: GitHub.IssueEventProjectCard?
+        public var rename: GitHub.IssueEventRename?
+        public var issueType: GitHub.IssueTypeWebhook?
+        public var prevIssueType: GitHub.IssueTypeWebhook?
+        public var subIssue: GitHub.NullableIssueReference?
+        public var parentIssue: GitHub.NullableIssueReference?
+        public var blockedBy: GitHub.NullableIssueReference?
+        public var blocking: GitHub.NullableIssueReference?
+        public var intent: GitHub.NullableIssueEventIntent?
+        public var authorAssociation: GitHub.IssueEvent.AuthorAssociation?
+        public var lockReason: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
-        public var reactions: GitHub.ReactionRollup?
-        public var pin: GitHub.NullablePinnedIssueComment?
-        public var minimized: GitHub.NullableIssueCommentMinimized?
 
         public init(
             id: Int64,
             nodeId: Swift.String,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            event: Swift.String,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            issueUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            body: Swift.String? = nil,
-            bodyText: Swift.String? = nil,
-            bodyHtml: Swift.String? = nil,
-            user: GitHub.NullableSimpleUser? = nil,
-            authorAssociation: GitHub.IssueComment.AuthorAssociation? = nil,
-            performedViaGithubApp: GitHub.NullableIntegration? = nil,
-            reactions: GitHub.ReactionRollup? = nil,
-            pin: GitHub.NullablePinnedIssueComment? = nil,
-            minimized: GitHub.NullableIssueCommentMinimized? = nil
+            actor: GitHub.NullableSimpleUser? = nil,
+            commitId: Swift.String? = nil,
+            commitUrl: Swift.String? = nil,
+            issue: GitHub.Indirect<GitHub.NullableIssue>? = nil,
+            label: GitHub.IssueEventLabel? = nil,
+            assignee: GitHub.NullableSimpleUser? = nil,
+            assigner: GitHub.NullableSimpleUser? = nil,
+            reviewRequester: GitHub.NullableSimpleUser? = nil,
+            requestedReviewer: GitHub.NullableSimpleUser? = nil,
+            requestedTeam: GitHub.Team? = nil,
+            dismissedReview: GitHub.IssueEventDismissedReview? = nil,
+            milestone: GitHub.IssueEventMilestone? = nil,
+            projectCard: GitHub.IssueEventProjectCard? = nil,
+            rename: GitHub.IssueEventRename? = nil,
+            issueType: GitHub.IssueTypeWebhook? = nil,
+            prevIssueType: GitHub.IssueTypeWebhook? = nil,
+            subIssue: GitHub.NullableIssueReference? = nil,
+            parentIssue: GitHub.NullableIssueReference? = nil,
+            blockedBy: GitHub.NullableIssueReference? = nil,
+            blocking: GitHub.NullableIssueReference? = nil,
+            intent: GitHub.NullableIssueEventIntent? = nil,
+            authorAssociation: GitHub.IssueEvent.AuthorAssociation? = nil,
+            lockReason: Swift.String? = nil,
+            performedViaGithubApp: GitHub.NullableIntegration? = nil
         ) {
             self.id = id
             self.nodeId = nodeId
             self.url = url
-            self.htmlUrl = htmlUrl
+            self.event = event
             self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.issueUrl = issueUrl
-            self.body = body
-            self.bodyText = bodyText
-            self.bodyHtml = bodyHtml
-            self.user = user
+            self.actor = actor
+            self.commitId = commitId
+            self.commitUrl = commitUrl
+            self.issue = issue
+            self.label = label
+            self.assignee = assignee
+            self.assigner = assigner
+            self.reviewRequester = reviewRequester
+            self.requestedReviewer = requestedReviewer
+            self.requestedTeam = requestedTeam
+            self.dismissedReview = dismissedReview
+            self.milestone = milestone
+            self.projectCard = projectCard
+            self.rename = rename
+            self.issueType = issueType
+            self.prevIssueType = prevIssueType
+            self.subIssue = subIssue
+            self.parentIssue = parentIssue
+            self.blockedBy = blockedBy
+            self.blocking = blocking
+            self.intent = intent
             self.authorAssociation = authorAssociation
+            self.lockReason = lockReason
             self.performedViaGithubApp = performedViaGithubApp
-            self.reactions = reactions
-            self.pin = pin
-            self.minimized = minimized
         }
     }
 }
 
-extension GitHub.IssueComment.AuthorAssociation {
+extension GitHub.IssueEvent.AuthorAssociation {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
@@ -100,7 +139,7 @@ extension GitHub.IssueComment.AuthorAssociation {
     }
 }
 
-extension GitHub.IssueComment {
+extension GitHub.IssueEvent {
     public enum AuthorAssociation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case collaborator
         case contributor

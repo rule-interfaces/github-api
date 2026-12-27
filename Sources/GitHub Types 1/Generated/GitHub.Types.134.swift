@@ -1,199 +1,121 @@
 public import Coder
 public import GitHub
 public import IETF_RFC_3339
+public import IETF_RFC_3986
 public import JSON
 import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssueSuggestion: Hashable, Sendable, JSON.Coded {
+    public struct Label: Hashable, Sendable, JSON.Coded {
         public var id: Int64
-        public var issueId: Int64
-        public var action: GitHub.IssueSuggestion.Action
-        public var state: GitHub.IssueSuggestion.State
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var targetId: Int64?
-        public var targetValue: GitHub.IssueSuggestion.TargetValue?
-        public var rationale: Swift.String?
-        public var confidence: GitHub.IssueSuggestion.Confidence?
-        public var actorId: Int64?
-        public var issueEventId: Int64?
-        public var resolvedBy: Int64?
+        public var nodeId: Swift.String
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var name: Swift.String
+        public var color: Swift.String
+        public var `default`: Bool
+        public var description: Swift.String?
+        public var archivedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var archivedBy: GitHub.Label.ArchivedBy?
 
         public init(
             id: Int64,
-            issueId: Int64,
-            action: GitHub.IssueSuggestion.Action,
-            state: GitHub.IssueSuggestion.State,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            targetId: Int64? = nil,
-            targetValue: GitHub.IssueSuggestion.TargetValue? = nil,
-            rationale: Swift.String? = nil,
-            confidence: GitHub.IssueSuggestion.Confidence? = nil,
-            actorId: Int64? = nil,
-            issueEventId: Int64? = nil,
-            resolvedBy: Int64? = nil
+            nodeId: Swift.String,
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            name: Swift.String,
+            color: Swift.String,
+            default: Bool,
+            description: Swift.String? = nil,
+            archivedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            archivedBy: GitHub.Label.ArchivedBy? = nil
         ) {
             self.id = id
-            self.issueId = issueId
-            self.action = action
-            self.state = state
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.targetId = targetId
-            self.targetValue = targetValue
-            self.rationale = rationale
-            self.confidence = confidence
-            self.actorId = actorId
-            self.issueEventId = issueEventId
-            self.resolvedBy = resolvedBy
+            self.nodeId = nodeId
+            self.url = url
+            self.name = name
+            self.color = color
+            self.`default` = `default`
+            self.description = description
+            self.archivedAt = archivedAt
+            self.archivedBy = archivedBy
         }
     }
 }
 
-extension GitHub.IssueSuggestion.Action {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "set_type": .setType
-            case "add_label": .addLabel
-            case "add_field": .addField
-            case "add_assignee": .addAssignee
-            case "close_issue": .closeIssue
-            default: .other(rawValue)
-            }
-    }
+extension GitHub.Label {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ArchivedBy: Hashable, Sendable, JSON.Coded {
+        public var login: Swift.String
+        public var id: Int64
+        public var nodeId: Swift.String
+        public var avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var followingUrl: Swift.String
+        public var gistsUrl: Swift.String
+        public var starredUrl: Swift.String
+        public var subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var eventsUrl: Swift.String
+        public var receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var type: Swift.String
+        public var siteAdmin: Bool
+        public var name: Swift.String?
+        public var email: Swift.String?
+        public var gravatarId: Swift.String?
+        public var starredAt: Swift.String?
+        public var userViewType: Swift.String?
 
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .setType: "set_type"
-        case .addLabel: "add_label"
-        case .addField: "add_field"
-        case .addAssignee: "add_assignee"
-        case .closeIssue: "close_issue"
-        case .other(let value): value
+        public init(
+            login: Swift.String,
+            id: Int64,
+            nodeId: Swift.String,
+            avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            followingUrl: Swift.String,
+            gistsUrl: Swift.String,
+            starredUrl: Swift.String,
+            subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            eventsUrl: Swift.String,
+            receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            type: Swift.String,
+            siteAdmin: Bool,
+            name: Swift.String? = nil,
+            email: Swift.String? = nil,
+            gravatarId: Swift.String? = nil,
+            starredAt: Swift.String? = nil,
+            userViewType: Swift.String? = nil
+        ) {
+            self.login = login
+            self.id = id
+            self.nodeId = nodeId
+            self.avatarUrl = avatarUrl
+            self.url = url
+            self.htmlUrl = htmlUrl
+            self.followersUrl = followersUrl
+            self.followingUrl = followingUrl
+            self.gistsUrl = gistsUrl
+            self.starredUrl = starredUrl
+            self.subscriptionsUrl = subscriptionsUrl
+            self.organizationsUrl = organizationsUrl
+            self.reposUrl = reposUrl
+            self.eventsUrl = eventsUrl
+            self.receivedEventsUrl = receivedEventsUrl
+            self.type = type
+            self.siteAdmin = siteAdmin
+            self.name = name
+            self.email = email
+            self.gravatarId = gravatarId
+            self.starredAt = starredAt
+            self.userViewType = userViewType
         }
-    }
-}
-
-extension GitHub.IssueSuggestion.State {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "pending": .pending
-            case "applied": .applied
-            case "approved": .approved
-            case "dismissed": .dismissed
-            case "replaced": .replaced
-            case "invalidated": .invalidated
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .pending: "pending"
-        case .applied: "applied"
-        case .approved: "approved"
-        case .dismissed: "dismissed"
-        case .replaced: "replaced"
-        case .invalidated: "invalidated"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GitHub.IssueSuggestion.TargetValue {
-    public static var coder: GitHub.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try Swift.String.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(Swift.String.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try Swift.String.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .list(let value): try JSON.Array(Swift.String.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension GitHub.IssueSuggestion.Confidence {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "LOW": .low
-            case "MEDIUM": .medium
-            case "HIGH": .high
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .low: "LOW"
-        case .medium: "MEDIUM"
-        case .high: "HIGH"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GitHub.IssueSuggestion {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case setType
-        case addLabel
-        case addField
-        case addAssignee
-        case closeIssue
-        case other(Swift.String)
-    }
-}
-
-extension GitHub.IssueSuggestion {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case applied
-        case approved
-        case dismissed
-        case replaced
-        case invalidated
-        case other(Swift.String)
-    }
-}
-
-extension GitHub.IssueSuggestion {
-    public enum TargetValue: Hashable, Sendable, JSON.Coded {
-        indirect case text(Swift.String)
-        indirect case number(Double)
-        indirect case flag(Bool)
-        indirect case list([Swift.String])
-        case other(JSON)
-    }
-}
-
-extension GitHub.IssueSuggestion {
-    public enum Confidence: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case other(Swift.String)
     }
 }

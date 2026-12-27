@@ -5,7 +5,7 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TimelineConnectedEvent: Hashable, Sendable, JSON.Coded {
+    public struct TimelineDisconnectedEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String

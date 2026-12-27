@@ -7,22 +7,15 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecretScanningScan: Hashable, Sendable, JSON.Coded {
-        public var type: Swift.String?
-        public var status: Swift.String?
-        public var completedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct Traffic: Hashable, Sendable, JSON.Coded {
+        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var uniques: Int64
+        public var count: Int64
 
-        public init(
-            type: Swift.String? = nil,
-            status: Swift.String? = nil,
-            completedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-        ) {
-            self.type = type
-            self.status = status
-            self.completedAt = completedAt
-            self.startedAt = startedAt
+        public init(timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, uniques: Int64, count: Int64) {
+            self.timestamp = timestamp
+            self.uniques = uniques
+            self.count = count
         }
     }
 }

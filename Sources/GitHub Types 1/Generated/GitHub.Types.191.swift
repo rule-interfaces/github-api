@@ -4,15 +4,25 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeScanningAnalysisTool: Hashable, Sendable, JSON.Coded {
-        public var name: Swift.String?
-        public var version: Swift.String?
-        public var guid: Swift.String?
+    public struct ActionsRuleRequireLockfile: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.ActionsRuleRequireLockfile.TypeValue
 
-        public init(name: Swift.String? = nil, version: Swift.String? = nil, guid: Swift.String? = nil) {
-            self.name = name
-            self.version = version
-            self.guid = guid
+        public init() {
+            self.type = .requireLockfile
         }
+
+        private init(type: GitHub.ActionsRuleRequireLockfile.TypeValue) {
+            self.type = type
+        }
+    }
+}
+
+extension GitHub.ActionsRuleRequireLockfile.TypeValue {
+    public var description: Swift.String { rawValue }
+}
+
+extension GitHub.ActionsRuleRequireLockfile {
+    public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case requireLockfile = "require_lockfile"
     }
 }

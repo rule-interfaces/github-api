@@ -1,121 +1,136 @@
-public import Coder
 public import GitHub
-public import IETF_RFC_3339
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Label: Hashable, Sendable, JSON.Coded {
-        public var id: Int64
+    public struct IssueFieldValue: Hashable, Sendable, JSON.Coded {
+        public var issueFieldId: Int64
         public var nodeId: Swift.String
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var name: Swift.String
-        public var color: Swift.String
-        public var `default`: Bool
-        public var description: Swift.String?
-        public var archivedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var archivedBy: GitHub.Label.ArchivedBy?
+        public var dataType: GitHub.IssueFieldValue.DataType
+        public var issueFieldName: Swift.String?
+        public var value: GitHub.IssueFieldValue.Value?
+        public var singleSelectOption: GitHub.IssueFieldValue.SingleSelectOption?
+        public var multiSelectOptions: [GitHub.IssueFieldValue.MultiSelectOptions]?
 
         public init(
-            id: Int64,
+            issueFieldId: Int64,
             nodeId: Swift.String,
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            name: Swift.String,
-            color: Swift.String,
-            default: Bool,
-            description: Swift.String? = nil,
-            archivedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            archivedBy: GitHub.Label.ArchivedBy? = nil
+            dataType: GitHub.IssueFieldValue.DataType,
+            issueFieldName: Swift.String? = nil,
+            value: GitHub.IssueFieldValue.Value? = nil,
+            singleSelectOption: GitHub.IssueFieldValue.SingleSelectOption? = nil,
+            multiSelectOptions: [GitHub.IssueFieldValue.MultiSelectOptions]? = nil
         ) {
-            self.id = id
+            self.issueFieldId = issueFieldId
             self.nodeId = nodeId
-            self.url = url
-            self.name = name
-            self.color = color
-            self.`default` = `default`
-            self.description = description
-            self.archivedAt = archivedAt
-            self.archivedBy = archivedBy
+            self.dataType = dataType
+            self.issueFieldName = issueFieldName
+            self.value = value
+            self.singleSelectOption = singleSelectOption
+            self.multiSelectOptions = multiSelectOptions
         }
     }
 }
 
-extension GitHub.Label {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ArchivedBy: Hashable, Sendable, JSON.Coded {
-        public var login: Swift.String
-        public var id: Int64
-        public var nodeId: Swift.String
-        public var avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var followingUrl: Swift.String
-        public var gistsUrl: Swift.String
-        public var starredUrl: Swift.String
-        public var subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var eventsUrl: Swift.String
-        public var receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var type: Swift.String
-        public var siteAdmin: Bool
-        public var name: Swift.String?
-        public var email: Swift.String?
-        public var gravatarId: Swift.String?
-        public var starredAt: Swift.String?
-        public var userViewType: Swift.String?
+extension GitHub.IssueFieldValue.DataType {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "text": .text
+            case "single_select": .singleSelect
+            case "multi_select": .multiSelect
+            case "number": .number
+            case "date": .date
+            default: .other(rawValue)
+            }
+    }
 
-        public init(
-            login: Swift.String,
-            id: Int64,
-            nodeId: Swift.String,
-            avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            followingUrl: Swift.String,
-            gistsUrl: Swift.String,
-            starredUrl: Swift.String,
-            subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            eventsUrl: Swift.String,
-            receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            type: Swift.String,
-            siteAdmin: Bool,
-            name: Swift.String? = nil,
-            email: Swift.String? = nil,
-            gravatarId: Swift.String? = nil,
-            starredAt: Swift.String? = nil,
-            userViewType: Swift.String? = nil
-        ) {
-            self.login = login
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .text: "text"
+        case .singleSelect: "single_select"
+        case .multiSelect: "multi_select"
+        case .number: "number"
+        case .date: "date"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.IssueFieldValue.Value {
+    public static var coder: GitHub.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try Swift.String.coder.parse(json: json)) }
+                if json.isNumber {
+                    do throws(JSON.Error) {
+                        return .number(try Double.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try Swift.String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .integer(let value): try Int64.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension GitHub.IssueFieldValue {
+    public enum DataType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case text
+        case singleSelect
+        case multiSelect
+        case number
+        case date
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.IssueFieldValue {
+    public enum Value: Hashable, Sendable, JSON.Coded {
+        indirect case text(Swift.String)
+        indirect case number(Double)
+        indirect case integer(Int64)
+        case other(JSON)
+    }
+}
+
+extension GitHub.IssueFieldValue {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SingleSelectOption: Hashable, Sendable, JSON.Coded {
+        public var id: Int64
+        public var name: Swift.String
+        public var color: Swift.String
+
+        public init(id: Int64, name: Swift.String, color: Swift.String) {
             self.id = id
-            self.nodeId = nodeId
-            self.avatarUrl = avatarUrl
-            self.url = url
-            self.htmlUrl = htmlUrl
-            self.followersUrl = followersUrl
-            self.followingUrl = followingUrl
-            self.gistsUrl = gistsUrl
-            self.starredUrl = starredUrl
-            self.subscriptionsUrl = subscriptionsUrl
-            self.organizationsUrl = organizationsUrl
-            self.reposUrl = reposUrl
-            self.eventsUrl = eventsUrl
-            self.receivedEventsUrl = receivedEventsUrl
-            self.type = type
-            self.siteAdmin = siteAdmin
             self.name = name
-            self.email = email
-            self.gravatarId = gravatarId
-            self.starredAt = starredAt
-            self.userViewType = userViewType
+            self.color = color
+        }
+    }
+}
+
+extension GitHub.IssueFieldValue {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MultiSelectOptions: Hashable, Sendable, JSON.Coded {
+        public var id: Int64
+        public var name: Swift.String
+        public var color: Swift.String
+
+        public init(id: Int64, name: Swift.String, color: Swift.String) {
+            self.id = id
+            self.name = name
+            self.color = color
         }
     }
 }

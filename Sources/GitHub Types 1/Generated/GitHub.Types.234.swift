@@ -1,19 +1,21 @@
 public import Coder
 public import GitHub
-public import IETF_RFC_3986
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3986
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NullableCommunityHealthFile: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+    public struct NullableGitUser: Hashable, Sendable, JSON.Coded {
+        public var name: Swift.String?
+        public var email: Swift.String?
+        public var date: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
-            self.url = url
-            self.htmlUrl = htmlUrl
+        public init(name: Swift.String? = nil, email: Swift.String? = nil, date: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.name = name
+            self.email = email
+            self.date = date
         }
     }
 }

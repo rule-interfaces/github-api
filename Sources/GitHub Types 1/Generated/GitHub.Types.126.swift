@@ -1,43 +1,44 @@
+public import Coder
 public import GitHub
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryHashAlgorithm: Hashable, Sendable, JSON.Coded {
-        public var hashAlgorithm: GitHub.RepositoryHashAlgorithm.HashAlgorithm
+    public struct GitTree: Hashable, Sendable, JSON.Coded {
+        public var sha: Swift.String
+        public var truncated: Bool
+        public var tree: [GitHub.GitTree.Tree]
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
-        public init(hashAlgorithm: GitHub.RepositoryHashAlgorithm.HashAlgorithm) {
-            self.hashAlgorithm = hashAlgorithm
+        public init(sha: Swift.String, truncated: Bool, tree: [GitHub.GitTree.Tree], url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
+            self.sha = sha
+            self.truncated = truncated
+            self.tree = tree
+            self.url = url
         }
     }
 }
 
-extension GitHub.RepositoryHashAlgorithm.HashAlgorithm {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "sha1": .sha1
-            case "sha256": .sha256
-            default: .other(rawValue)
-            }
-    }
+extension GitHub.GitTree {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Tree: Hashable, Sendable, JSON.Coded {
+        public var path: Swift.String
+        public var mode: Swift.String
+        public var type: Swift.String
+        public var sha: Swift.String
+        public var size: Int64?
+        public var url: Swift.String?
 
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .sha1: "sha1"
-        case .sha256: "sha256"
-        case .other(let value): value
+        public init(path: Swift.String, mode: Swift.String, type: Swift.String, sha: Swift.String, size: Int64? = nil, url: Swift.String? = nil) {
+            self.path = path
+            self.mode = mode
+            self.type = type
+            self.sha = sha
+            self.size = size
+            self.url = url
         }
-    }
-}
-
-extension GitHub.RepositoryHashAlgorithm {
-    public enum HashAlgorithm: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case sha1
-        case sha256
-        case other(Swift.String)
     }
 }

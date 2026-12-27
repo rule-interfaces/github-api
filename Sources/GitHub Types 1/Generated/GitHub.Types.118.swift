@@ -1,154 +1,146 @@
-import Coder_Macros
+public import Coder
 public import GitHub
+public import IETF_RFC_3339
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DependencyGraphSpdxSbom: Hashable, Sendable, JSON.Coded {
-        public var sbom: GitHub.DependencyGraphSpdxSbom.Sbom
-
-        public init(sbom: GitHub.DependencyGraphSpdxSbom.Sbom) {
-            self.sbom = sbom
-        }
-    }
-}
-
-extension GitHub.DependencyGraphSpdxSbom.Sbom.Packages {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ExternalRefs: Hashable, Sendable, JSON.Coded {
-        @Named("referenceCategory")
-        public var referenceCategory: Swift.String
-        @Named("referenceLocator")
-        public var referenceLocator: Swift.String
-        @Named("referenceType")
-        public var referenceType: Swift.String
-
-        public init(referenceCategory: Swift.String, referenceLocator: Swift.String, referenceType: Swift.String) {
-            self.referenceCategory = referenceCategory
-            self.referenceLocator = referenceLocator
-            self.referenceType = referenceType
-        }
-    }
-}
-
-extension GitHub.DependencyGraphSpdxSbom.Sbom {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CreationInfo: Hashable, Sendable, JSON.Coded {
-        public var created: Swift.String
-        public var creators: [Swift.String]
-
-        public init(created: Swift.String, creators: [Swift.String]) {
-            self.created = created
-            self.creators = creators
-        }
-    }
-}
-
-extension GitHub.DependencyGraphSpdxSbom.Sbom {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Packages: Hashable, Sendable, JSON.Coded {
-        @Named("SPDXID")
-        public var spdxid: Swift.String?
-        public var name: Swift.String?
-        @Named("versionInfo")
-        public var versionInfo: Swift.String?
-        @Named("downloadLocation")
-        public var downloadLocation: Swift.String?
-        @Named("filesAnalyzed")
-        public var filesAnalyzed: Bool?
-        @Named("licenseConcluded")
-        public var licenseConcluded: Swift.String?
-        @Named("licenseDeclared")
-        public var licenseDeclared: Swift.String?
-        public var supplier: Swift.String?
-        @Named("copyrightText")
-        public var copyrightText: Swift.String?
-        @Named("externalRefs")
-        public var externalRefs: [GitHub.DependencyGraphSpdxSbom.Sbom.Packages.ExternalRefs]?
+    public struct DependabotUpdateJob: Hashable, Sendable, JSON.Coded {
+        public var jobId: Int64
+        public var updateConfigId: Int64
+        public var status: GitHub.DependabotUpdateJob.Status
+        public var trigger: GitHub.DependabotUpdateJob.Trigger
+        public var directories: [Swift.String]
+        public var targetBranch: Swift.String
+        public var pullRequests: [Int64]
+        public var errors: [GitHub.DependabotUpdateJob.Errors]
+        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var packageEcosystem: Swift.String?
+        public var multiEcosystemGroup: Swift.String?
 
         public init(
-            spdxid: Swift.String? = nil,
-            name: Swift.String? = nil,
-            versionInfo: Swift.String? = nil,
-            downloadLocation: Swift.String? = nil,
-            filesAnalyzed: Bool? = nil,
-            licenseConcluded: Swift.String? = nil,
-            licenseDeclared: Swift.String? = nil,
-            supplier: Swift.String? = nil,
-            copyrightText: Swift.String? = nil,
-            externalRefs: [GitHub.DependencyGraphSpdxSbom.Sbom.Packages.ExternalRefs]? = nil
+            jobId: Int64,
+            updateConfigId: Int64,
+            status: GitHub.DependabotUpdateJob.Status,
+            trigger: GitHub.DependabotUpdateJob.Trigger,
+            directories: [Swift.String],
+            targetBranch: Swift.String,
+            pullRequests: [Int64],
+            errors: [GitHub.DependabotUpdateJob.Errors],
+            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            packageEcosystem: Swift.String? = nil,
+            multiEcosystemGroup: Swift.String? = nil
         ) {
-            self.spdxid = spdxid
-            self.name = name
-            self.versionInfo = versionInfo
-            self.downloadLocation = downloadLocation
-            self.filesAnalyzed = filesAnalyzed
-            self.licenseConcluded = licenseConcluded
-            self.licenseDeclared = licenseDeclared
-            self.supplier = supplier
-            self.copyrightText = copyrightText
-            self.externalRefs = externalRefs
+            self.jobId = jobId
+            self.updateConfigId = updateConfigId
+            self.status = status
+            self.trigger = trigger
+            self.directories = directories
+            self.targetBranch = targetBranch
+            self.pullRequests = pullRequests
+            self.errors = errors
+            self.htmlUrl = htmlUrl
+            self.finishedAt = finishedAt
+            self.packageEcosystem = packageEcosystem
+            self.multiEcosystemGroup = multiEcosystemGroup
         }
     }
 }
 
-extension GitHub.DependencyGraphSpdxSbom.Sbom {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Relationships: Hashable, Sendable, JSON.Coded {
-        @Named("relationshipType")
-        public var relationshipType: Swift.String?
-        @Named("spdxElementId")
-        public var spdxElementId: Swift.String?
-        @Named("relatedSpdxElement")
-        public var relatedSpdxElement: Swift.String?
+extension GitHub.DependabotUpdateJob.Status {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "queued": .queued
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "completed_with_errors": .completedWithErrors
+            case "failed": .failed
+            case "cancelled": .cancelled
+            default: .other(rawValue)
+            }
+    }
 
-        public init(relationshipType: Swift.String? = nil, spdxElementId: Swift.String? = nil, relatedSpdxElement: Swift.String? = nil) {
-            self.relationshipType = relationshipType
-            self.spdxElementId = spdxElementId
-            self.relatedSpdxElement = relatedSpdxElement
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .queued: "queued"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .completedWithErrors: "completed_with_errors"
+        case .failed: "failed"
+        case .cancelled: "cancelled"
+        case .other(let value): value
         }
     }
 }
 
-extension GitHub.DependencyGraphSpdxSbom {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Sbom: Hashable, Sendable, JSON.Coded {
-        @Named("SPDXID")
-        public var spdxid: Swift.String
-        @Named("spdxVersion")
-        public var spdxVersion: Swift.String
-        @Named("creationInfo")
-        public var creationInfo: GitHub.DependencyGraphSpdxSbom.Sbom.CreationInfo
-        public var name: Swift.String
-        @Named("dataLicense")
-        public var dataLicense: Swift.String
-        @Named("documentNamespace")
-        public var documentNamespace: Swift.String
-        public var packages: [GitHub.DependencyGraphSpdxSbom.Sbom.Packages]
-        public var comment: Swift.String?
-        public var relationships: [GitHub.DependencyGraphSpdxSbom.Sbom.Relationships]?
+extension GitHub.DependabotUpdateJob.Trigger {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "api": .api
+            case "schedule": .schedule
+            case "button": .button
+            case "config_change": .configChange
+            case "unknown": .unknown
+            default: .other(rawValue)
+            }
+    }
 
-        public init(
-            spdxid: Swift.String,
-            spdxVersion: Swift.String,
-            creationInfo: GitHub.DependencyGraphSpdxSbom.Sbom.CreationInfo,
-            name: Swift.String,
-            dataLicense: Swift.String,
-            documentNamespace: Swift.String,
-            packages: [GitHub.DependencyGraphSpdxSbom.Sbom.Packages],
-            comment: Swift.String? = nil,
-            relationships: [GitHub.DependencyGraphSpdxSbom.Sbom.Relationships]? = nil
-        ) {
-            self.spdxid = spdxid
-            self.spdxVersion = spdxVersion
-            self.creationInfo = creationInfo
-            self.name = name
-            self.dataLicense = dataLicense
-            self.documentNamespace = documentNamespace
-            self.packages = packages
-            self.comment = comment
-            self.relationships = relationships
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .api: "api"
+        case .schedule: "schedule"
+        case .button: "button"
+        case .configChange: "config_change"
+        case .unknown: "unknown"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.DependabotUpdateJob {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case queued
+        case inProgress
+        case completed
+        case completedWithErrors
+        case failed
+        case cancelled
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.DependabotUpdateJob {
+    public enum Trigger: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case api
+        case schedule
+        case button
+        case configChange
+        case unknown
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.DependabotUpdateJob {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Errors: Hashable, Sendable, JSON.Coded {
+        public var type: Swift.String
+        public var message: Swift.String
+
+        public init(type: Swift.String, message: Swift.String) {
+            self.type = type
+            self.message = message
         }
     }
 }

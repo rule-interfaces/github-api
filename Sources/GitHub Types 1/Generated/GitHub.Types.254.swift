@@ -1,39 +1,44 @@
-public import Coder
-public import Email
-import Email_JSON
 public import GitHub
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MarketplaceAccount: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var id: Int64
-        public var type: Swift.String
-        public var login: Swift.String
-        public var nodeId: Swift.String?
-        public var email: Coder::Coder.Text<Email::Email.Address>?
-        public var organizationBillingEmail: Coder::Coder.Text<Email::Email.Address>?
+    public struct RepositoryRuleCodeCoverage: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleCodeCoverage.TypeValue
+        public var parameters: GitHub.RepositoryRuleCodeCoverage.Parameters?
 
-        public init(
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            id: Int64,
-            type: Swift.String,
-            login: Swift.String,
-            nodeId: Swift.String? = nil,
-            email: Coder::Coder.Text<Email::Email.Address>? = nil,
-            organizationBillingEmail: Coder::Coder.Text<Email::Email.Address>? = nil
-        ) {
-            self.url = url
-            self.id = id
+        public init(parameters: GitHub.RepositoryRuleCodeCoverage.Parameters? = nil) {
+            self.parameters = parameters
+            self.type = .codeCoverage
+        }
+
+        private init(type: GitHub.RepositoryRuleCodeCoverage.TypeValue, parameters: GitHub.RepositoryRuleCodeCoverage.Parameters?) {
             self.type = type
-            self.login = login
-            self.nodeId = nodeId
-            self.email = email
-            self.organizationBillingEmail = organizationBillingEmail
+            self.parameters = parameters
+        }
+    }
+}
+
+extension GitHub.RepositoryRuleCodeCoverage.TypeValue {
+    public var description: Swift.String { rawValue }
+}
+
+extension GitHub.RepositoryRuleCodeCoverage {
+    public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case codeCoverage = "code_coverage"
+    }
+}
+
+extension GitHub.RepositoryRuleCodeCoverage {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Parameters: Hashable, Sendable, JSON.Coded {
+        public var maxCoverageDrop: Double?
+        public var minimumCoverage: Double?
+
+        public init(maxCoverageDrop: Double? = nil, minimumCoverage: Double? = nil) {
+            self.maxCoverageDrop = maxCoverageDrop
+            self.minimumCoverage = minimumCoverage
         }
     }
 }

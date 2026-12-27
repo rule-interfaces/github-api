@@ -8,7 +8,7 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RemovedFromProjectIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct ConvertedNoteToIssueIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
@@ -17,8 +17,8 @@ extension GitHub {
         public var createdAt: Swift.String
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
-        public var performedViaGithubApp: GitHub.NullableIntegration?
-        public var projectCard: GitHub.RemovedFromProjectIssueEvent.ProjectCard?
+        public var performedViaGithubApp: GitHub.Integration?
+        public var projectCard: GitHub.ConvertedNoteToIssueIssueEvent.ProjectCard?
 
         public init(
             id: Int64,
@@ -29,8 +29,8 @@ extension GitHub {
             createdAt: Swift.String,
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
-            performedViaGithubApp: GitHub.NullableIntegration? = nil,
-            projectCard: GitHub.RemovedFromProjectIssueEvent.ProjectCard? = nil
+            performedViaGithubApp: GitHub.Integration? = nil,
+            projectCard: GitHub.ConvertedNoteToIssueIssueEvent.ProjectCard? = nil
         ) {
             self.id = id
             self.nodeId = nodeId
@@ -46,7 +46,7 @@ extension GitHub {
     }
 }
 
-extension GitHub.RemovedFromProjectIssueEvent {
+extension GitHub.ConvertedNoteToIssueIssueEvent {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ProjectCard: Hashable, Sendable, JSON.Coded {
         public var id: Int64

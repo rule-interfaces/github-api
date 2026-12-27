@@ -1,116 +1,224 @@
+public import Coder
 public import GitHub
 public import GitHub_Types_1
 public import GitHub_Types_2
+public import IETF_RFC_3339
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_3986
+public import JSON_Macros
 
 extension GitHub {
-    public enum RepositoryRule: Hashable, Sendable, JSON.Coded {
-        indirect case repositoryRuleCreation(GitHub.RepositoryRuleCreation)
-        indirect case repositoryRuleUpdate(GitHub.RepositoryRuleUpdate)
-        indirect case repositoryRuleDeletion(GitHub.RepositoryRuleDeletion)
-        indirect case repositoryRuleRequiredLinearHistory(GitHub.RepositoryRuleRequiredLinearHistory)
-        indirect case repositoryRuleMergeQueue(GitHub.RepositoryRuleMergeQueue)
-        indirect case repositoryRuleRequiredDeployments(GitHub.RepositoryRuleRequiredDeployments)
-        indirect case repositoryRuleRequiredSignatures(GitHub.RepositoryRuleRequiredSignatures)
-        indirect case repositoryRulePullRequest(GitHub.RepositoryRulePullRequest)
-        indirect case repositoryRuleRequiredStatusChecks(GitHub.RepositoryRuleRequiredStatusChecks)
-        indirect case repositoryRuleNonFastForward(GitHub.RepositoryRuleNonFastForward)
-        indirect case repositoryRuleCommitMessagePattern(GitHub.RepositoryRuleCommitMessagePattern)
-        indirect case repositoryRuleCommitAuthorEmailPattern(GitHub.RepositoryRuleCommitAuthorEmailPattern)
-        indirect case repositoryRuleCommitterEmailPattern(GitHub.RepositoryRuleCommitterEmailPattern)
-        indirect case repositoryRuleBranchNamePattern(GitHub.RepositoryRuleBranchNamePattern)
-        indirect case repositoryRuleTagNamePattern(GitHub.RepositoryRuleTagNamePattern)
-        indirect case repositoryRuleWorkflows(GitHub.RepositoryRuleWorkflows)
-        indirect case repositoryRuleCodeScanning(GitHub.RepositoryRuleCodeScanning)
-        indirect case repositoryRuleCodeQuality(GitHub.RepositoryRuleCodeQuality)
-        indirect case repositoryRuleCodeCoverage(GitHub.RepositoryRuleCodeCoverage)
-        indirect case repositoryRuleCopilotCodeReview(GitHub.RepositoryRuleCopilotCodeReview)
-        indirect case repositoryRuleLicenseComplianceScanning(GitHub.RepositoryRuleLicenseComplianceScanning)
-        indirect case repositoryRuleFilePathRestriction(GitHub.RepositoryRuleFilePathRestriction)
-        indirect case repositoryRuleMaxFilePathLength(GitHub.RepositoryRuleMaxFilePathLength)
-        indirect case repositoryRuleFileExtensionRestriction(GitHub.RepositoryRuleFileExtensionRestriction)
-        indirect case repositoryRuleMaxFileSize(GitHub.RepositoryRuleMaxFileSize)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SecretScanningAlert: Hashable, Sendable, JSON.Coded {
+        public var number: Int64?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var locationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var state: GitHub.SecretScanningAlert.State?
+        public var resolution: GitHub.SecretScanningAlert.Resolution?
+        public var resolvedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var resolvedBy: GitHub.NullableSimpleUser?
+        public var resolutionComment: Swift.String?
+        public var secretType: Swift.String?
+        public var secretTypeDisplayName: Swift.String?
+        public var provider: Swift.String?
+        public var providerSlug: Swift.String?
+        public var secret: Swift.String?
+        public var pushProtectionBypassed: Bool?
+        public var pushProtectionBypassedBy: GitHub.NullableSimpleUser?
+        public var pushProtectionBypassedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var pushProtectionBypassRequestReviewer: GitHub.NullableSimpleUser?
+        public var pushProtectionBypassRequestReviewerComment: Swift.String?
+        public var pushProtectionBypassRequestComment: Swift.String?
+        public var pushProtectionBypassRequestHtmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var validity: GitHub.SecretScanningAlert.Validity?
+        public var publiclyLeaked: Bool?
+        public var multiRepo: Bool?
+        public var isBase64Encoded: Bool?
+        public var firstLocationDetected: GitHub.NullableSecretScanningFirstDetectedLocation?
+        public var hasMoreLocations: Bool?
+        public var assignedTo: GitHub.NullableSimpleUser?
+        public var closureRequestComment: Swift.String?
+        public var closureRequestReviewerComment: Swift.String?
+        public var closureRequestReviewer: GitHub.NullableSimpleUser?
+
+        public init(
+            number: Int64? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            locationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            state: GitHub.SecretScanningAlert.State? = nil,
+            resolution: GitHub.SecretScanningAlert.Resolution? = nil,
+            resolvedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            resolvedBy: GitHub.NullableSimpleUser? = nil,
+            resolutionComment: Swift.String? = nil,
+            secretType: Swift.String? = nil,
+            secretTypeDisplayName: Swift.String? = nil,
+            provider: Swift.String? = nil,
+            providerSlug: Swift.String? = nil,
+            secret: Swift.String? = nil,
+            pushProtectionBypassed: Bool? = nil,
+            pushProtectionBypassedBy: GitHub.NullableSimpleUser? = nil,
+            pushProtectionBypassedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            pushProtectionBypassRequestReviewer: GitHub.NullableSimpleUser? = nil,
+            pushProtectionBypassRequestReviewerComment: Swift.String? = nil,
+            pushProtectionBypassRequestComment: Swift.String? = nil,
+            pushProtectionBypassRequestHtmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            validity: GitHub.SecretScanningAlert.Validity? = nil,
+            publiclyLeaked: Bool? = nil,
+            multiRepo: Bool? = nil,
+            isBase64Encoded: Bool? = nil,
+            firstLocationDetected: GitHub.NullableSecretScanningFirstDetectedLocation? = nil,
+            hasMoreLocations: Bool? = nil,
+            assignedTo: GitHub.NullableSimpleUser? = nil,
+            closureRequestComment: Swift.String? = nil,
+            closureRequestReviewerComment: Swift.String? = nil,
+            closureRequestReviewer: GitHub.NullableSimpleUser? = nil
+        ) {
+            self.number = number
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.url = url
+            self.htmlUrl = htmlUrl
+            self.locationsUrl = locationsUrl
+            self.state = state
+            self.resolution = resolution
+            self.resolvedAt = resolvedAt
+            self.resolvedBy = resolvedBy
+            self.resolutionComment = resolutionComment
+            self.secretType = secretType
+            self.secretTypeDisplayName = secretTypeDisplayName
+            self.provider = provider
+            self.providerSlug = providerSlug
+            self.secret = secret
+            self.pushProtectionBypassed = pushProtectionBypassed
+            self.pushProtectionBypassedBy = pushProtectionBypassedBy
+            self.pushProtectionBypassedAt = pushProtectionBypassedAt
+            self.pushProtectionBypassRequestReviewer = pushProtectionBypassRequestReviewer
+            self.pushProtectionBypassRequestReviewerComment = pushProtectionBypassRequestReviewerComment
+            self.pushProtectionBypassRequestComment = pushProtectionBypassRequestComment
+            self.pushProtectionBypassRequestHtmlUrl = pushProtectionBypassRequestHtmlUrl
+            self.validity = validity
+            self.publiclyLeaked = publiclyLeaked
+            self.multiRepo = multiRepo
+            self.isBase64Encoded = isBase64Encoded
+            self.firstLocationDetected = firstLocationDetected
+            self.hasMoreLocations = hasMoreLocations
+            self.assignedTo = assignedTo
+            self.closureRequestComment = closureRequestComment
+            self.closureRequestReviewerComment = closureRequestReviewerComment
+            self.closureRequestReviewer = closureRequestReviewer
+        }
     }
 }
 
-extension GitHub.RepositoryRule {
-    public static var coder: GitHub.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("creation") { return .repositoryRuleCreation(try GitHub.RepositoryRuleCreation.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("update") { return .repositoryRuleUpdate(try GitHub.RepositoryRuleUpdate.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("deletion") { return .repositoryRuleDeletion(try GitHub.RepositoryRuleDeletion.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("required_linear_history") {
-                    return .repositoryRuleRequiredLinearHistory(try GitHub.RepositoryRuleRequiredLinearHistory.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("merge_queue") { return .repositoryRuleMergeQueue(try GitHub.RepositoryRuleMergeQueue.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("required_deployments") { return .repositoryRuleRequiredDeployments(try GitHub.RepositoryRuleRequiredDeployments.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("required_signatures") { return .repositoryRuleRequiredSignatures(try GitHub.RepositoryRuleRequiredSignatures.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("pull_request") { return .repositoryRulePullRequest(try GitHub.RepositoryRulePullRequest.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("required_status_checks") {
-                    return .repositoryRuleRequiredStatusChecks(try GitHub.RepositoryRuleRequiredStatusChecks.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("non_fast_forward") { return .repositoryRuleNonFastForward(try GitHub.RepositoryRuleNonFastForward.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("commit_message_pattern") {
-                    return .repositoryRuleCommitMessagePattern(try GitHub.RepositoryRuleCommitMessagePattern.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("commit_author_email_pattern") {
-                    return .repositoryRuleCommitAuthorEmailPattern(try GitHub.RepositoryRuleCommitAuthorEmailPattern.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("committer_email_pattern") {
-                    return .repositoryRuleCommitterEmailPattern(try GitHub.RepositoryRuleCommitterEmailPattern.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("branch_name_pattern") { return .repositoryRuleBranchNamePattern(try GitHub.RepositoryRuleBranchNamePattern.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("tag_name_pattern") { return .repositoryRuleTagNamePattern(try GitHub.RepositoryRuleTagNamePattern.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("workflows") { return .repositoryRuleWorkflows(try GitHub.RepositoryRuleWorkflows.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("code_scanning") { return .repositoryRuleCodeScanning(try GitHub.RepositoryRuleCodeScanning.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("code_quality") { return .repositoryRuleCodeQuality(try GitHub.RepositoryRuleCodeQuality.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("code_coverage") { return .repositoryRuleCodeCoverage(try GitHub.RepositoryRuleCodeCoverage.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("copilot_code_review") { return .repositoryRuleCopilotCodeReview(try GitHub.RepositoryRuleCopilotCodeReview.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("license_compliance_scanning") {
-                    return .repositoryRuleLicenseComplianceScanning(try GitHub.RepositoryRuleLicenseComplianceScanning.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("file_path_restriction") {
-                    return .repositoryRuleFilePathRestriction(try GitHub.RepositoryRuleFilePathRestriction.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("max_file_path_length") { return .repositoryRuleMaxFilePathLength(try GitHub.RepositoryRuleMaxFilePathLength.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("file_extension_restriction") {
-                    return .repositoryRuleFileExtensionRestriction(try GitHub.RepositoryRuleFileExtensionRestriction.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("max_file_size") { return .repositoryRuleMaxFileSize(try GitHub.RepositoryRuleMaxFileSize.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .repositoryRuleCreation(let value): try GitHub.RepositoryRuleCreation.coder.json(value)
-                case .repositoryRuleUpdate(let value): try GitHub.RepositoryRuleUpdate.coder.json(value)
-                case .repositoryRuleDeletion(let value): try GitHub.RepositoryRuleDeletion.coder.json(value)
-                case .repositoryRuleRequiredLinearHistory(let value): try GitHub.RepositoryRuleRequiredLinearHistory.coder.json(value)
-                case .repositoryRuleMergeQueue(let value): try GitHub.RepositoryRuleMergeQueue.coder.json(value)
-                case .repositoryRuleRequiredDeployments(let value): try GitHub.RepositoryRuleRequiredDeployments.coder.json(value)
-                case .repositoryRuleRequiredSignatures(let value): try GitHub.RepositoryRuleRequiredSignatures.coder.json(value)
-                case .repositoryRulePullRequest(let value): try GitHub.RepositoryRulePullRequest.coder.json(value)
-                case .repositoryRuleRequiredStatusChecks(let value): try GitHub.RepositoryRuleRequiredStatusChecks.coder.json(value)
-                case .repositoryRuleNonFastForward(let value): try GitHub.RepositoryRuleNonFastForward.coder.json(value)
-                case .repositoryRuleCommitMessagePattern(let value): try GitHub.RepositoryRuleCommitMessagePattern.coder.json(value)
-                case .repositoryRuleCommitAuthorEmailPattern(let value): try GitHub.RepositoryRuleCommitAuthorEmailPattern.coder.json(value)
-                case .repositoryRuleCommitterEmailPattern(let value): try GitHub.RepositoryRuleCommitterEmailPattern.coder.json(value)
-                case .repositoryRuleBranchNamePattern(let value): try GitHub.RepositoryRuleBranchNamePattern.coder.json(value)
-                case .repositoryRuleTagNamePattern(let value): try GitHub.RepositoryRuleTagNamePattern.coder.json(value)
-                case .repositoryRuleWorkflows(let value): try GitHub.RepositoryRuleWorkflows.coder.json(value)
-                case .repositoryRuleCodeScanning(let value): try GitHub.RepositoryRuleCodeScanning.coder.json(value)
-                case .repositoryRuleCodeQuality(let value): try GitHub.RepositoryRuleCodeQuality.coder.json(value)
-                case .repositoryRuleCodeCoverage(let value): try GitHub.RepositoryRuleCodeCoverage.coder.json(value)
-                case .repositoryRuleCopilotCodeReview(let value): try GitHub.RepositoryRuleCopilotCodeReview.coder.json(value)
-                case .repositoryRuleLicenseComplianceScanning(let value): try GitHub.RepositoryRuleLicenseComplianceScanning.coder.json(value)
-                case .repositoryRuleFilePathRestriction(let value): try GitHub.RepositoryRuleFilePathRestriction.coder.json(value)
-                case .repositoryRuleMaxFilePathLength(let value): try GitHub.RepositoryRuleMaxFilePathLength.coder.json(value)
-                case .repositoryRuleFileExtensionRestriction(let value): try GitHub.RepositoryRuleFileExtensionRestriction.coder.json(value)
-                case .repositoryRuleMaxFileSize(let value): try GitHub.RepositoryRuleMaxFileSize.coder.json(value)
-                case .other(let value): value
-                }
+extension GitHub.SecretScanningAlert.State {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "open": .open
+            case "resolved": .resolved
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .open: "open"
+        case .resolved: "resolved"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.SecretScanningAlert.Resolution {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "false_positive": .falsePositive
+            case "wont_fix": .wontFix
+            case "revoked": .revoked
+            case "used_in_tests": .usedInTests
+            case "pattern_edited": .patternEdited
+            case "pattern_deleted": .patternDeleted
+            case "hidden_by_config": .hiddenByConfig
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .falsePositive: "false_positive"
+        case .wontFix: "wont_fix"
+        case .revoked: "revoked"
+        case .usedInTests: "used_in_tests"
+        case .patternEdited: "pattern_edited"
+        case .patternDeleted: "pattern_deleted"
+        case .hiddenByConfig: "hidden_by_config"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.SecretScanningAlert.Validity {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "active": .active
+            case "inactive": .inactive
+            case "unknown": .unknown
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .active: "active"
+        case .inactive: "inactive"
+        case .unknown: "unknown"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.SecretScanningAlert {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case open
+        case resolved
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.SecretScanningAlert {
+    public enum Resolution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case falsePositive
+        case wontFix
+        case revoked
+        case usedInTests
+        case patternEdited
+        case patternDeleted
+        case hiddenByConfig
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.SecretScanningAlert {
+    public enum Validity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case inactive
+        case unknown
+        case other(Swift.String)
     }
 }

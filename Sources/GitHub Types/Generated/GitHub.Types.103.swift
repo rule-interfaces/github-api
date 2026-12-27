@@ -1,12 +1,11 @@
 public import GitHub
-public import GitHub_Types_1
 public import GitHub_Types_2
 public import JSON
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TimelineAssignedIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct TimelineUnassignedIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
@@ -17,7 +16,6 @@ extension GitHub {
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
-        public var intent: GitHub.NullableIssueEventIntent?
 
         public init(
             id: Int64,
@@ -29,8 +27,7 @@ extension GitHub {
             assignee: GitHub.SimpleUser,
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
-            performedViaGithubApp: GitHub.NullableIntegration? = nil,
-            intent: GitHub.NullableIssueEventIntent? = nil
+            performedViaGithubApp: GitHub.NullableIntegration? = nil
         ) {
             self.id = id
             self.nodeId = nodeId
@@ -42,7 +39,6 @@ extension GitHub {
             self.commitId = commitId
             self.commitUrl = commitUrl
             self.performedViaGithubApp = performedViaGithubApp
-            self.intent = intent
         }
     }
 }

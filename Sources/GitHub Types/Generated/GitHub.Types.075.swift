@@ -6,14 +6,14 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LabeledIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct UnlabeledIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
         public var actor: GitHub.SimpleUser
         public var event: Swift.String
         public var createdAt: Swift.String
-        public var label: GitHub.LabeledIssueEvent.Label
+        public var label: GitHub.UnlabeledIssueEvent.Label
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
@@ -26,7 +26,7 @@ extension GitHub {
             actor: GitHub.SimpleUser,
             event: Swift.String,
             createdAt: Swift.String,
-            label: GitHub.LabeledIssueEvent.Label,
+            label: GitHub.UnlabeledIssueEvent.Label,
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
             performedViaGithubApp: GitHub.NullableIntegration? = nil,
@@ -47,7 +47,7 @@ extension GitHub {
     }
 }
 
-extension GitHub.LabeledIssueEvent {
+extension GitHub.UnlabeledIssueEvent {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Label: Hashable, Sendable, JSON.Coded {
         public var name: Swift.String

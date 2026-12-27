@@ -4,42 +4,49 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NullableCodespaceMachine: Hashable, Sendable, JSON.Coded {
-        public var name: Swift.String
-        public var displayName: Swift.String
-        public var operatingSystem: Swift.String
-        public var storageInBytes: Int64
-        public var memoryInBytes: Int64
-        public var cpus: Int64
-        public var prebuildAvailability: GitHub.NullableCodespaceMachine.PrebuildAvailability?
+    public struct CodeScanningAlertRuleSummary: Hashable, Sendable, JSON.Coded {
+        public var id: Swift.String?
+        public var name: Swift.String?
+        public var severity: GitHub.CodeScanningAlertRuleSummary.Severity?
+        public var securitySeverityLevel: GitHub.CodeScanningAlertRuleSummary.SecuritySeverityLevel?
+        public var description: Swift.String?
+        public var fullDescription: Swift.String?
+        public var tags: [Swift.String]?
+        public var help: Swift.String?
+        public var helpUri: Swift.String?
 
         public init(
-            name: Swift.String,
-            displayName: Swift.String,
-            operatingSystem: Swift.String,
-            storageInBytes: Int64,
-            memoryInBytes: Int64,
-            cpus: Int64,
-            prebuildAvailability: GitHub.NullableCodespaceMachine.PrebuildAvailability? = nil
+            id: Swift.String? = nil,
+            name: Swift.String? = nil,
+            severity: GitHub.CodeScanningAlertRuleSummary.Severity? = nil,
+            securitySeverityLevel: GitHub.CodeScanningAlertRuleSummary.SecuritySeverityLevel? = nil,
+            description: Swift.String? = nil,
+            fullDescription: Swift.String? = nil,
+            tags: [Swift.String]? = nil,
+            help: Swift.String? = nil,
+            helpUri: Swift.String? = nil
         ) {
+            self.id = id
             self.name = name
-            self.displayName = displayName
-            self.operatingSystem = operatingSystem
-            self.storageInBytes = storageInBytes
-            self.memoryInBytes = memoryInBytes
-            self.cpus = cpus
-            self.prebuildAvailability = prebuildAvailability
+            self.severity = severity
+            self.securitySeverityLevel = securitySeverityLevel
+            self.description = description
+            self.fullDescription = fullDescription
+            self.tags = tags
+            self.help = help
+            self.helpUri = helpUri
         }
     }
 }
 
-extension GitHub.NullableCodespaceMachine.PrebuildAvailability {
+extension GitHub.CodeScanningAlertRuleSummary.Severity {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
             case "none": .none
-            case "ready": .ready
-            case "in_progress": .inProgress
+            case "note": .note
+            case "warning": .warning
+            case "error": .error
             default: .other(rawValue)
             }
     }
@@ -49,18 +56,55 @@ extension GitHub.NullableCodespaceMachine.PrebuildAvailability {
     public var description: Swift.String {
         switch self {
         case .none: "none"
-        case .ready: "ready"
-        case .inProgress: "in_progress"
+        case .note: "note"
+        case .warning: "warning"
+        case .error: "error"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.NullableCodespaceMachine {
-    public enum PrebuildAvailability: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+extension GitHub.CodeScanningAlertRuleSummary.SecuritySeverityLevel {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "critical": .critical
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .critical: "critical"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.CodeScanningAlertRuleSummary {
+    public enum Severity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case none
-        case ready
-        case inProgress
+        case note
+        case warning
+        case error
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.CodeScanningAlertRuleSummary {
+    public enum SecuritySeverityLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case critical
         case other(Swift.String)
     }
 }

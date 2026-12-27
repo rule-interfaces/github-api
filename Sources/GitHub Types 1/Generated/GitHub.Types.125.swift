@@ -7,37 +7,31 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GitTree: Hashable, Sendable, JSON.Coded {
-        public var sha: Swift.String
-        public var truncated: Bool
-        public var tree: [GitHub.GitTree.Tree]
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+    public struct GitRef: Hashable, Sendable, JSON.Coded {
+        public var ref: Swift.String
+        public var nodeId: Swift.String
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var object: GitHub.GitRef.Object
 
-        public init(sha: Swift.String, truncated: Bool, tree: [GitHub.GitTree.Tree], url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
-            self.sha = sha
-            self.truncated = truncated
-            self.tree = tree
+        public init(ref: Swift.String, nodeId: Swift.String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, object: GitHub.GitRef.Object) {
+            self.ref = ref
+            self.nodeId = nodeId
             self.url = url
+            self.object = object
         }
     }
 }
 
-extension GitHub.GitTree {
+extension GitHub.GitRef {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Tree: Hashable, Sendable, JSON.Coded {
-        public var path: Swift.String
-        public var mode: Swift.String
+    public struct Object: Hashable, Sendable, JSON.Coded {
         public var type: Swift.String
         public var sha: Swift.String
-        public var size: Int64?
-        public var url: Swift.String?
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
 
-        public init(path: Swift.String, mode: Swift.String, type: Swift.String, sha: Swift.String, size: Int64? = nil, url: Swift.String? = nil) {
-            self.path = path
-            self.mode = mode
+        public init(type: Swift.String, sha: Swift.String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
             self.type = type
             self.sha = sha
-            self.size = size
             self.url = url
         }
     }

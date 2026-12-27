@@ -3,7 +3,7 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_3
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
 
 extension GitHub.Path.Orgs.Item.Project {
     public struct Views: Sendable {

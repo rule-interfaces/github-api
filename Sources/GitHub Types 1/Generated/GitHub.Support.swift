@@ -19,7 +19,7 @@ extension GitHub {
 
 extension GitHub {
     public static func has(_ json: JSON, _ keys: [Swift.String]) -> Bool {
-        let present = Set((json.object ?? []).map(\.key))
+        let present = Swift.Set((json.object ?? []).map(\.key))
         return keys.allSatisfy(present.contains)
     }
 }
@@ -73,5 +73,42 @@ extension GitHub.Alternatives: JSON.Coding {
 
     public func serialize(_ output: borrowing Output, into buffer: inout [UInt8]) throws(JSON.Error) {
         JSON.Encode.encode(try write(copy output).value, into: &buffer)
+    }
+}
+
+extension GitHub {
+    // TRACKING: rule-codes/toolchain-issues#148. Swift 6.4.x crashes on a generic enum with an indirect case in a consumed input.
+    public struct Indirect<Value: Hashable & Sendable & JSON.Coded>: Hashable, Sendable, JSON.Coded {
+        private var storage: [Value]
+
+        public init(_ value: Value) { storage = [value] }
+    }
+}
+
+extension GitHub.Indirect {
+    public var value: Value {
+        get { storage[0] }
+        set { storage[0] = newValue }
+    }
+}
+
+extension GitHub.Indirect {
+    public struct Codec: JSON.Coding, Hashable, Sendable {
+        public init() {}
+    }
+
+    public static var coder: Codec { Codec() }
+}
+
+extension GitHub.Indirect.Codec {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.Indirect<Value>
+    public typealias Buffer = [UInt8]
+    public typealias Failure = JSON.Error
+
+    public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.Indirect<Value> { .init(try Value.coder.parse(&input)) }
+
+    public func serialize(_ output: borrowing GitHub.Indirect<Value>, into buffer: inout [UInt8]) throws(JSON.Error) {
+        try Value.coder.serialize(output.value, into: &buffer)
     }
 }

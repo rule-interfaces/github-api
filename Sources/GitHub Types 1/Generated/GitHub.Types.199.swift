@@ -1,23 +1,46 @@
-public import Coder
 public import GitHub
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeOfConductSimple: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var key: Swift.String
-        public var name: Swift.String
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+    public struct ProjectsV2SingleSelectOptions: Hashable, Sendable, JSON.Coded {
+        public var id: Swift.String
+        public var name: GitHub.ProjectsV2SingleSelectOptions.Name
+        public var description: GitHub.ProjectsV2SingleSelectOptions.Description
+        public var color: Swift.String
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, key: Swift.String, name: Swift.String, htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
-            self.url = url
-            self.key = key
+        public init(id: Swift.String, name: GitHub.ProjectsV2SingleSelectOptions.Name, description: GitHub.ProjectsV2SingleSelectOptions.Description, color: Swift.String) {
+            self.id = id
             self.name = name
-            self.htmlUrl = htmlUrl
+            self.description = description
+            self.color = color
+        }
+    }
+}
+
+extension GitHub.ProjectsV2SingleSelectOptions {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Name: Hashable, Sendable, JSON.Coded {
+        public var raw: Swift.String
+        public var html: Swift.String
+
+        public init(raw: Swift.String, html: Swift.String) {
+            self.raw = raw
+            self.html = html
+        }
+    }
+}
+
+extension GitHub.ProjectsV2SingleSelectOptions {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Description: Hashable, Sendable, JSON.Coded {
+        public var raw: Swift.String
+        public var html: Swift.String
+
+        public init(raw: Swift.String, html: Swift.String) {
+            self.raw = raw
+            self.html = html
         }
     }
 }

@@ -5,13 +5,15 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleParamsDismissalRestriction: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
-        public var allowedActors: [GitHub.RepositoryRuleParamsActor]?
+    public struct RepositoryRuleParamsRequiredReviewerConfiguration: Hashable, Sendable, JSON.Coded {
+        public var filePatterns: [Swift.String]
+        public var minimumApprovals: Int64
+        public var reviewer: GitHub.RepositoryRuleParamsReviewer
 
-        public init(enabled: Bool, allowedActors: [GitHub.RepositoryRuleParamsActor]? = nil) {
-            self.enabled = enabled
-            self.allowedActors = allowedActors
+        public init(filePatterns: [Swift.String], minimumApprovals: Int64, reviewer: GitHub.RepositoryRuleParamsReviewer) {
+            self.filePatterns = filePatterns
+            self.minimumApprovals = minimumApprovals
+            self.reviewer = reviewer
         }
     }
 }

@@ -1,86 +1,63 @@
-public import Coder
 public import GitHub
-public import IETF_RFC_3339
+public import GitHub_Types_1
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EnvironmentApprovals: Hashable, Sendable, JSON.Coded {
-        public var environments: [GitHub.EnvironmentApprovals.Environments]
-        public var state: GitHub.EnvironmentApprovals.State
-        public var user: GitHub.SimpleUser
-        public var comment: Swift.String
+    public struct RateLimitOverview: Hashable, Sendable, JSON.Coded {
+        public var resources: GitHub.RateLimitOverview.Resources
+        public var rate: GitHub.RateLimit
 
-        public init(environments: [GitHub.EnvironmentApprovals.Environments], state: GitHub.EnvironmentApprovals.State, user: GitHub.SimpleUser, comment: Swift.String) {
-            self.environments = environments
-            self.state = state
-            self.user = user
-            self.comment = comment
+        public init(resources: GitHub.RateLimitOverview.Resources, rate: GitHub.RateLimit) {
+            self.resources = resources
+            self.rate = rate
         }
     }
 }
 
-extension GitHub.EnvironmentApprovals.State {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "approved": .approved
-            case "rejected": .rejected
-            case "pending": .pending
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .approved: "approved"
-        case .rejected: "rejected"
-        case .pending: "pending"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GitHub.EnvironmentApprovals {
+extension GitHub.RateLimitOverview {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Environments: Hashable, Sendable, JSON.Coded {
-        public var id: Int64?
-        public var nodeId: Swift.String?
-        public var name: Swift.String?
-        public var url: Swift.String?
-        public var htmlUrl: Swift.String?
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct Resources: Hashable, Sendable, JSON.Coded {
+        public var core: GitHub.RateLimit
+        public var search: GitHub.RateLimit
+        public var graphql: GitHub.RateLimit?
+        public var codeSearch: GitHub.RateLimit?
+        public var sourceImport: GitHub.RateLimit?
+        public var integrationManifest: GitHub.RateLimit?
+        public var actionsRunnerRegistration: GitHub.RateLimit?
+        public var scim: GitHub.RateLimit?
+        public var dependencySnapshots: GitHub.RateLimit?
+        public var dependencySbom: GitHub.RateLimit?
+        public var codeScanningAutofix: GitHub.RateLimit?
+        public var copilotUsageRecords: GitHub.RateLimit?
 
         public init(
-            id: Int64? = nil,
-            nodeId: Swift.String? = nil,
-            name: Swift.String? = nil,
-            url: Swift.String? = nil,
-            htmlUrl: Swift.String? = nil,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            core: GitHub.RateLimit,
+            search: GitHub.RateLimit,
+            graphql: GitHub.RateLimit? = nil,
+            codeSearch: GitHub.RateLimit? = nil,
+            sourceImport: GitHub.RateLimit? = nil,
+            integrationManifest: GitHub.RateLimit? = nil,
+            actionsRunnerRegistration: GitHub.RateLimit? = nil,
+            scim: GitHub.RateLimit? = nil,
+            dependencySnapshots: GitHub.RateLimit? = nil,
+            dependencySbom: GitHub.RateLimit? = nil,
+            codeScanningAutofix: GitHub.RateLimit? = nil,
+            copilotUsageRecords: GitHub.RateLimit? = nil
         ) {
-            self.id = id
-            self.nodeId = nodeId
-            self.name = name
-            self.url = url
-            self.htmlUrl = htmlUrl
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
+            self.core = core
+            self.search = search
+            self.graphql = graphql
+            self.codeSearch = codeSearch
+            self.sourceImport = sourceImport
+            self.integrationManifest = integrationManifest
+            self.actionsRunnerRegistration = actionsRunnerRegistration
+            self.scim = scim
+            self.dependencySnapshots = dependencySnapshots
+            self.dependencySbom = dependencySbom
+            self.codeScanningAutofix = codeScanningAutofix
+            self.copilotUsageRecords = copilotUsageRecords
         }
-    }
-}
-
-extension GitHub.EnvironmentApprovals {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case approved
-        case rejected
-        case pending
-        case other(Swift.String)
     }
 }

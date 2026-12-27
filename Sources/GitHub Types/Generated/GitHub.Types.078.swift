@@ -5,14 +5,14 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MilestonedIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct DemilestonedIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
         public var actor: GitHub.SimpleUser
         public var event: Swift.String
         public var createdAt: Swift.String
-        public var milestone: GitHub.MilestonedIssueEvent.Milestone
+        public var milestone: GitHub.DemilestonedIssueEvent.Milestone
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
@@ -24,7 +24,7 @@ extension GitHub {
             actor: GitHub.SimpleUser,
             event: Swift.String,
             createdAt: Swift.String,
-            milestone: GitHub.MilestonedIssueEvent.Milestone,
+            milestone: GitHub.DemilestonedIssueEvent.Milestone,
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
             performedViaGithubApp: GitHub.NullableIntegration? = nil
@@ -43,7 +43,7 @@ extension GitHub {
     }
 }
 
-extension GitHub.MilestonedIssueEvent {
+extension GitHub.DemilestonedIssueEvent {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Milestone: Hashable, Sendable, JSON.Coded {
         public var title: Swift.String

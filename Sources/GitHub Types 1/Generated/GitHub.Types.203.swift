@@ -4,25 +4,39 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleRequiredLinearHistory: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleRequiredLinearHistory.TypeValue
+    public struct RepositoryRuleUpdate: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleUpdate.TypeValue
+        public var parameters: GitHub.RepositoryRuleUpdate.Parameters?
 
-        public init() {
-            self.type = .requiredLinearHistory
+        public init(parameters: GitHub.RepositoryRuleUpdate.Parameters? = nil) {
+            self.parameters = parameters
+            self.type = .update
         }
 
-        private init(type: GitHub.RepositoryRuleRequiredLinearHistory.TypeValue) {
+        private init(type: GitHub.RepositoryRuleUpdate.TypeValue, parameters: GitHub.RepositoryRuleUpdate.Parameters?) {
             self.type = type
+            self.parameters = parameters
         }
     }
 }
 
-extension GitHub.RepositoryRuleRequiredLinearHistory.TypeValue {
+extension GitHub.RepositoryRuleUpdate.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.RepositoryRuleRequiredLinearHistory {
+extension GitHub.RepositoryRuleUpdate {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case requiredLinearHistory = "required_linear_history"
+        case update
+    }
+}
+
+extension GitHub.RepositoryRuleUpdate {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Parameters: Hashable, Sendable, JSON.Coded {
+        public var updateAllowsFetchAndMerge: Bool
+
+        public init(updateAllowsFetchAndMerge: Bool) {
+            self.updateAllowsFetchAndMerge = updateAllowsFetchAndMerge
+        }
     }
 }

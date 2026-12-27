@@ -4,41 +4,57 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecretScanningCustomPatternDryRunResult: Hashable, Sendable, JSON.Coded {
-        public var id: Int64
-        public var name: Swift.String
-        public var status: GitHub.SecretScanningCustomPatternDryRunResult.Status
-        public var matchCount: Int64
+    public struct SecretScanningPatternOverride: Hashable, Sendable, JSON.Coded {
+        public var tokenType: Swift.String?
         public var customPatternVersion: Swift.String?
-        public var reason: Swift.String?
+        public var slug: Swift.String?
+        public var displayName: Swift.String?
+        public var alertTotal: Int64?
+        public var alertTotalPercentage: Int64?
+        public var falsePositives: Int64?
+        public var falsePositiveRate: Int64?
+        public var bypassRate: Int64?
+        public var defaultSetting: GitHub.SecretScanningPatternOverride.DefaultSetting?
+        public var enterpriseSetting: GitHub.SecretScanningPatternOverride.EnterpriseSetting?
+        public var setting: GitHub.SecretScanningPatternOverride.Setting?
 
         public init(
-            id: Int64,
-            name: Swift.String,
-            status: GitHub.SecretScanningCustomPatternDryRunResult.Status,
-            matchCount: Int64,
+            tokenType: Swift.String? = nil,
             customPatternVersion: Swift.String? = nil,
-            reason: Swift.String? = nil
+            slug: Swift.String? = nil,
+            displayName: Swift.String? = nil,
+            alertTotal: Int64? = nil,
+            alertTotalPercentage: Int64? = nil,
+            falsePositives: Int64? = nil,
+            falsePositiveRate: Int64? = nil,
+            bypassRate: Int64? = nil,
+            defaultSetting: GitHub.SecretScanningPatternOverride.DefaultSetting? = nil,
+            enterpriseSetting: GitHub.SecretScanningPatternOverride.EnterpriseSetting? = nil,
+            setting: GitHub.SecretScanningPatternOverride.Setting? = nil
         ) {
-            self.id = id
-            self.name = name
-            self.status = status
-            self.matchCount = matchCount
+            self.tokenType = tokenType
             self.customPatternVersion = customPatternVersion
-            self.reason = reason
+            self.slug = slug
+            self.displayName = displayName
+            self.alertTotal = alertTotal
+            self.alertTotalPercentage = alertTotalPercentage
+            self.falsePositives = falsePositives
+            self.falsePositiveRate = falsePositiveRate
+            self.bypassRate = bypassRate
+            self.defaultSetting = defaultSetting
+            self.enterpriseSetting = enterpriseSetting
+            self.setting = setting
         }
     }
 }
 
-extension GitHub.SecretScanningCustomPatternDryRunResult.Status {
+extension GitHub.SecretScanningPatternOverride.DefaultSetting {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
-            case "pending": .pending
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "failed": .failed
-            case "cancelled": .cancelled
+            case "not-set": .notSet
+            case "disabled": .disabled
+            case "enabled": .enabled
             default: .other(rawValue)
             }
     }
@@ -47,23 +63,83 @@ extension GitHub.SecretScanningCustomPatternDryRunResult.Status {
 
     public var description: Swift.String {
         switch self {
-        case .pending: "pending"
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .failed: "failed"
-        case .cancelled: "cancelled"
+        case .notSet: "not-set"
+        case .disabled: "disabled"
+        case .enabled: "enabled"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.SecretScanningCustomPatternDryRunResult {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case inProgress
-        case completed
-        case failed
-        case cancelled
+extension GitHub.SecretScanningPatternOverride.EnterpriseSetting {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "not-set": .notSet
+            case "disabled": .disabled
+            case "enabled": .enabled
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .notSet: "not-set"
+        case .disabled: "disabled"
+        case .enabled: "enabled"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.SecretScanningPatternOverride.Setting {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "not-set": .notSet
+            case "disabled": .disabled
+            case "enabled": .enabled
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .notSet: "not-set"
+        case .disabled: "disabled"
+        case .enabled: "enabled"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.SecretScanningPatternOverride {
+    public enum DefaultSetting: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case notSet
+        case disabled
+        case enabled
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.SecretScanningPatternOverride {
+    public enum EnterpriseSetting: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case notSet
+        case disabled
+        case enabled
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.SecretScanningPatternOverride {
+    public enum Setting: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case notSet
+        case disabled
+        case enabled
         case other(Swift.String)
     }
 }

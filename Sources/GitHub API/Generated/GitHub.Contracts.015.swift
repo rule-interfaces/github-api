@@ -4,6 +4,7 @@ public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 import GitHub_API_Contracts_4
 public import GitHub_Types
+public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item.Branch.Protection {
     public struct Restrictions: Sendable {

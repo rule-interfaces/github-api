@@ -4,41 +4,39 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleMaxFileSize: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleMaxFileSize.TypeValue
-        public var parameters: GitHub.RepositoryRuleMaxFileSize.Parameters?
+    public struct RepositoryRuleMaxFilePathLength: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRuleMaxFilePathLength.TypeValue
+        public var parameters: GitHub.RepositoryRuleMaxFilePathLength.Parameters?
 
-        public init(parameters: GitHub.RepositoryRuleMaxFileSize.Parameters? = nil) {
+        public init(parameters: GitHub.RepositoryRuleMaxFilePathLength.Parameters? = nil) {
             self.parameters = parameters
-            self.type = .maxFileSize
+            self.type = .maxFilePathLength
         }
 
-        private init(type: GitHub.RepositoryRuleMaxFileSize.TypeValue, parameters: GitHub.RepositoryRuleMaxFileSize.Parameters?) {
+        private init(type: GitHub.RepositoryRuleMaxFilePathLength.TypeValue, parameters: GitHub.RepositoryRuleMaxFilePathLength.Parameters?) {
             self.type = type
             self.parameters = parameters
         }
     }
 }
 
-extension GitHub.RepositoryRuleMaxFileSize.TypeValue {
+extension GitHub.RepositoryRuleMaxFilePathLength.TypeValue {
     public var description: Swift.String { rawValue }
 }
 
-extension GitHub.RepositoryRuleMaxFileSize {
+extension GitHub.RepositoryRuleMaxFilePathLength {
     public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case maxFileSize = "max_file_size"
+        case maxFilePathLength = "max_file_path_length"
     }
 }
 
-extension GitHub.RepositoryRuleMaxFileSize {
+extension GitHub.RepositoryRuleMaxFilePathLength {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Parameters: Hashable, Sendable, JSON.Coded {
-        public var maxFileSize: Int64
-        public var ignoredFilePaths: [Swift.String]?
+        public var maxFilePathLength: Int64
 
-        public init(maxFileSize: Int64, ignoredFilePaths: [Swift.String]? = nil) {
-            self.maxFileSize = maxFileSize
-            self.ignoredFilePaths = ignoredFilePaths
+        public init(maxFilePathLength: Int64) {
+            self.maxFilePathLength = maxFilePathLength
         }
     }
 }

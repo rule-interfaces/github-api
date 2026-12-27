@@ -4,25 +4,44 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ActionsRuleRequireLockfile: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.ActionsRuleRequireLockfile.TypeValue
+    public struct RepositoryRulesetConditionsRepositoryPropertySpec: Hashable, Sendable, JSON.Coded {
+        public var name: Swift.String
+        public var propertyValues: [Swift.String]
+        public var source: GitHub.RepositoryRulesetConditionsRepositoryPropertySpec.Source?
 
-        public init() {
-            self.type = .requireLockfile
-        }
-
-        private init(type: GitHub.ActionsRuleRequireLockfile.TypeValue) {
-            self.type = type
+        public init(name: Swift.String, propertyValues: [Swift.String], source: GitHub.RepositoryRulesetConditionsRepositoryPropertySpec.Source? = nil) {
+            self.name = name
+            self.propertyValues = propertyValues
+            self.source = source
         }
     }
 }
 
-extension GitHub.ActionsRuleRequireLockfile.TypeValue {
-    public var description: Swift.String { rawValue }
+extension GitHub.RepositoryRulesetConditionsRepositoryPropertySpec.Source {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "custom": .custom
+            case "system": .system
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .custom: "custom"
+        case .system: "system"
+        case .other(let value): value
+        }
+    }
 }
 
-extension GitHub.ActionsRuleRequireLockfile {
-    public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case requireLockfile = "require_lockfile"
+extension GitHub.RepositoryRulesetConditionsRepositoryPropertySpec {
+    public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case custom
+        case system
+        case other(Swift.String)
     }
 }

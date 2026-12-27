@@ -1,5 +1,6 @@
 public import Coder
 public import GitHub
+public import GitHub_Types_1
 public import GitHub_Types_2
 public import IETF_RFC_3339
 public import IETF_RFC_3986
@@ -10,54 +11,79 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeSearchResultItem: Hashable, Sendable, JSON.Coded {
-        public var name: Swift.String
-        public var path: Swift.String
-        public var sha: Swift.String
+    public struct CommitSearchResultItem: Hashable, Sendable, JSON.Coded {
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var gitUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var sha: Swift.String
         public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var commentsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var commit: GitHub.CommitSearchResultItem.Commit
+        public var parents: [GitHub.CommitSearchResultItem.Parents]
         public var repository: GitHub.MinimalRepository
         public var score: Double
-        public var fileSize: Int64?
-        public var language: Swift.String?
-        public var lastModifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var lineNumbers: [Swift.String]?
-        public var textMatches: [GitHub.CodeSearchResultItem.TextMatches]?
+        public var nodeId: Swift.String
+        public var author: GitHub.NullableSimpleUser?
+        public var committer: GitHub.NullableGitUser?
+        public var textMatches: [GitHub.CommitSearchResultItem.TextMatches]?
 
         public init(
-            name: Swift.String,
-            path: Swift.String,
-            sha: Swift.String,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            gitUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            sha: Swift.String,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            commentsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            commit: GitHub.CommitSearchResultItem.Commit,
+            parents: [GitHub.CommitSearchResultItem.Parents],
             repository: GitHub.MinimalRepository,
             score: Double,
-            fileSize: Int64? = nil,
-            language: Swift.String? = nil,
-            lastModifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            lineNumbers: [Swift.String]? = nil,
-            textMatches: [GitHub.CodeSearchResultItem.TextMatches]? = nil
+            nodeId: Swift.String,
+            author: GitHub.NullableSimpleUser? = nil,
+            committer: GitHub.NullableGitUser? = nil,
+            textMatches: [GitHub.CommitSearchResultItem.TextMatches]? = nil
         ) {
-            self.name = name
-            self.path = path
-            self.sha = sha
             self.url = url
-            self.gitUrl = gitUrl
+            self.sha = sha
             self.htmlUrl = htmlUrl
+            self.commentsUrl = commentsUrl
+            self.commit = commit
+            self.parents = parents
             self.repository = repository
             self.score = score
-            self.fileSize = fileSize
-            self.language = language
-            self.lastModifiedAt = lastModifiedAt
-            self.lineNumbers = lineNumbers
+            self.nodeId = nodeId
+            self.author = author
+            self.committer = committer
             self.textMatches = textMatches
         }
     }
 }
 
-extension GitHub.CodeSearchResultItem.TextMatches {
+extension GitHub.CommitSearchResultItem.Commit {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Author: Hashable, Sendable, JSON.Coded {
+        public var name: Swift.String
+        public var email: Swift.String
+        public var date: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+
+        public init(name: Swift.String, email: Swift.String, date: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
+            self.name = name
+            self.email = email
+            self.date = date
+        }
+    }
+}
+
+extension GitHub.CommitSearchResultItem.Commit {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Tree: Hashable, Sendable, JSON.Coded {
+        public var sha: Swift.String
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+
+        public init(sha: Swift.String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
+            self.sha = sha
+            self.url = url
+        }
+    }
+}
+
+extension GitHub.CommitSearchResultItem.TextMatches {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Matches: Hashable, Sendable, JSON.Coded {
         public var text: Swift.String?
@@ -70,21 +96,67 @@ extension GitHub.CodeSearchResultItem.TextMatches {
     }
 }
 
-extension GitHub.CodeSearchResultItem {
+extension GitHub.CommitSearchResultItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Commit: Hashable, Sendable, JSON.Coded {
+        public var author: GitHub.CommitSearchResultItem.Commit.Author
+        public var commentCount: Int64
+        public var message: Swift.String
+        public var tree: GitHub.CommitSearchResultItem.Commit.Tree
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var committer: GitHub.NullableGitUser?
+        public var verification: GitHub.Verification?
+
+        public init(
+            author: GitHub.CommitSearchResultItem.Commit.Author,
+            commentCount: Int64,
+            message: Swift.String,
+            tree: GitHub.CommitSearchResultItem.Commit.Tree,
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            committer: GitHub.NullableGitUser? = nil,
+            verification: GitHub.Verification? = nil
+        ) {
+            self.author = author
+            self.commentCount = commentCount
+            self.message = message
+            self.tree = tree
+            self.url = url
+            self.committer = committer
+            self.verification = verification
+        }
+    }
+}
+
+extension GitHub.CommitSearchResultItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Parents: Hashable, Sendable, JSON.Coded {
+        public var url: Swift.String?
+        public var htmlUrl: Swift.String?
+        public var sha: Swift.String?
+
+        public init(url: Swift.String? = nil, htmlUrl: Swift.String? = nil, sha: Swift.String? = nil) {
+            self.url = url
+            self.htmlUrl = htmlUrl
+            self.sha = sha
+        }
+    }
+}
+
+extension GitHub.CommitSearchResultItem {
     @Coded(keys: .snake, nulls: .omitted)
     public struct TextMatches: Hashable, Sendable, JSON.Coded {
         public var objectUrl: Swift.String?
         public var objectType: Swift.String?
         public var property: Swift.String?
         public var fragment: Swift.String?
-        public var matches: [GitHub.CodeSearchResultItem.TextMatches.Matches]?
+        public var matches: [GitHub.CommitSearchResultItem.TextMatches.Matches]?
 
         public init(
             objectUrl: Swift.String? = nil,
             objectType: Swift.String? = nil,
             property: Swift.String? = nil,
             fragment: Swift.String? = nil,
-            matches: [GitHub.CodeSearchResultItem.TextMatches.Matches]? = nil
+            matches: [GitHub.CommitSearchResultItem.TextMatches.Matches]? = nil
         ) {
             self.objectUrl = objectUrl
             self.objectType = objectType

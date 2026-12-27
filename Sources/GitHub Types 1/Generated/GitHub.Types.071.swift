@@ -4,50 +4,29 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomPropertyBatchItemPayload: Hashable, Sendable, JSON.Coded {
-        public var propertyName: Swift.String
-        public var valueType: GitHub.CustomPropertyBatchItemPayload.ValueType
-        public var required: Bool?
-        public var defaultValue: GitHub.CustomPropertyBatchItemPayload.DefaultValue?
-        public var description: Swift.String?
-        public var allowedValues: [Swift.String]?
-        public var valuesEditableBy: GitHub.CustomPropertyBatchItemPayload.ValuesEditableBy?
-        public var regex: Swift.String?
-        public var requireExplicitValues: Bool?
+    public struct RepositoryRulesetBypassActor: Hashable, Sendable, JSON.Coded {
+        public var actorType: GitHub.RepositoryRulesetBypassActor.ActorType
+        public var actorId: Int64?
+        public var bypassMode: GitHub.RepositoryRulesetBypassActor.BypassMode?
 
-        public init(
-            propertyName: Swift.String,
-            valueType: GitHub.CustomPropertyBatchItemPayload.ValueType,
-            required: Bool? = nil,
-            defaultValue: GitHub.CustomPropertyBatchItemPayload.DefaultValue? = nil,
-            description: Swift.String? = nil,
-            allowedValues: [Swift.String]? = nil,
-            valuesEditableBy: GitHub.CustomPropertyBatchItemPayload.ValuesEditableBy? = nil,
-            regex: Swift.String? = nil,
-            requireExplicitValues: Bool? = nil
-        ) {
-            self.propertyName = propertyName
-            self.valueType = valueType
-            self.required = required
-            self.defaultValue = defaultValue
-            self.description = description
-            self.allowedValues = allowedValues
-            self.valuesEditableBy = valuesEditableBy
-            self.regex = regex
-            self.requireExplicitValues = requireExplicitValues
+        public init(actorType: GitHub.RepositoryRulesetBypassActor.ActorType, actorId: Int64? = nil, bypassMode: GitHub.RepositoryRulesetBypassActor.BypassMode? = nil) {
+            self.actorType = actorType
+            self.actorId = actorId
+            self.bypassMode = bypassMode
         }
     }
 }
 
-extension GitHub.CustomPropertyBatchItemPayload.ValueType {
+extension GitHub.RepositoryRulesetBypassActor.ActorType {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
-            case "string": .string
-            case "single_select": .singleSelect
-            case "multi_select": .multiSelect
-            case "true_false": .trueFalse
-            case "url": .url
+            case "Integration": .integration
+            case "OrganizationAdmin": .organizationAdmin
+            case "RepositoryRole": .repositoryRole
+            case "Team": .team
+            case "DeployKey": .deployKey
+            case "User": .user
             default: .other(rawValue)
             }
     }
@@ -56,41 +35,24 @@ extension GitHub.CustomPropertyBatchItemPayload.ValueType {
 
     public var description: Swift.String {
         switch self {
-        case .string: "string"
-        case .singleSelect: "single_select"
-        case .multiSelect: "multi_select"
-        case .trueFalse: "true_false"
-        case .url: "url"
+        case .integration: "Integration"
+        case .organizationAdmin: "OrganizationAdmin"
+        case .repositoryRole: "RepositoryRole"
+        case .team: "Team"
+        case .deployKey: "DeployKey"
+        case .user: "User"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.CustomPropertyBatchItemPayload.DefaultValue {
-    public static var coder: GitHub.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try Swift.String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(Swift.String.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try Swift.String.coder.json(value)
-                case .list(let value): try JSON.Array(Swift.String.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension GitHub.CustomPropertyBatchItemPayload.ValuesEditableBy {
+extension GitHub.RepositoryRulesetBypassActor.BypassMode {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
-            case "org_actors": .orgActors
-            case "org_and_repo_actors": .orgAndRepoActors
+            case "always": .always
+            case "pull_request": .pullRequest
+            case "exempt": .exempt
             default: .other(rawValue)
             }
     }
@@ -99,36 +61,31 @@ extension GitHub.CustomPropertyBatchItemPayload.ValuesEditableBy {
 
     public var description: Swift.String {
         switch self {
-        case .orgActors: "org_actors"
-        case .orgAndRepoActors: "org_and_repo_actors"
+        case .always: "always"
+        case .pullRequest: "pull_request"
+        case .exempt: "exempt"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.CustomPropertyBatchItemPayload {
-    public enum ValueType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case string
-        case singleSelect
-        case multiSelect
-        case trueFalse
-        case url
+extension GitHub.RepositoryRulesetBypassActor {
+    public enum ActorType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case integration
+        case organizationAdmin
+        case repositoryRole
+        case team
+        case deployKey
+        case user
         case other(Swift.String)
     }
 }
 
-extension GitHub.CustomPropertyBatchItemPayload {
-    public enum DefaultValue: Hashable, Sendable, JSON.Coded {
-        indirect case text(Swift.String)
-        indirect case list([Swift.String])
-        case other(JSON)
-    }
-}
-
-extension GitHub.CustomPropertyBatchItemPayload {
-    public enum ValuesEditableBy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case orgActors
-        case orgAndRepoActors
+extension GitHub.RepositoryRulesetBypassActor {
+    public enum BypassMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case always
+        case pullRequest
+        case exempt
         case other(Swift.String)
     }
 }

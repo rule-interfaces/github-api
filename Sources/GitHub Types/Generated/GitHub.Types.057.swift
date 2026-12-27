@@ -11,15 +11,15 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecretScanningAlert: Hashable, Sendable, JSON.Coded {
+    public struct SecretScanningAlertWithMetadata: Hashable, Sendable, JSON.Coded {
         public var number: Int64?
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var locationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var state: GitHub.SecretScanningAlert.State?
-        public var resolution: GitHub.SecretScanningAlert.Resolution?
+        public var state: GitHub.SecretScanningAlertWithMetadata.State?
+        public var resolution: GitHub.SecretScanningAlertWithMetadata.Resolution?
         public var resolvedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var resolvedBy: GitHub.NullableSimpleUser?
         public var resolutionComment: Swift.String?
@@ -35,7 +35,7 @@ extension GitHub {
         public var pushProtectionBypassRequestReviewerComment: Swift.String?
         public var pushProtectionBypassRequestComment: Swift.String?
         public var pushProtectionBypassRequestHtmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var validity: GitHub.SecretScanningAlert.Validity?
+        public var validity: GitHub.SecretScanningAlertWithMetadata.Validity?
         public var publiclyLeaked: Bool?
         public var multiRepo: Bool?
         public var isBase64Encoded: Bool?
@@ -45,6 +45,7 @@ extension GitHub {
         public var closureRequestComment: Swift.String?
         public var closureRequestReviewerComment: Swift.String?
         public var closureRequestReviewer: GitHub.NullableSimpleUser?
+        public var metadata: [GitHub.SecretScanningAlertWithMetadata.Metadata]?
 
         public init(
             number: Int64? = nil,
@@ -53,8 +54,8 @@ extension GitHub {
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             locationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            state: GitHub.SecretScanningAlert.State? = nil,
-            resolution: GitHub.SecretScanningAlert.Resolution? = nil,
+            state: GitHub.SecretScanningAlertWithMetadata.State? = nil,
+            resolution: GitHub.SecretScanningAlertWithMetadata.Resolution? = nil,
             resolvedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             resolvedBy: GitHub.NullableSimpleUser? = nil,
             resolutionComment: Swift.String? = nil,
@@ -70,7 +71,7 @@ extension GitHub {
             pushProtectionBypassRequestReviewerComment: Swift.String? = nil,
             pushProtectionBypassRequestComment: Swift.String? = nil,
             pushProtectionBypassRequestHtmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            validity: GitHub.SecretScanningAlert.Validity? = nil,
+            validity: GitHub.SecretScanningAlertWithMetadata.Validity? = nil,
             publiclyLeaked: Bool? = nil,
             multiRepo: Bool? = nil,
             isBase64Encoded: Bool? = nil,
@@ -79,7 +80,8 @@ extension GitHub {
             assignedTo: GitHub.NullableSimpleUser? = nil,
             closureRequestComment: Swift.String? = nil,
             closureRequestReviewerComment: Swift.String? = nil,
-            closureRequestReviewer: GitHub.NullableSimpleUser? = nil
+            closureRequestReviewer: GitHub.NullableSimpleUser? = nil,
+            metadata: [GitHub.SecretScanningAlertWithMetadata.Metadata]? = nil
         ) {
             self.number = number
             self.createdAt = createdAt
@@ -114,11 +116,12 @@ extension GitHub {
             self.closureRequestComment = closureRequestComment
             self.closureRequestReviewerComment = closureRequestReviewerComment
             self.closureRequestReviewer = closureRequestReviewer
+            self.metadata = metadata
         }
     }
 }
 
-extension GitHub.SecretScanningAlert.State {
+extension GitHub.SecretScanningAlertWithMetadata.State {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
@@ -139,7 +142,7 @@ extension GitHub.SecretScanningAlert.State {
     }
 }
 
-extension GitHub.SecretScanningAlert.Resolution {
+extension GitHub.SecretScanningAlertWithMetadata.Resolution {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
@@ -170,7 +173,7 @@ extension GitHub.SecretScanningAlert.Resolution {
     }
 }
 
-extension GitHub.SecretScanningAlert.Validity {
+extension GitHub.SecretScanningAlertWithMetadata.Validity {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
@@ -193,7 +196,7 @@ extension GitHub.SecretScanningAlert.Validity {
     }
 }
 
-extension GitHub.SecretScanningAlert {
+extension GitHub.SecretScanningAlertWithMetadata {
     public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case open
         case resolved
@@ -201,7 +204,7 @@ extension GitHub.SecretScanningAlert {
     }
 }
 
-extension GitHub.SecretScanningAlert {
+extension GitHub.SecretScanningAlertWithMetadata {
     public enum Resolution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case falsePositive
         case wontFix
@@ -214,11 +217,24 @@ extension GitHub.SecretScanningAlert {
     }
 }
 
-extension GitHub.SecretScanningAlert {
+extension GitHub.SecretScanningAlertWithMetadata {
     public enum Validity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case inactive
         case unknown
         case other(Swift.String)
+    }
+}
+
+extension GitHub.SecretScanningAlertWithMetadata {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Metadata: Hashable, Sendable, JSON.Coded {
+        public var key: Swift.String
+        public var value: Swift.String
+
+        public init(key: Swift.String, value: Swift.String) {
+            self.key = key
+            self.value = value
+        }
     }
 }

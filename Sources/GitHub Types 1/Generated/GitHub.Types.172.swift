@@ -5,35 +5,32 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BillingUsageSummaryReportUser: Hashable, Sendable, JSON.Coded {
+    public struct BillingPremiumRequestUsageReportUser: Hashable, Sendable, JSON.Coded {
         @Named("timePeriod")
-        public var timePeriod: GitHub.BillingUsageSummaryReportUser.TimePeriod
+        public var timePeriod: GitHub.BillingPremiumRequestUsageReportUser.TimePeriod
         public var user: Swift.String
         @Named("usageItems")
-        public var usageItems: [GitHub.BillingUsageSummaryReportUser.UsageItems]
-        public var repository: Swift.String?
+        public var usageItems: [GitHub.BillingPremiumRequestUsageReportUser.UsageItems]
         public var product: Swift.String?
-        public var sku: Swift.String?
+        public var model: Swift.String?
 
         public init(
-            timePeriod: GitHub.BillingUsageSummaryReportUser.TimePeriod,
+            timePeriod: GitHub.BillingPremiumRequestUsageReportUser.TimePeriod,
             user: Swift.String,
-            usageItems: [GitHub.BillingUsageSummaryReportUser.UsageItems],
-            repository: Swift.String? = nil,
+            usageItems: [GitHub.BillingPremiumRequestUsageReportUser.UsageItems],
             product: Swift.String? = nil,
-            sku: Swift.String? = nil
+            model: Swift.String? = nil
         ) {
             self.timePeriod = timePeriod
             self.user = user
             self.usageItems = usageItems
-            self.repository = repository
             self.product = product
-            self.sku = sku
+            self.model = model
         }
     }
 }
 
-extension GitHub.BillingUsageSummaryReportUser {
+extension GitHub.BillingPremiumRequestUsageReportUser {
     @Coded(keys: .snake, nulls: .omitted)
     public struct TimePeriod: Hashable, Sendable, JSON.Coded {
         public var year: Int64
@@ -48,11 +45,12 @@ extension GitHub.BillingUsageSummaryReportUser {
     }
 }
 
-extension GitHub.BillingUsageSummaryReportUser {
+extension GitHub.BillingPremiumRequestUsageReportUser {
     @Coded(keys: .snake, nulls: .omitted)
     public struct UsageItems: Hashable, Sendable, JSON.Coded {
         public var product: Swift.String
         public var sku: Swift.String
+        public var model: Swift.String
         @Named("unitType")
         public var unitType: Swift.String
         @Named("pricePerUnit")
@@ -73,6 +71,7 @@ extension GitHub.BillingUsageSummaryReportUser {
         public init(
             product: Swift.String,
             sku: Swift.String,
+            model: Swift.String,
             unitType: Swift.String,
             pricePerUnit: Double,
             grossQuantity: Double,
@@ -84,6 +83,7 @@ extension GitHub.BillingUsageSummaryReportUser {
         ) {
             self.product = product
             self.sku = sku
+            self.model = model
             self.unitType = unitType
             self.pricePerUnit = pricePerUnit
             self.grossQuantity = grossQuantity

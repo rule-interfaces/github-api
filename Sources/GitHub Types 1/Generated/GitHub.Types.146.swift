@@ -1,93 +1,47 @@
 public import Coder
 public import GitHub
-public import IETF_RFC_3986
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3986
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DiffEntry: Hashable, Sendable, JSON.Coded {
-        public var filename: Swift.String
-        public var status: GitHub.DiffEntry.Status
-        public var additions: Int64
-        public var deletions: Int64
-        public var changes: Int64
-        public var blobUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var rawUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var sha: Swift.String?
-        public var contentsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var patch: Swift.String?
-        public var previousFilename: Swift.String?
+    public struct PullRequestArtifactVersion: Hashable, Sendable, JSON.Coded {
+        public var version: Int64
+        public var name: Swift.String
+        public var body: Swift.String
+        public var commitOid: Swift.String?
+        public var actor: GitHub.PullRequestArtifactVersion.Actor?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            filename: Swift.String,
-            status: GitHub.DiffEntry.Status,
-            additions: Int64,
-            deletions: Int64,
-            changes: Int64,
-            blobUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            rawUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            sha: Swift.String? = nil,
-            contentsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            patch: Swift.String? = nil,
-            previousFilename: Swift.String? = nil
+            version: Int64,
+            name: Swift.String,
+            body: Swift.String,
+            commitOid: Swift.String? = nil,
+            actor: GitHub.PullRequestArtifactVersion.Actor? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.filename = filename
-            self.status = status
-            self.additions = additions
-            self.deletions = deletions
-            self.changes = changes
-            self.blobUrl = blobUrl
-            self.rawUrl = rawUrl
-            self.sha = sha
-            self.contentsUrl = contentsUrl
-            self.patch = patch
-            self.previousFilename = previousFilename
+            self.version = version
+            self.name = name
+            self.body = body
+            self.commitOid = commitOid
+            self.actor = actor
+            self.createdAt = createdAt
         }
     }
 }
 
-extension GitHub.DiffEntry.Status {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "added": .added
-            case "removed": .removed
-            case "modified": .modified
-            case "renamed": .renamed
-            case "copied": .copied
-            case "changed": .changed
-            case "unchanged": .unchanged
-            default: .other(rawValue)
-            }
-    }
+extension GitHub.PullRequestArtifactVersion {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Actor: Hashable, Sendable, JSON.Coded {
+        public var login: Swift.String
+        public var id: Int64
 
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .added: "added"
-        case .removed: "removed"
-        case .modified: "modified"
-        case .renamed: "renamed"
-        case .copied: "copied"
-        case .changed: "changed"
-        case .unchanged: "unchanged"
-        case .other(let value): value
+        public init(login: Swift.String, id: Int64) {
+            self.login = login
+            self.id = id
         }
-    }
-}
-
-extension GitHub.DiffEntry {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case added
-        case removed
-        case modified
-        case renamed
-        case copied
-        case changed
-        case unchanged
-        case other(Swift.String)
     }
 }

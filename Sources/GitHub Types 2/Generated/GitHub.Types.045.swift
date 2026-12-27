@@ -7,22 +7,20 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RulesetVersionWithState: Hashable, Sendable, JSON.Coded {
+    public struct RulesetVersion: Hashable, Sendable, JSON.Coded {
         public var versionId: Int64
-        public var actor: GitHub.RulesetVersionWithState.Actor
+        public var actor: GitHub.RulesetVersion.Actor
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var state: JSON
 
-        public init(versionId: Int64, actor: GitHub.RulesetVersionWithState.Actor, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, state: JSON) {
+        public init(versionId: Int64, actor: GitHub.RulesetVersion.Actor, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
             self.versionId = versionId
             self.actor = actor
             self.updatedAt = updatedAt
-            self.state = state
         }
     }
 }
 
-extension GitHub.RulesetVersionWithState {
+extension GitHub.RulesetVersion {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: Int64?

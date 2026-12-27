@@ -1,4 +1,5 @@
 public import Coder
+import Coder_Macros
 public import GitHub
 public import IETF_RFC_3339
 public import IETF_RFC_3986
@@ -9,120 +10,138 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TimelineCommittedEvent: Hashable, Sendable, JSON.Coded {
-        public var sha: Swift.String
+    public struct TimelineReviewedEvent: Hashable, Sendable, JSON.Coded {
+        public var event: Swift.String
+        public var id: Int64
         public var nodeId: Swift.String
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var author: GitHub.TimelineCommittedEvent.Author
-        public var committer: GitHub.TimelineCommittedEvent.Committer
-        public var message: Swift.String
-        public var tree: GitHub.TimelineCommittedEvent.Tree
-        public var parents: [GitHub.TimelineCommittedEvent.Parents]
-        public var verification: GitHub.TimelineCommittedEvent.Verification
+        public var user: GitHub.SimpleUser
+        public var state: Swift.String
         public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var event: Swift.String?
+        public var pullRequestUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        @Named("_links")
+        public var links: GitHub.TimelineReviewedEvent.Links
+        public var commitId: Swift.String
+        public var authorAssociation: GitHub.TimelineReviewedEvent.AuthorAssociation
+        public var body: Swift.String?
+        public var submittedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var bodyHtml: Swift.String?
+        public var bodyText: Swift.String?
 
         public init(
-            sha: Swift.String,
+            event: Swift.String,
+            id: Int64,
             nodeId: Swift.String,
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            author: GitHub.TimelineCommittedEvent.Author,
-            committer: GitHub.TimelineCommittedEvent.Committer,
-            message: Swift.String,
-            tree: GitHub.TimelineCommittedEvent.Tree,
-            parents: [GitHub.TimelineCommittedEvent.Parents],
-            verification: GitHub.TimelineCommittedEvent.Verification,
+            user: GitHub.SimpleUser,
+            state: Swift.String,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            event: Swift.String? = nil
+            pullRequestUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            links: GitHub.TimelineReviewedEvent.Links,
+            commitId: Swift.String,
+            authorAssociation: GitHub.TimelineReviewedEvent.AuthorAssociation,
+            body: Swift.String? = nil,
+            submittedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            bodyHtml: Swift.String? = nil,
+            bodyText: Swift.String? = nil
         ) {
-            self.sha = sha
-            self.nodeId = nodeId
-            self.url = url
-            self.author = author
-            self.committer = committer
-            self.message = message
-            self.tree = tree
-            self.parents = parents
-            self.verification = verification
-            self.htmlUrl = htmlUrl
             self.event = event
-        }
-    }
-}
-
-extension GitHub.TimelineCommittedEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Author: Hashable, Sendable, JSON.Coded {
-        public var date: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var email: Swift.String
-        public var name: Swift.String
-
-        public init(date: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, email: Swift.String, name: Swift.String) {
-            self.date = date
-            self.email = email
-            self.name = name
-        }
-    }
-}
-
-extension GitHub.TimelineCommittedEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Committer: Hashable, Sendable, JSON.Coded {
-        public var date: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var email: Swift.String
-        public var name: Swift.String
-
-        public init(date: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, email: Swift.String, name: Swift.String) {
-            self.date = date
-            self.email = email
-            self.name = name
-        }
-    }
-}
-
-extension GitHub.TimelineCommittedEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Tree: Hashable, Sendable, JSON.Coded {
-        public var sha: Swift.String
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-
-        public init(sha: Swift.String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
-            self.sha = sha
-            self.url = url
-        }
-    }
-}
-
-extension GitHub.TimelineCommittedEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Parents: Hashable, Sendable, JSON.Coded {
-        public var sha: Swift.String
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-
-        public init(sha: Swift.String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
-            self.sha = sha
-            self.url = url
+            self.id = id
+            self.nodeId = nodeId
+            self.user = user
+            self.state = state
             self.htmlUrl = htmlUrl
+            self.pullRequestUrl = pullRequestUrl
+            self.links = links
+            self.commitId = commitId
+            self.authorAssociation = authorAssociation
+            self.body = body
+            self.submittedAt = submittedAt
+            self.updatedAt = updatedAt
+            self.bodyHtml = bodyHtml
+            self.bodyText = bodyText
         }
     }
 }
 
-extension GitHub.TimelineCommittedEvent {
+extension GitHub.TimelineReviewedEvent.Links {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Verification: Hashable, Sendable, JSON.Coded {
-        public var verified: Bool
-        public var reason: Swift.String
-        public var signature: Swift.String?
-        public var payload: Swift.String?
-        public var verifiedAt: Swift.String?
+    public struct Html: Hashable, Sendable, JSON.Coded {
+        public var href: Swift.String
 
-        public init(verified: Bool, reason: Swift.String, signature: Swift.String? = nil, payload: Swift.String? = nil, verifiedAt: Swift.String? = nil) {
-            self.verified = verified
-            self.reason = reason
-            self.signature = signature
-            self.payload = payload
-            self.verifiedAt = verifiedAt
+        public init(href: Swift.String) {
+            self.href = href
         }
+    }
+}
+
+extension GitHub.TimelineReviewedEvent.Links {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PullRequest: Hashable, Sendable, JSON.Coded {
+        public var href: Swift.String
+
+        public init(href: Swift.String) {
+            self.href = href
+        }
+    }
+}
+
+extension GitHub.TimelineReviewedEvent.AuthorAssociation {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "COLLABORATOR": .collaborator
+            case "CONTRIBUTOR": .contributor
+            case "FIRST_TIMER": .firstTimer
+            case "FIRST_TIME_CONTRIBUTOR": .firstTimeContributor
+            case "MANNEQUIN": .mannequin
+            case "MEMBER": .member
+            case "NONE": .none
+            case "OWNER": .owner
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .collaborator: "COLLABORATOR"
+        case .contributor: "CONTRIBUTOR"
+        case .firstTimer: "FIRST_TIMER"
+        case .firstTimeContributor: "FIRST_TIME_CONTRIBUTOR"
+        case .mannequin: "MANNEQUIN"
+        case .member: "MEMBER"
+        case .none: "NONE"
+        case .owner: "OWNER"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.TimelineReviewedEvent {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Links: Hashable, Sendable, JSON.Coded {
+        public var html: GitHub.TimelineReviewedEvent.Links.Html
+        public var pullRequest: GitHub.TimelineReviewedEvent.Links.PullRequest
+
+        public init(html: GitHub.TimelineReviewedEvent.Links.Html, pullRequest: GitHub.TimelineReviewedEvent.Links.PullRequest) {
+            self.html = html
+            self.pullRequest = pullRequest
+        }
+    }
+}
+
+extension GitHub.TimelineReviewedEvent {
+    public enum AuthorAssociation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case collaborator
+        case contributor
+        case firstTimer
+        case firstTimeContributor
+        case mannequin
+        case member
+        case none
+        case owner
+        case other(Swift.String)
     }
 }

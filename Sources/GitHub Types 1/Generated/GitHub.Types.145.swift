@@ -7,35 +7,60 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PullRequestArtifactVersion: Hashable, Sendable, JSON.Coded {
-        public var version: Int64
+    public struct PullRequestArtifact: Hashable, Sendable, JSON.Coded {
+        public var id: Int64
+        public var number: Int64
         public var name: Swift.String
+        public var type: Swift.String
         public var body: Swift.String
+        public var creator: GitHub.PullRequestArtifact.Creator
+        public var updatedByActor: GitHub.PullRequestArtifact.UpdatedByActor?
         public var commitOid: Swift.String?
-        public var actor: GitHub.PullRequestArtifactVersion.Actor?
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            version: Int64,
+            id: Int64,
+            number: Int64,
             name: Swift.String,
+            type: Swift.String,
             body: Swift.String,
+            creator: GitHub.PullRequestArtifact.Creator,
+            updatedByActor: GitHub.PullRequestArtifact.UpdatedByActor? = nil,
             commitOid: Swift.String? = nil,
-            actor: GitHub.PullRequestArtifactVersion.Actor? = nil,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.version = version
+            self.id = id
+            self.number = number
             self.name = name
+            self.type = type
             self.body = body
+            self.creator = creator
+            self.updatedByActor = updatedByActor
             self.commitOid = commitOid
-            self.actor = actor
             self.createdAt = createdAt
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension GitHub.PullRequestArtifactVersion {
+extension GitHub.PullRequestArtifact {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Actor: Hashable, Sendable, JSON.Coded {
+    public struct Creator: Hashable, Sendable, JSON.Coded {
+        public var login: Swift.String
+        public var id: Int64
+
+        public init(login: Swift.String, id: Int64) {
+            self.login = login
+            self.id = id
+        }
+    }
+}
+
+extension GitHub.PullRequestArtifact {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UpdatedByActor: Hashable, Sendable, JSON.Coded {
         public var login: Swift.String
         public var id: Int64
 

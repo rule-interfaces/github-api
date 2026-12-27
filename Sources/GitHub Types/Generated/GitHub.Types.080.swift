@@ -5,17 +5,19 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RenamedIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct ReviewRequestedIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
         public var actor: GitHub.SimpleUser
         public var event: Swift.String
         public var createdAt: Swift.String
-        public var rename: GitHub.RenamedIssueEvent.Rename
+        public var reviewRequester: GitHub.SimpleUser
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
+        public var requestedTeam: GitHub.Team?
+        public var requestedReviewer: GitHub.SimpleUser?
 
         public init(
             id: Int64,
@@ -24,10 +26,12 @@ extension GitHub {
             actor: GitHub.SimpleUser,
             event: Swift.String,
             createdAt: Swift.String,
-            rename: GitHub.RenamedIssueEvent.Rename,
+            reviewRequester: GitHub.SimpleUser,
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
-            performedViaGithubApp: GitHub.NullableIntegration? = nil
+            performedViaGithubApp: GitHub.NullableIntegration? = nil,
+            requestedTeam: GitHub.Team? = nil,
+            requestedReviewer: GitHub.SimpleUser? = nil
         ) {
             self.id = id
             self.nodeId = nodeId
@@ -35,23 +39,12 @@ extension GitHub {
             self.actor = actor
             self.event = event
             self.createdAt = createdAt
-            self.rename = rename
+            self.reviewRequester = reviewRequester
             self.commitId = commitId
             self.commitUrl = commitUrl
             self.performedViaGithubApp = performedViaGithubApp
-        }
-    }
-}
-
-extension GitHub.RenamedIssueEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Rename: Hashable, Sendable, JSON.Coded {
-        public var from: Swift.String
-        public var to: Swift.String
-
-        public init(from: Swift.String, to: Swift.String) {
-            self.from = from
-            self.to = to
+            self.requestedTeam = requestedTeam
+            self.requestedReviewer = requestedReviewer
         }
     }
 }

@@ -1,23 +1,46 @@
-public import Coder
 public import GitHub
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ActionsVariable: Hashable, Sendable, JSON.Coded {
-        public var name: Swift.String
-        public var value: Swift.String
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public struct ActionsWorkflowAccessToRepository: Hashable, Sendable, JSON.Coded {
+        public var accessLevel: GitHub.ActionsWorkflowAccessToRepository.AccessLevel
 
-        public init(name: Swift.String, value: Swift.String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.name = name
-            self.value = value
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
+        public init(accessLevel: GitHub.ActionsWorkflowAccessToRepository.AccessLevel) {
+            self.accessLevel = accessLevel
         }
+    }
+}
+
+extension GitHub.ActionsWorkflowAccessToRepository.AccessLevel {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "none": .none
+            case "user": .user
+            case "organization": .organization
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .none: "none"
+        case .user: "user"
+        case .organization: "organization"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.ActionsWorkflowAccessToRepository {
+    public enum AccessLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case user
+        case organization
+        case other(Swift.String)
     }
 }

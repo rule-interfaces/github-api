@@ -1,101 +1,61 @@
+public import Coder
 public import GitHub
 public import GitHub_Types_2
+public import IETF_RFC_3339
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRulePullRequest: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRulePullRequest.TypeValue
-        public var parameters: GitHub.RepositoryRulePullRequest.Parameters?
-
-        public init(parameters: GitHub.RepositoryRulePullRequest.Parameters? = nil) {
-            self.parameters = parameters
-            self.type = .pullRequest
-        }
-
-        private init(type: GitHub.RepositoryRulePullRequest.TypeValue, parameters: GitHub.RepositoryRulePullRequest.Parameters?) {
-            self.type = type
-            self.parameters = parameters
-        }
-    }
-}
-
-extension GitHub.RepositoryRulePullRequest.TypeValue {
-    public var description: Swift.String { rawValue }
-}
-
-extension GitHub.RepositoryRulePullRequest.Parameters.AllowedMergeMethods {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "merge": .merge
-            case "squash": .squash
-            case "rebase": .rebase
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .merge: "merge"
-        case .squash: "squash"
-        case .rebase: "rebase"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GitHub.RepositoryRulePullRequest.Parameters {
-    public enum AllowedMergeMethods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case merge
-        case squash
-        case rebase
-        case other(Swift.String)
-    }
-}
-
-extension GitHub.RepositoryRulePullRequest {
-    public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case pullRequest = "pull_request"
-    }
-}
-
-extension GitHub.RepositoryRulePullRequest {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Parameters: Hashable, Sendable, JSON.Coded {
-        public var dismissStaleReviewsOnPush: Bool
-        public var requireCodeOwnerReview: Bool
-        public var requireLastPushApproval: Bool
-        public var requiredApprovingReviewCount: Int64
-        public var requiredReviewThreadResolution: Bool
-        public var allowedMergeMethods: [GitHub.RepositoryRulePullRequest.Parameters.AllowedMergeMethods]?
-        public var dismissalRestriction: GitHub.RepositoryRuleParamsDismissalRestriction?
-        public var requireExtraApprovalForUnattributedChanges: Bool?
-        public var requiredReviewers: [GitHub.RepositoryRuleParamsRequiredReviewerConfiguration]?
+    public struct DeploymentSimple: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var id: Int64
+        public var nodeId: Swift.String
+        public var task: Swift.String
+        public var environment: Swift.String
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var statusesUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var repositoryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var originalEnvironment: Swift.String?
+        public var description: Swift.String?
+        public var transientEnvironment: Bool?
+        public var productionEnvironment: Bool?
+        public var performedViaGithubApp: GitHub.NullableIntegration?
 
         public init(
-            dismissStaleReviewsOnPush: Bool,
-            requireCodeOwnerReview: Bool,
-            requireLastPushApproval: Bool,
-            requiredApprovingReviewCount: Int64,
-            requiredReviewThreadResolution: Bool,
-            allowedMergeMethods: [GitHub.RepositoryRulePullRequest.Parameters.AllowedMergeMethods]? = nil,
-            dismissalRestriction: GitHub.RepositoryRuleParamsDismissalRestriction? = nil,
-            requireExtraApprovalForUnattributedChanges: Bool? = nil,
-            requiredReviewers: [GitHub.RepositoryRuleParamsRequiredReviewerConfiguration]? = nil
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            id: Int64,
+            nodeId: Swift.String,
+            task: Swift.String,
+            environment: Swift.String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            statusesUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            repositoryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            originalEnvironment: Swift.String? = nil,
+            description: Swift.String? = nil,
+            transientEnvironment: Bool? = nil,
+            productionEnvironment: Bool? = nil,
+            performedViaGithubApp: GitHub.NullableIntegration? = nil
         ) {
-            self.dismissStaleReviewsOnPush = dismissStaleReviewsOnPush
-            self.requireCodeOwnerReview = requireCodeOwnerReview
-            self.requireLastPushApproval = requireLastPushApproval
-            self.requiredApprovingReviewCount = requiredApprovingReviewCount
-            self.requiredReviewThreadResolution = requiredReviewThreadResolution
-            self.allowedMergeMethods = allowedMergeMethods
-            self.dismissalRestriction = dismissalRestriction
-            self.requireExtraApprovalForUnattributedChanges = requireExtraApprovalForUnattributedChanges
-            self.requiredReviewers = requiredReviewers
+            self.url = url
+            self.id = id
+            self.nodeId = nodeId
+            self.task = task
+            self.environment = environment
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.statusesUrl = statusesUrl
+            self.repositoryUrl = repositoryUrl
+            self.originalEnvironment = originalEnvironment
+            self.description = description
+            self.transientEnvironment = transientEnvironment
+            self.productionEnvironment = productionEnvironment
+            self.performedViaGithubApp = performedViaGithubApp
         }
     }
 }

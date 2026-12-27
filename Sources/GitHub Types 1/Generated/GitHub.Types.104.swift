@@ -4,63 +4,34 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodespaceMachine: Hashable, Sendable, JSON.Coded {
-        public var name: Swift.String
-        public var displayName: Swift.String
-        public var operatingSystem: Swift.String
-        public var storageInBytes: Int64
-        public var memoryInBytes: Int64
-        public var cpus: Int64
-        public var prebuildAvailability: GitHub.CodespaceMachine.PrebuildAvailability?
+    public struct CodeownersErrors: Hashable, Sendable, JSON.Coded {
+        public var errors: [GitHub.CodeownersErrors.Errors]
 
-        public init(
-            name: Swift.String,
-            displayName: Swift.String,
-            operatingSystem: Swift.String,
-            storageInBytes: Int64,
-            memoryInBytes: Int64,
-            cpus: Int64,
-            prebuildAvailability: GitHub.CodespaceMachine.PrebuildAvailability? = nil
-        ) {
-            self.name = name
-            self.displayName = displayName
-            self.operatingSystem = operatingSystem
-            self.storageInBytes = storageInBytes
-            self.memoryInBytes = memoryInBytes
-            self.cpus = cpus
-            self.prebuildAvailability = prebuildAvailability
+        public init(errors: [GitHub.CodeownersErrors.Errors]) {
+            self.errors = errors
         }
     }
 }
 
-extension GitHub.CodespaceMachine.PrebuildAvailability {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "ready": .ready
-            case "in_progress": .inProgress
-            default: .other(rawValue)
-            }
-    }
+extension GitHub.CodeownersErrors {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Errors: Hashable, Sendable, JSON.Coded {
+        public var line: Int64
+        public var column: Int64
+        public var kind: Swift.String
+        public var message: Swift.String
+        public var path: Swift.String
+        public var source: Swift.String?
+        public var suggestion: Swift.String?
 
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .none: "none"
-        case .ready: "ready"
-        case .inProgress: "in_progress"
-        case .other(let value): value
+        public init(line: Int64, column: Int64, kind: Swift.String, message: Swift.String, path: Swift.String, source: Swift.String? = nil, suggestion: Swift.String? = nil) {
+            self.line = line
+            self.column = column
+            self.kind = kind
+            self.message = message
+            self.path = path
+            self.source = source
+            self.suggestion = suggestion
         }
-    }
-}
-
-extension GitHub.CodespaceMachine {
-    public enum PrebuildAvailability: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case ready
-        case inProgress
-        case other(Swift.String)
     }
 }

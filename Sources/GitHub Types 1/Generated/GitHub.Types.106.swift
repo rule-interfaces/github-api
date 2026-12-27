@@ -1,21 +1,14 @@
-public import Coder
 public import GitHub
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepoCodespacesSecret: Hashable, Sendable, JSON.Coded {
-        public var name: Swift.String
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public struct CodespacesPermissionsCheckForDevcontainer: Hashable, Sendable, JSON.Coded {
+        public var accepted: Bool
 
-        public init(name: Swift.String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.name = name
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
+        public init(accepted: Bool) {
+            self.accepted = accepted
         }
     }
 }

@@ -4,19 +4,17 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PushEvent: Hashable, Sendable, JSON.Coded {
-        public var repositoryId: Int64
-        public var pushId: Int64
+    public struct DeleteEvent: Hashable, Sendable, JSON.Coded {
         public var ref: Swift.String
-        public var head: Swift.String
-        public var before: Swift.String
+        public var refType: Swift.String
+        public var fullRef: Swift.String
+        public var pusherType: Swift.String
 
-        public init(repositoryId: Int64, pushId: Int64, ref: Swift.String, head: Swift.String, before: Swift.String) {
-            self.repositoryId = repositoryId
-            self.pushId = pushId
+        public init(ref: Swift.String, refType: Swift.String, fullRef: Swift.String, pusherType: Swift.String) {
             self.ref = ref
-            self.head = head
-            self.before = before
+            self.refType = refType
+            self.fullRef = fullRef
+            self.pusherType = pusherType
         }
     }
 }

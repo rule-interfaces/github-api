@@ -5,19 +5,19 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BillingPremiumRequestUsageReportUser: Hashable, Sendable, JSON.Coded {
+    public struct BillingAiCreditUsageReportUser: Hashable, Sendable, JSON.Coded {
         @Named("timePeriod")
-        public var timePeriod: GitHub.BillingPremiumRequestUsageReportUser.TimePeriod
+        public var timePeriod: GitHub.BillingAiCreditUsageReportUser.TimePeriod
         public var user: Swift.String
         @Named("usageItems")
-        public var usageItems: [GitHub.BillingPremiumRequestUsageReportUser.UsageItems]
+        public var usageItems: [GitHub.BillingAiCreditUsageReportUser.UsageItems]
         public var product: Swift.String?
         public var model: Swift.String?
 
         public init(
-            timePeriod: GitHub.BillingPremiumRequestUsageReportUser.TimePeriod,
+            timePeriod: GitHub.BillingAiCreditUsageReportUser.TimePeriod,
             user: Swift.String,
-            usageItems: [GitHub.BillingPremiumRequestUsageReportUser.UsageItems],
+            usageItems: [GitHub.BillingAiCreditUsageReportUser.UsageItems],
             product: Swift.String? = nil,
             model: Swift.String? = nil
         ) {
@@ -30,7 +30,7 @@ extension GitHub {
     }
 }
 
-extension GitHub.BillingPremiumRequestUsageReportUser {
+extension GitHub.BillingAiCreditUsageReportUser {
     @Coded(keys: .snake, nulls: .omitted)
     public struct TimePeriod: Hashable, Sendable, JSON.Coded {
         public var year: Int64
@@ -45,7 +45,7 @@ extension GitHub.BillingPremiumRequestUsageReportUser {
     }
 }
 
-extension GitHub.BillingPremiumRequestUsageReportUser {
+extension GitHub.BillingAiCreditUsageReportUser {
     @Coded(keys: .snake, nulls: .omitted)
     public struct UsageItems: Hashable, Sendable, JSON.Coded {
         public var product: Swift.String
@@ -67,6 +67,18 @@ extension GitHub.BillingPremiumRequestUsageReportUser {
         public var netQuantity: Double
         @Named("netAmount")
         public var netAmount: Double
+        @Named("tokenInput")
+        public var tokenInput: Int64?
+        @Named("tokenOutput")
+        public var tokenOutput: Int64?
+        @Named("tokenImageInput")
+        public var tokenImageInput: Int64?
+        @Named("tokenImageOutput")
+        public var tokenImageOutput: Int64?
+        @Named("tokenCacheRead")
+        public var tokenCacheRead: Int64?
+        @Named("tokenCacheWrite")
+        public var tokenCacheWrite: Int64?
 
         public init(
             product: Swift.String,
@@ -79,7 +91,13 @@ extension GitHub.BillingPremiumRequestUsageReportUser {
             discountQuantity: Double,
             discountAmount: Double,
             netQuantity: Double,
-            netAmount: Double
+            netAmount: Double,
+            tokenInput: Int64? = nil,
+            tokenOutput: Int64? = nil,
+            tokenImageInput: Int64? = nil,
+            tokenImageOutput: Int64? = nil,
+            tokenCacheRead: Int64? = nil,
+            tokenCacheWrite: Int64? = nil
         ) {
             self.product = product
             self.sku = sku
@@ -92,6 +110,12 @@ extension GitHub.BillingPremiumRequestUsageReportUser {
             self.discountAmount = discountAmount
             self.netQuantity = netQuantity
             self.netAmount = netAmount
+            self.tokenInput = tokenInput
+            self.tokenOutput = tokenOutput
+            self.tokenImageInput = tokenImageInput
+            self.tokenImageOutput = tokenImageOutput
+            self.tokenCacheRead = tokenCacheRead
+            self.tokenCacheWrite = tokenCacheWrite
         }
     }
 }

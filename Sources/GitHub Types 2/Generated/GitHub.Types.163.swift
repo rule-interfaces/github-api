@@ -7,13 +7,11 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecretScanningLocationIssueComment: Hashable, Sendable, JSON.Coded {
-        public var issueCommentUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+    public struct SecretScanningLocationDiscussionTitle: Hashable, Sendable, JSON.Coded {
+        public var discussionTitleUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
 
-        public init(issueCommentUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>, htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
-            self.issueCommentUrl = issueCommentUrl
-            self.htmlUrl = htmlUrl
+        public init(discussionTitleUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
+            self.discussionTitleUrl = discussionTitleUrl
         }
     }
 }

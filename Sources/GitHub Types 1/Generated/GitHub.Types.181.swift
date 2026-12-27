@@ -4,32 +4,21 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GollumEvent: Hashable, Sendable, JSON.Coded {
-        public var pages: [GitHub.GollumEvent.Pages]
+    public struct CreateEvent: Hashable, Sendable, JSON.Coded {
+        public var ref: Swift.String
+        public var refType: Swift.String
+        public var fullRef: Swift.String
+        public var masterBranch: Swift.String
+        public var pusherType: Swift.String
+        public var description: Swift.String?
 
-        public init(pages: [GitHub.GollumEvent.Pages]) {
-            self.pages = pages
-        }
-    }
-}
-
-extension GitHub.GollumEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Pages: Hashable, Sendable, JSON.Coded {
-        public var pageName: Swift.String?
-        public var title: Swift.String?
-        public var summary: Swift.String?
-        public var action: Swift.String?
-        public var sha: Swift.String?
-        public var htmlUrl: Swift.String?
-
-        public init(pageName: Swift.String? = nil, title: Swift.String? = nil, summary: Swift.String? = nil, action: Swift.String? = nil, sha: Swift.String? = nil, htmlUrl: Swift.String? = nil) {
-            self.pageName = pageName
-            self.title = title
-            self.summary = summary
-            self.action = action
-            self.sha = sha
-            self.htmlUrl = htmlUrl
+        public init(ref: Swift.String, refType: Swift.String, fullRef: Swift.String, masterBranch: Swift.String, pusherType: Swift.String, description: Swift.String? = nil) {
+            self.ref = ref
+            self.refType = refType
+            self.fullRef = fullRef
+            self.masterBranch = masterBranch
+            self.pusherType = pusherType
+            self.description = description
         }
     }
 }

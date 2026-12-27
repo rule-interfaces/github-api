@@ -2,7 +2,7 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Contracts_10
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
 
 extension GitHub.Path.Users.ItemStep {
     public struct Project: Sendable {

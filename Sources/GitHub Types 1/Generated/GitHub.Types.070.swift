@@ -1,42 +1,33 @@
-public import Coder
 public import GitHub
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomProperty: Hashable, Sendable, JSON.Coded {
+    public struct CustomPropertyBatchItemPayload: Hashable, Sendable, JSON.Coded {
         public var propertyName: Swift.String
-        public var valueType: GitHub.CustomProperty.ValueType
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var sourceType: GitHub.CustomProperty.SourceType?
+        public var valueType: GitHub.CustomPropertyBatchItemPayload.ValueType
         public var required: Bool?
-        public var defaultValue: GitHub.CustomProperty.DefaultValue?
+        public var defaultValue: GitHub.CustomPropertyBatchItemPayload.DefaultValue?
         public var description: Swift.String?
         public var allowedValues: [Swift.String]?
-        public var valuesEditableBy: GitHub.CustomProperty.ValuesEditableBy?
+        public var valuesEditableBy: GitHub.CustomPropertyBatchItemPayload.ValuesEditableBy?
         public var regex: Swift.String?
         public var requireExplicitValues: Bool?
 
         public init(
             propertyName: Swift.String,
-            valueType: GitHub.CustomProperty.ValueType,
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            sourceType: GitHub.CustomProperty.SourceType? = nil,
+            valueType: GitHub.CustomPropertyBatchItemPayload.ValueType,
             required: Bool? = nil,
-            defaultValue: GitHub.CustomProperty.DefaultValue? = nil,
+            defaultValue: GitHub.CustomPropertyBatchItemPayload.DefaultValue? = nil,
             description: Swift.String? = nil,
             allowedValues: [Swift.String]? = nil,
-            valuesEditableBy: GitHub.CustomProperty.ValuesEditableBy? = nil,
+            valuesEditableBy: GitHub.CustomPropertyBatchItemPayload.ValuesEditableBy? = nil,
             regex: Swift.String? = nil,
             requireExplicitValues: Bool? = nil
         ) {
             self.propertyName = propertyName
             self.valueType = valueType
-            self.url = url
-            self.sourceType = sourceType
             self.required = required
             self.defaultValue = defaultValue
             self.description = description
@@ -48,28 +39,7 @@ extension GitHub {
     }
 }
 
-extension GitHub.CustomProperty.SourceType {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "organization": .organization
-            case "enterprise": .enterprise
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .organization: "organization"
-        case .enterprise: "enterprise"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GitHub.CustomProperty.ValueType {
+extension GitHub.CustomPropertyBatchItemPayload.ValueType {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
@@ -96,7 +66,7 @@ extension GitHub.CustomProperty.ValueType {
     }
 }
 
-extension GitHub.CustomProperty.DefaultValue {
+extension GitHub.CustomPropertyBatchItemPayload.DefaultValue {
     public static var coder: GitHub.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -115,7 +85,7 @@ extension GitHub.CustomProperty.DefaultValue {
     }
 }
 
-extension GitHub.CustomProperty.ValuesEditableBy {
+extension GitHub.CustomPropertyBatchItemPayload.ValuesEditableBy {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
@@ -136,15 +106,7 @@ extension GitHub.CustomProperty.ValuesEditableBy {
     }
 }
 
-extension GitHub.CustomProperty {
-    public enum SourceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case organization
-        case enterprise
-        case other(Swift.String)
-    }
-}
-
-extension GitHub.CustomProperty {
+extension GitHub.CustomPropertyBatchItemPayload {
     public enum ValueType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case string
         case singleSelect
@@ -155,7 +117,7 @@ extension GitHub.CustomProperty {
     }
 }
 
-extension GitHub.CustomProperty {
+extension GitHub.CustomPropertyBatchItemPayload {
     public enum DefaultValue: Hashable, Sendable, JSON.Coded {
         indirect case text(Swift.String)
         indirect case list([Swift.String])
@@ -163,7 +125,7 @@ extension GitHub.CustomProperty {
     }
 }
 
-extension GitHub.CustomProperty {
+extension GitHub.CustomPropertyBatchItemPayload {
     public enum ValuesEditableBy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case orgActors
         case orgAndRepoActors

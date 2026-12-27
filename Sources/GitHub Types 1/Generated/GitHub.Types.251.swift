@@ -4,33 +4,30 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RepositoryRuleCodeQuality: Hashable, Sendable, JSON.Coded {
-        public let type: GitHub.RepositoryRuleCodeQuality.TypeValue
-        public var parameters: GitHub.RepositoryRuleCodeQuality.Parameters?
+    public struct RepositoryRuleParamsCodeScanningTool: Hashable, Sendable, JSON.Coded {
+        public var alertsThreshold: GitHub.RepositoryRuleParamsCodeScanningTool.AlertsThreshold
+        public var securityAlertsThreshold: GitHub.RepositoryRuleParamsCodeScanningTool.SecurityAlertsThreshold
+        public var tool: Swift.String
 
-        public init(parameters: GitHub.RepositoryRuleCodeQuality.Parameters? = nil) {
-            self.parameters = parameters
-            self.type = .codeQuality
-        }
-
-        private init(type: GitHub.RepositoryRuleCodeQuality.TypeValue, parameters: GitHub.RepositoryRuleCodeQuality.Parameters?) {
-            self.type = type
-            self.parameters = parameters
+        public init(
+            alertsThreshold: GitHub.RepositoryRuleParamsCodeScanningTool.AlertsThreshold,
+            securityAlertsThreshold: GitHub.RepositoryRuleParamsCodeScanningTool.SecurityAlertsThreshold,
+            tool: Swift.String
+        ) {
+            self.alertsThreshold = alertsThreshold
+            self.securityAlertsThreshold = securityAlertsThreshold
+            self.tool = tool
         }
     }
 }
 
-extension GitHub.RepositoryRuleCodeQuality.TypeValue {
-    public var description: Swift.String { rawValue }
-}
-
-extension GitHub.RepositoryRuleCodeQuality.Parameters.Severity {
+extension GitHub.RepositoryRuleParamsCodeScanningTool.AlertsThreshold {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
+            case "none": .none
             case "errors": .errors
-            case "warnings": .warnings
-            case "notes": .notes
+            case "errors_and_warnings": .errorsAndWarnings
             case "all": .all
             default: .other(rawValue)
             }
@@ -40,38 +37,59 @@ extension GitHub.RepositoryRuleCodeQuality.Parameters.Severity {
 
     public var description: Swift.String {
         switch self {
+        case .none: "none"
         case .errors: "errors"
-        case .warnings: "warnings"
-        case .notes: "notes"
+        case .errorsAndWarnings: "errors_and_warnings"
         case .all: "all"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.RepositoryRuleCodeQuality.Parameters {
-    public enum Severity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+extension GitHub.RepositoryRuleParamsCodeScanningTool.SecurityAlertsThreshold {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "none": .none
+            case "critical": .critical
+            case "high_or_higher": .highOrHigher
+            case "medium_or_higher": .mediumOrHigher
+            case "all": .all
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .none: "none"
+        case .critical: "critical"
+        case .highOrHigher: "high_or_higher"
+        case .mediumOrHigher: "medium_or_higher"
+        case .all: "all"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.RepositoryRuleParamsCodeScanningTool {
+    public enum AlertsThreshold: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
         case errors
-        case warnings
-        case notes
+        case errorsAndWarnings
         case all
         case other(Swift.String)
     }
 }
 
-extension GitHub.RepositoryRuleCodeQuality {
-    public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case codeQuality = "code_quality"
-    }
-}
-
-extension GitHub.RepositoryRuleCodeQuality {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Parameters: Hashable, Sendable, JSON.Coded {
-        public var severity: GitHub.RepositoryRuleCodeQuality.Parameters.Severity
-
-        public init(severity: GitHub.RepositoryRuleCodeQuality.Parameters.Severity) {
-            self.severity = severity
-        }
+extension GitHub.RepositoryRuleParamsCodeScanningTool {
+    public enum SecurityAlertsThreshold: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case critical
+        case highOrHigher
+        case mediumOrHigher
+        case all
+        case other(Swift.String)
     }
 }

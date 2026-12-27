@@ -1,74 +1,70 @@
 public import Coder
 public import GitHub
+public import IETF_RFC_3339
 public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3339
 import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NullableTeamSimple: Hashable, Sendable, JSON.Coded {
+    public struct EnterpriseTeam: Hashable, Sendable, JSON.Coded {
         public var id: Int64
-        public var nodeId: Swift.String
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var membersUrl: Swift.String
         public var name: Swift.String
-        public var permission: Swift.String
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var repositoriesUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var slug: Swift.String
-        public var type: GitHub.NullableTeamSimple.TypeValue
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var membersUrl: Swift.String
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var description: Swift.String?
-        public var privacy: Swift.String?
-        public var notificationSetting: Swift.String?
-        public var ldapDn: Swift.String?
-        public var organizationId: Int64?
-        public var enterpriseId: Int64?
+        public var syncToOrganizations: Swift.String?
+        public var organizationSelectionType: Swift.String?
+        public var groupId: Swift.String?
+        public var groupName: Swift.String?
+        public var notificationSetting: GitHub.EnterpriseTeam.NotificationSetting?
 
         public init(
             id: Int64,
-            nodeId: Swift.String,
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            membersUrl: Swift.String,
             name: Swift.String,
-            permission: Swift.String,
-            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            repositoriesUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             slug: Swift.String,
-            type: GitHub.NullableTeamSimple.TypeValue,
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            membersUrl: Swift.String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             description: Swift.String? = nil,
-            privacy: Swift.String? = nil,
-            notificationSetting: Swift.String? = nil,
-            ldapDn: Swift.String? = nil,
-            organizationId: Int64? = nil,
-            enterpriseId: Int64? = nil
+            syncToOrganizations: Swift.String? = nil,
+            organizationSelectionType: Swift.String? = nil,
+            groupId: Swift.String? = nil,
+            groupName: Swift.String? = nil,
+            notificationSetting: GitHub.EnterpriseTeam.NotificationSetting? = nil
         ) {
             self.id = id
-            self.nodeId = nodeId
-            self.url = url
-            self.membersUrl = membersUrl
             self.name = name
-            self.permission = permission
-            self.htmlUrl = htmlUrl
-            self.repositoriesUrl = repositoriesUrl
             self.slug = slug
-            self.type = type
+            self.url = url
+            self.htmlUrl = htmlUrl
+            self.membersUrl = membersUrl
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
             self.description = description
-            self.privacy = privacy
+            self.syncToOrganizations = syncToOrganizations
+            self.organizationSelectionType = organizationSelectionType
+            self.groupId = groupId
+            self.groupName = groupName
             self.notificationSetting = notificationSetting
-            self.ldapDn = ldapDn
-            self.organizationId = organizationId
-            self.enterpriseId = enterpriseId
         }
     }
 }
 
-extension GitHub.NullableTeamSimple.TypeValue {
+extension GitHub.EnterpriseTeam.NotificationSetting {
     public init(rawValue: Swift.String) {
         self =
             switch rawValue {
-            case "enterprise": .enterprise
-            case "organization": .organization
+            case "notifications_enabled": .notificationsEnabled
+            case "notifications_disabled": .notificationsDisabled
             default: .other(rawValue)
             }
     }
@@ -77,17 +73,17 @@ extension GitHub.NullableTeamSimple.TypeValue {
 
     public var description: Swift.String {
         switch self {
-        case .enterprise: "enterprise"
-        case .organization: "organization"
+        case .notificationsEnabled: "notifications_enabled"
+        case .notificationsDisabled: "notifications_disabled"
         case .other(let value): value
         }
     }
 }
 
-extension GitHub.NullableTeamSimple {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case enterprise
-        case organization
+extension GitHub.EnterpriseTeam {
+    public enum NotificationSetting: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case notificationsEnabled
+        case notificationsDisabled
         case other(Swift.String)
     }
 }

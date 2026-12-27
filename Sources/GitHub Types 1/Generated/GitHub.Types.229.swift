@@ -1,104 +1,110 @@
-public import Coder
 public import GitHub
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NullableCollaborator: Hashable, Sendable, JSON.Coded {
-        public var login: Swift.String
-        public var id: Int64
-        public var nodeId: Swift.String
-        public var avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var followingUrl: Swift.String
-        public var gistsUrl: Swift.String
-        public var starredUrl: Swift.String
-        public var subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var eventsUrl: Swift.String
-        public var receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var type: Swift.String
-        public var siteAdmin: Bool
-        public var roleName: Swift.String
-        public var email: Swift.String?
+    public struct CodeScanningAlertRule: Hashable, Sendable, JSON.Coded {
+        public var id: Swift.String?
         public var name: Swift.String?
-        public var gravatarId: Swift.String?
-        public var permissions: GitHub.NullableCollaborator.Permissions?
-        public var userViewType: Swift.String?
+        public var severity: GitHub.CodeScanningAlertRule.Severity?
+        public var securitySeverityLevel: GitHub.CodeScanningAlertRule.SecuritySeverityLevel?
+        public var description: Swift.String?
+        public var fullDescription: Swift.String?
+        public var tags: [Swift.String]?
+        public var help: Swift.String?
+        public var helpUri: Swift.String?
 
         public init(
-            login: Swift.String,
-            id: Int64,
-            nodeId: Swift.String,
-            avatarUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            followersUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            followingUrl: Swift.String,
-            gistsUrl: Swift.String,
-            starredUrl: Swift.String,
-            subscriptionsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            organizationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            reposUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            eventsUrl: Swift.String,
-            receivedEventsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            type: Swift.String,
-            siteAdmin: Bool,
-            roleName: Swift.String,
-            email: Swift.String? = nil,
+            id: Swift.String? = nil,
             name: Swift.String? = nil,
-            gravatarId: Swift.String? = nil,
-            permissions: GitHub.NullableCollaborator.Permissions? = nil,
-            userViewType: Swift.String? = nil
+            severity: GitHub.CodeScanningAlertRule.Severity? = nil,
+            securitySeverityLevel: GitHub.CodeScanningAlertRule.SecuritySeverityLevel? = nil,
+            description: Swift.String? = nil,
+            fullDescription: Swift.String? = nil,
+            tags: [Swift.String]? = nil,
+            help: Swift.String? = nil,
+            helpUri: Swift.String? = nil
         ) {
-            self.login = login
             self.id = id
-            self.nodeId = nodeId
-            self.avatarUrl = avatarUrl
-            self.url = url
-            self.htmlUrl = htmlUrl
-            self.followersUrl = followersUrl
-            self.followingUrl = followingUrl
-            self.gistsUrl = gistsUrl
-            self.starredUrl = starredUrl
-            self.subscriptionsUrl = subscriptionsUrl
-            self.organizationsUrl = organizationsUrl
-            self.reposUrl = reposUrl
-            self.eventsUrl = eventsUrl
-            self.receivedEventsUrl = receivedEventsUrl
-            self.type = type
-            self.siteAdmin = siteAdmin
-            self.roleName = roleName
-            self.email = email
             self.name = name
-            self.gravatarId = gravatarId
-            self.permissions = permissions
-            self.userViewType = userViewType
+            self.severity = severity
+            self.securitySeverityLevel = securitySeverityLevel
+            self.description = description
+            self.fullDescription = fullDescription
+            self.tags = tags
+            self.help = help
+            self.helpUri = helpUri
         }
     }
 }
 
-extension GitHub.NullableCollaborator {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Permissions: Hashable, Sendable, JSON.Coded {
-        public var pull: Bool
-        public var push: Bool
-        public var admin: Bool
-        public var triage: Bool?
-        public var maintain: Bool?
+extension GitHub.CodeScanningAlertRule.Severity {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "none": .none
+            case "note": .note
+            case "warning": .warning
+            case "error": .error
+            default: .other(rawValue)
+            }
+    }
 
-        public init(pull: Bool, push: Bool, admin: Bool, triage: Bool? = nil, maintain: Bool? = nil) {
-            self.pull = pull
-            self.push = push
-            self.admin = admin
-            self.triage = triage
-            self.maintain = maintain
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .none: "none"
+        case .note: "note"
+        case .warning: "warning"
+        case .error: "error"
+        case .other(let value): value
         }
+    }
+}
+
+extension GitHub.CodeScanningAlertRule.SecuritySeverityLevel {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "critical": .critical
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .critical: "critical"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.CodeScanningAlertRule {
+    public enum Severity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case note
+        case warning
+        case error
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.CodeScanningAlertRule {
+    public enum SecuritySeverityLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case critical
+        case other(Swift.String)
     }
 }

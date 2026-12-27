@@ -1,47 +1,59 @@
 public import GitHub
+public import GitHub_Types_1
 public import GitHub_Types_2
 public import JSON
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NullableIssueReference: Hashable, Sendable, JSON.Coded {
-        public var number: Int64
-        public var title: Swift.String
-        public var state: Swift.String
-        public var repository: GitHub.SimpleRepository
-        public var stateReason: Swift.String?
-        public var issueType: GitHub.NullableIssueReference.IssueType?
+    public struct LabeledIssueEvent: Hashable, Sendable, JSON.Coded {
+        public var id: Int64
+        public var nodeId: Swift.String
+        public var url: Swift.String
+        public var actor: GitHub.SimpleUser
+        public var event: Swift.String
+        public var createdAt: Swift.String
+        public var label: GitHub.LabeledIssueEvent.Label
+        public var commitId: Swift.String?
+        public var commitUrl: Swift.String?
+        public var performedViaGithubApp: GitHub.NullableIntegration?
+        public var intent: GitHub.NullableIssueEventIntent?
 
         public init(
-            number: Int64,
-            title: Swift.String,
-            state: Swift.String,
-            repository: GitHub.SimpleRepository,
-            stateReason: Swift.String? = nil,
-            issueType: GitHub.NullableIssueReference.IssueType? = nil
+            id: Int64,
+            nodeId: Swift.String,
+            url: Swift.String,
+            actor: GitHub.SimpleUser,
+            event: Swift.String,
+            createdAt: Swift.String,
+            label: GitHub.LabeledIssueEvent.Label,
+            commitId: Swift.String? = nil,
+            commitUrl: Swift.String? = nil,
+            performedViaGithubApp: GitHub.NullableIntegration? = nil,
+            intent: GitHub.NullableIssueEventIntent? = nil
         ) {
-            self.number = number
-            self.title = title
-            self.state = state
-            self.repository = repository
-            self.stateReason = stateReason
-            self.issueType = issueType
+            self.id = id
+            self.nodeId = nodeId
+            self.url = url
+            self.actor = actor
+            self.event = event
+            self.createdAt = createdAt
+            self.label = label
+            self.commitId = commitId
+            self.commitUrl = commitUrl
+            self.performedViaGithubApp = performedViaGithubApp
+            self.intent = intent
         }
     }
 }
 
-extension GitHub.NullableIssueReference {
+extension GitHub.LabeledIssueEvent {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssueType: Hashable, Sendable, JSON.Coded {
-        public var id: Int64
-        public var nodeId: Swift.String
+    public struct Label: Hashable, Sendable, JSON.Coded {
         public var name: Swift.String
-        public var color: Swift.String?
+        public var color: Swift.String
 
-        public init(id: Int64, nodeId: Swift.String, name: Swift.String, color: Swift.String? = nil) {
-            self.id = id
-            self.nodeId = nodeId
+        public init(name: Swift.String, color: Swift.String) {
             self.name = name
             self.color = color
         }

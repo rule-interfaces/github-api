@@ -1,98 +1,62 @@
+public import Coder
+public import Email
+import Email_JSON
 public import GitHub
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeQualityFindingRule: Hashable, Sendable, JSON.Coded {
+    public struct NullableSimpleCommit: Hashable, Sendable, JSON.Coded {
         public var id: Swift.String
-        public var title: Swift.String
-        public var description: Swift.String
-        public var severity: GitHub.CodeQualityFindingRule.Severity
-        public var category: GitHub.CodeQualityFindingRule.Category
-        public var help: Swift.String?
+        public var treeId: Swift.String
+        public var message: Swift.String
+        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var author: GitHub.NullableSimpleCommit.Author?
+        public var committer: GitHub.NullableSimpleCommit.Committer?
 
         public init(
             id: Swift.String,
-            title: Swift.String,
-            description: Swift.String,
-            severity: GitHub.CodeQualityFindingRule.Severity,
-            category: GitHub.CodeQualityFindingRule.Category,
-            help: Swift.String? = nil
+            treeId: Swift.String,
+            message: Swift.String,
+            timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            author: GitHub.NullableSimpleCommit.Author? = nil,
+            committer: GitHub.NullableSimpleCommit.Committer? = nil
         ) {
             self.id = id
-            self.title = title
-            self.description = description
-            self.severity = severity
-            self.category = category
-            self.help = help
+            self.treeId = treeId
+            self.message = message
+            self.timestamp = timestamp
+            self.author = author
+            self.committer = committer
         }
     }
 }
 
-extension GitHub.CodeQualityFindingRule.Severity {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "error": .error
-            case "warning": .warning
-            case "note": .note
-            case "none": .none
-            default: .other(rawValue)
-            }
-    }
+extension GitHub.NullableSimpleCommit {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Author: Hashable, Sendable, JSON.Coded {
+        public var name: Swift.String
+        public var email: Coder::Coder.Text<Email::Email.Address>
 
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .error: "error"
-        case .warning: "warning"
-        case .note: "note"
-        case .none: "none"
-        case .other(let value): value
+        public init(name: Swift.String, email: Coder::Coder.Text<Email::Email.Address>) {
+            self.name = name
+            self.email = email
         }
     }
 }
 
-extension GitHub.CodeQualityFindingRule.Category {
-    public init(rawValue: Swift.String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "maintainability": .maintainability
-            case "reliability": .reliability
-            default: .other(rawValue)
-            }
-    }
+extension GitHub.NullableSimpleCommit {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Committer: Hashable, Sendable, JSON.Coded {
+        public var name: Swift.String
+        public var email: Coder::Coder.Text<Email::Email.Address>
 
-    public var rawValue: Swift.String { description }
-
-    public var description: Swift.String {
-        switch self {
-        case .none: "none"
-        case .maintainability: "maintainability"
-        case .reliability: "reliability"
-        case .other(let value): value
+        public init(name: Swift.String, email: Coder::Coder.Text<Email::Email.Address>) {
+            self.name = name
+            self.email = email
         }
-    }
-}
-
-extension GitHub.CodeQualityFindingRule {
-    public enum Severity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case error
-        case warning
-        case note
-        case none
-        case other(Swift.String)
-    }
-}
-
-extension GitHub.CodeQualityFindingRule {
-    public enum Category: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case maintainability
-        case reliability
-        case other(Swift.String)
     }
 }

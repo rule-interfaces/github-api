@@ -1,12 +1,18 @@
 public import GitHub
+import GitHub_API_Contracts_1
 public import GitHub_API_Contracts_10
 public import GitHub_API_Contracts_11
 public import GitHub_API_Contracts_12
+import GitHub_API_Contracts_2
+import GitHub_API_Contracts_3
+import GitHub_API_Contracts_4
+import GitHub_API_Contracts_5
+import GitHub_API_Contracts_6
 public import GitHub_API_Contracts_7
 public import GitHub_API_Contracts_8
 public import GitHub_API_Contracts_9
 public import GitHub_Types
-public import GitHub_Types_2
+public import GitHub_Types_1
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON

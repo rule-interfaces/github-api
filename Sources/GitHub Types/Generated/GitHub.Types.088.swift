@@ -6,7 +6,7 @@ public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssueTypeAddedIssueEvent: Hashable, Sendable, JSON.Coded {
+    public struct IssueTypeRemovedIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
         public var url: Swift.String
@@ -16,7 +16,7 @@ extension GitHub {
         public var commitId: Swift.String?
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
-        public var issueType: GitHub.IssueTypeWebhook?
+        public var prevIssueType: GitHub.IssueTypeWebhook?
         public var intent: GitHub.NullableIssueEventIntent?
 
         public init(
@@ -29,7 +29,7 @@ extension GitHub {
             commitId: Swift.String? = nil,
             commitUrl: Swift.String? = nil,
             performedViaGithubApp: GitHub.NullableIntegration? = nil,
-            issueType: GitHub.IssueTypeWebhook? = nil,
+            prevIssueType: GitHub.IssueTypeWebhook? = nil,
             intent: GitHub.NullableIssueEventIntent? = nil
         ) {
             self.id = id
@@ -41,7 +41,7 @@ extension GitHub {
             self.commitId = commitId
             self.commitUrl = commitUrl
             self.performedViaGithubApp = performedViaGithubApp
-            self.issueType = issueType
+            self.prevIssueType = prevIssueType
             self.intent = intent
         }
     }

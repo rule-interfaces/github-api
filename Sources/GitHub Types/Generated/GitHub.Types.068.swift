@@ -1,114 +1,101 @@
-public import Coder
 public import GitHub
-public import GitHub_Types_1
 public import GitHub_Types_2
-public import IETF_RFC_3339
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReleaseEvent: Hashable, Sendable, JSON.Coded {
-        public var action: Swift.String
-        public var release: GitHub.ReleaseEvent.Release
+    public struct RepositoryRulePullRequest: Hashable, Sendable, JSON.Coded {
+        public let type: GitHub.RepositoryRulePullRequest.TypeValue
+        public var parameters: GitHub.RepositoryRulePullRequest.Parameters?
 
-        public init(action: Swift.String, release: GitHub.ReleaseEvent.Release) {
-            self.action = action
-            self.release = release
+        public init(parameters: GitHub.RepositoryRulePullRequest.Parameters? = nil) {
+            self.parameters = parameters
+            self.type = .pullRequest
+        }
+
+        private init(type: GitHub.RepositoryRulePullRequest.TypeValue, parameters: GitHub.RepositoryRulePullRequest.Parameters?) {
+            self.type = type
+            self.parameters = parameters
         }
     }
 }
 
-extension GitHub.ReleaseEvent {
+extension GitHub.RepositoryRulePullRequest.TypeValue {
+    public var description: Swift.String { rawValue }
+}
+
+extension GitHub.RepositoryRulePullRequest.Parameters.AllowedMergeMethods {
+    public init(rawValue: Swift.String) {
+        self =
+            switch rawValue {
+            case "merge": .merge
+            case "squash": .squash
+            case "rebase": .rebase
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: Swift.String { description }
+
+    public var description: Swift.String {
+        switch self {
+        case .merge: "merge"
+        case .squash: "squash"
+        case .rebase: "rebase"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GitHub.RepositoryRulePullRequest.Parameters {
+    public enum AllowedMergeMethods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case merge
+        case squash
+        case rebase
+        case other(Swift.String)
+    }
+}
+
+extension GitHub.RepositoryRulePullRequest {
+    public enum TypeValue: Swift.String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case pullRequest = "pull_request"
+    }
+}
+
+extension GitHub.RepositoryRulePullRequest {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Release: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var assetsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var uploadUrl: Swift.String
-        public var id: Int64
-        public var nodeId: Swift.String
-        public var tagName: Swift.String
-        public var targetCommitish: Swift.String
-        public var draft: Bool
-        public var prerelease: Bool
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var author: GitHub.SimpleUser
-        public var assets: [GitHub.ReleaseAsset]
-        public var tarballUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var zipballUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var name: Swift.String?
-        public var body: Swift.String?
-        public var immutable: Bool?
-        public var publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var bodyHtml: Swift.String?
-        public var bodyText: Swift.String?
-        public var mentionsCount: Int64?
-        public var discussionUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var reactions: GitHub.ReactionRollup?
-        public var isShortDescriptionHtmlTruncated: Bool?
-        public var shortDescriptionHtml: Swift.String?
+    public struct Parameters: Hashable, Sendable, JSON.Coded {
+        public var dismissStaleReviewsOnPush: Bool
+        public var requireCodeOwnerReview: Bool
+        public var requireLastPushApproval: Bool
+        public var requiredApprovingReviewCount: Int64
+        public var requiredReviewThreadResolution: Bool
+        public var allowedMergeMethods: [GitHub.RepositoryRulePullRequest.Parameters.AllowedMergeMethods]?
+        public var dismissalRestriction: GitHub.RepositoryRuleParamsDismissalRestriction?
+        public var requireExtraApprovalForUnattributedChanges: Bool?
+        public var requiredReviewers: [GitHub.RepositoryRuleParamsRequiredReviewerConfiguration]?
 
         public init(
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            assetsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            uploadUrl: Swift.String,
-            id: Int64,
-            nodeId: Swift.String,
-            tagName: Swift.String,
-            targetCommitish: Swift.String,
-            draft: Bool,
-            prerelease: Bool,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            author: GitHub.SimpleUser,
-            assets: [GitHub.ReleaseAsset],
-            tarballUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            zipballUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            name: Swift.String? = nil,
-            body: Swift.String? = nil,
-            immutable: Bool? = nil,
-            publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            bodyHtml: Swift.String? = nil,
-            bodyText: Swift.String? = nil,
-            mentionsCount: Int64? = nil,
-            discussionUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            reactions: GitHub.ReactionRollup? = nil,
-            isShortDescriptionHtmlTruncated: Bool? = nil,
-            shortDescriptionHtml: Swift.String? = nil
+            dismissStaleReviewsOnPush: Bool,
+            requireCodeOwnerReview: Bool,
+            requireLastPushApproval: Bool,
+            requiredApprovingReviewCount: Int64,
+            requiredReviewThreadResolution: Bool,
+            allowedMergeMethods: [GitHub.RepositoryRulePullRequest.Parameters.AllowedMergeMethods]? = nil,
+            dismissalRestriction: GitHub.RepositoryRuleParamsDismissalRestriction? = nil,
+            requireExtraApprovalForUnattributedChanges: Bool? = nil,
+            requiredReviewers: [GitHub.RepositoryRuleParamsRequiredReviewerConfiguration]? = nil
         ) {
-            self.url = url
-            self.htmlUrl = htmlUrl
-            self.assetsUrl = assetsUrl
-            self.uploadUrl = uploadUrl
-            self.id = id
-            self.nodeId = nodeId
-            self.tagName = tagName
-            self.targetCommitish = targetCommitish
-            self.draft = draft
-            self.prerelease = prerelease
-            self.createdAt = createdAt
-            self.author = author
-            self.assets = assets
-            self.tarballUrl = tarballUrl
-            self.zipballUrl = zipballUrl
-            self.name = name
-            self.body = body
-            self.immutable = immutable
-            self.publishedAt = publishedAt
-            self.updatedAt = updatedAt
-            self.bodyHtml = bodyHtml
-            self.bodyText = bodyText
-            self.mentionsCount = mentionsCount
-            self.discussionUrl = discussionUrl
-            self.reactions = reactions
-            self.isShortDescriptionHtmlTruncated = isShortDescriptionHtmlTruncated
-            self.shortDescriptionHtml = shortDescriptionHtml
+            self.dismissStaleReviewsOnPush = dismissStaleReviewsOnPush
+            self.requireCodeOwnerReview = requireCodeOwnerReview
+            self.requireLastPushApproval = requireLastPushApproval
+            self.requiredApprovingReviewCount = requiredApprovingReviewCount
+            self.requiredReviewThreadResolution = requiredReviewThreadResolution
+            self.allowedMergeMethods = allowedMergeMethods
+            self.dismissalRestriction = dismissalRestriction
+            self.requireExtraApprovalForUnattributedChanges = requireExtraApprovalForUnattributedChanges
+            self.requiredReviewers = requiredReviewers
         }
     }
 }
