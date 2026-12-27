@@ -94,8 +94,8 @@
             owner.flatMap { own[Login($0.underlying.lowercased())] } ?? primary
         }
 
-        public func authorizing(_ client: HTTP.Client, deleting: Bool = false) -> HTTP.Client {
-            if let app { return installing(app, client, deleting: deleting) }
+        public func authorizing(_ client: HTTP.Client, branches: Branches = .kept) -> HTTP.Client {
+            if let app { return installing(app, client, branches: branches) }
             guard !own.isEmpty else { return client }
             return client.prepared { request throws(HTTP.Client.Error) in
                 guard let parts = Asked.parts(of: request), let token = token(for: Asked.owner(parts, of: request)) else { return request }

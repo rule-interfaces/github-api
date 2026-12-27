@@ -15,23 +15,23 @@ extension GitHub.API.Page {
 }
 
 extension GitHub.API.Page.Listed {
-    public init(_ elements: [Element], link: String?) throws(GitHub.Failure) {
-        self.init(elements, next: try GitHub.API.Page.next(link))
+    public init(_ elements: [Element], link header: String?) throws(GitHub.Failure) {
+        self.init(elements, next: try GitHub.API.Page.next(header))
     }
 }
 
 extension GitHub.API.Page.Listed: Sendable where Element: Sendable {}
 
 extension GitHub.API.Page {
-    public static func next(_ link: String?) throws(GitHub.Failure) -> Int64? {
-        guard let link else { return nil }
+    public static func next(_ header: String?) throws(GitHub.Failure) -> Int64? {
+        guard let header else { return nil }
         let links: [IETF.RFC.`8288`.Link]
         do throws(IETF.RFC.`9110`.Field.Error) {
-            let field = IETF.RFC.`9110`.Field(name: .init(unchecked: "Link"), value: try .init(link))
+            let field = IETF.RFC.`9110`.Field(name: .init(unchecked: "Link"), value: try .init(header))
             do throws(IETF.RFC.`8288`.Link.Parse.Error) {
                 links = try IETF.RFC.`8288`.Link.Parse()([field])
             } catch {
-                throw IETF.RFC.`9110`.Field.Error.invalidFieldValue(value: link, reason: "\(error)")
+                throw IETF.RFC.`9110`.Field.Error.invalidFieldValue(value: header, reason: "\(error)")
             }
         } catch {
             throw .unreadable

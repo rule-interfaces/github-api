@@ -30,7 +30,7 @@ extension GitHub.API.Page {
         size: Size = .maximum,
         limit: Operation.Walk.Limit,
         unique id: (Element) -> ID,
-        _ read: (GitHub.API.Page) async throws(GitHub.Failure) -> Listed<Element>
+        read: (GitHub.API.Page) async throws(GitHub.Failure) -> Listed<Element>
     ) async throws(Either<GitHub.Failure, Operation.Walk.Error>) -> [Element] {
         var seen: Set<ID> = []
         return try await walk(size: size, limit: limit, read).filter { seen.insert(id($0)).inserted }

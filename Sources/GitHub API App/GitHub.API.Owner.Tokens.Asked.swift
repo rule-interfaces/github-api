@@ -11,8 +11,8 @@
             let elsewhere: Bool
             let permissions: [GitHub.App.Permission]
 
-            init?(_ request: IETF.RFC.`9110`.Message.Request<[Byte]>, parts: [String], deleting: Bool) {
-                guard let permissions = Self.permissions(parts, of: request, deleting: deleting) else { return nil }
+            init?(_ request: IETF.RFC.`9110`.Message.Request<[Byte]>, parts: [String], branches: GitHub.API.Owner.Tokens.Branches) {
+                guard let permissions = Self.permissions(parts, of: request, branches: branches) else { return nil }
                 self.owner = Self.owner(parts, of: request)
                 self.elsewhere = request.method == .get && ["repos", "repositories"].contains(parts.first)
                 self.permissions = permissions
@@ -53,7 +53,7 @@
         static func permissions(
             _ parts: [String],
             of request: IETF.RFC.`9110`.Message.Request<[Byte]>,
-            deleting: Bool
+            branches: GitHub.API.Owner.Tokens.Branches
         ) -> [Permission]? {
             if request.method == .get { return reading }
             if parts == ["graphql"], request.method == .post {
@@ -68,7 +68,7 @@
             switch (request.method, rest.first) {
             case (.post, "actions") where rest.count == 4 && rest.dropFirst().first == "workflows" && rest.last == "dispatches": return starting
             case (.post, "actions") where rest.count == 4 && rest.dropFirst().first == "runs" && rest.last == "rerun-failed-jobs": return starting
-            case (.delete, "git") where deleting && rest.count > 3 && rest.starts(with: ["git", "refs", "heads"]): return deletion
+            case (.delete, "git") where branches == .deleted && rest.count > 3 && rest.starts(with: ["git", "refs", "heads"]): return deletion
             default: return nil
             }
         }

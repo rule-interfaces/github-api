@@ -7,12 +7,12 @@
     import JSON
 
     extension GitHub.API.Owner.Tokens {
-        func installing(_ app: GitHub.App.Tokens, _ client: HTTP.Client, deleting: Bool) -> HTTP.Client {
+        func installing(_ app: GitHub.App.Tokens, _ client: HTTP.Client, branches: Branches) -> HTTP.Client {
             HTTP.Client { [self] request throws(HTTP.Client.Error) in
                 var bare = request
                 bare.headers.remove(.authorization)
                 guard let parts = Asked.parts(of: request) else { return try await client.send(bare) }
-                guard let asked = Asked(request, parts: parts, deleting: deleting) else {
+                guard let asked = Asked(request, parts: parts, branches: branches) else {
                     return Self.refusal("there is no permission for \(request.method) /\(parts.joined(separator: "/"))")
                 }
                 var absent: IETF.RFC.`9110`.Message.Response<[Byte]>?

@@ -80,7 +80,10 @@
             }
 
             static func permissions(_ content: [Byte]?) -> [String: String] {
-                guard let content, let sent = try? JSON.parse(content), let asked = sent["permissions"].object else { return [:] }
+                guard let content else { return [:] }
+                let sent: JSON
+                do { sent = try JSON.parse(content) } catch { return [:] }
+                guard let asked = sent["permissions"].object else { return [:] }
                 var levels: [String: String] = [:]
                 for (name, level) in asked { levels[name] = String(level) }
                 return levels
@@ -104,17 +107,17 @@
             }
         }
 
-        static func client(_ tokens: Tokens, over github: Stand, deleting: Bool = false) throws -> HTTP.Client {
+        static func client(_ tokens: Tokens, over github: Stand, branches: Tokens.Branches = .kept) throws -> HTTP.Client {
             try GitHub.client(
                 token: try #require(tokens.primary),
                 agent: "tests",
                 version: "2022-11-28",
-                over: tokens.authorizing(github.client, deleting: deleting)
+                over: tokens.authorizing(github.client, branches: branches)
             )
         }
 
-        static func api(_ tokens: Tokens, over github: Stand, deleting: Bool = false) throws -> GitHub.Path {
-            GitHub.Path(GitHub.API(over: try client(tokens, over: github, deleting: deleting)))
+        static func api(_ tokens: Tokens, over github: Stand, branches: Tokens.Branches = .kept) throws -> GitHub.Path {
+            GitHub.Path(GitHub.API(over: try client(tokens, over: github, branches: branches)))
         }
 
         static func send(
@@ -152,8 +155,8 @@
         @Test func `a query asks for a token that only reads, of the owner it names or else of acme`() async throws {
             let github = Stand()
             let api = GitHub.GraphQL(over: try Self.client(try Self.tokens(github), over: github))
-            _ = try? await api.repositories(.init(owner: "acme-law"))
-            _ = try? await api.authors(try #require(GitHub.GraphQL.Commit.Authors(nodes: ["C_invented"])))
+            await #expect(throws: GitHub.Failure.self) { _ = try await api.repositories(.init(owner: "acme-law")) }
+            await #expect(throws: GitHub.Failure.self) { _ = try await api.authors(try #require(GitHub.GraphQL.Commit.Authors(nodes: ["C_invented"]))) }
             #expect(github.calls.map(\.owner) == ["acme-law", "acme"])
             #expect(github.calls.allSatisfy { $0.line == "POST /graphql" && $0.permissions == Self.reading })
         }
@@ -176,7 +179,7 @@
         @Test func `adding an issue to the project asks for the organization's projects, and nothing else`() async throws {
             let github = Stand()
             let api = GitHub.GraphQL(over: try Self.client(try Self.tokens(github), over: github))
-            _ = try? await api.add(.init(project: "PVT_invented", content: "I_invented"))
+            await #expect(throws: GitHub.Failure.self) { _ = try await api.add(.init(project: "PVT_invented", content: "I_invented")) }
             #expect(github.calls == [.init(line: "POST /graphql", owner: "acme", permissions: ["organization_projects": "write"])])
         }
 
@@ -186,10 +189,10 @@
             let other = try Self.api(tokens, over: github)
             await #expect(throws: GitHub.Failure.self) { try await other.repos(Self.slug).git.refs("heads/claude/merged").delete() }
             #expect(github.calls.isEmpty)
-            let pass = try Self.api(tokens, over: github, deleting: true)
+            let pass = try Self.api(tokens, over: github, branches: .deleted)
             try await pass.repos(Self.slug).git.refs("heads/claude/merged").delete()
             #expect(github.calls.map(\.permissions) == [["contents": "write"]])
-            _ = try? await pass.repos(Self.slug).branch("main").get()
+            await #expect(throws: GitHub.Failure.self) { _ = try await pass.repos(Self.slug).branch("main").get() }
             #expect(github.calls.last?.permissions == Self.reading)
         }
 

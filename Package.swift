@@ -795,12 +795,6 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
             ]
         ),
-        .testTarget(
-            name: "GitHub API User Tests",
-            dependencies: [
-                .target(name: "GitHub API")
-            ]
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
