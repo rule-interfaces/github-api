@@ -59,6 +59,7 @@ struct `GitHub.Path Tests` {
         try await Self.reads("/actions/runs?branch=main&per_page=20") { _ = try await $0.actions.runs.list(branch: "main", perPage: 20) }
         try await Self.reads("/actions/runs/42") { _ = try await $0.actions.run(42).get() }
         try await Self.reads("/actions/runs/42/jobs?per_page=100&page=1") { _ = try await $0.actions.run(42).jobs.list(perPage: 100, page: 1) }
+        try await Self.reads("/actions/runs/42/jobs?filter=all") { _ = try await $0.actions.run(42).jobs.list(filter: .all) }
         try await Self.reads("/issues?state=open&per_page=100&page=1") { _ = try await $0.issues.list(state: .open, perPage: 100, page: 1) }
         try await Self.reads("/issues/7") { _ = try await $0.issue(7).get() }
         try await Self.reads("/issues/7/comments?per_page=100&page=1") { _ = try await $0.issue(7).comments.list(perPage: 100, page: 1) }

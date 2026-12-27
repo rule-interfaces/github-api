@@ -76,12 +76,13 @@ struct `GitHub.Path Replies Tests` {
             #"{"id":1,"name":"build","started_at":null,"completed_at":null,"conclusion":null}"#,
             of: GitHub.Job.self
         )
-        let passed = GitHub.Example.text(#"{"id":2,"name":"test","conclusion":"success"}"#, of: GitHub.Job.self)
+        let passed = GitHub.Example.text(#"{"id":2,"name":"test","conclusion":"success","run_attempt":2}"#, of: GitHub.Job.self)
         let text = #"{"total_count":2,"jobs":[\#(running),\#(passed)]}"#
         let jobs = try await Wire.path(.ok, text).repos("o", "r").actions.run(9).jobs.list().jobs
         #expect(jobs.map(\.id) == [1, 2])
         #expect(jobs.allSatisfy { $0.startedAt == nil && $0.createdAt == nil })
         #expect(jobs.map(\.conclusion) == [nil, .success])
+        #expect(jobs.map(\.runAttempt) == [nil, 2])
     }
 
     @Test
