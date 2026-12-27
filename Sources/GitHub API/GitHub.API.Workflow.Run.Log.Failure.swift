@@ -55,16 +55,31 @@ extension GitHub.API.Workflow.Run.Log.Failure {
         }
         guard line.utf8.contains(0x1B) else { return line }
         var plain: Substring = ""
-        var escaping = false
+        var escape = Escape.none
         for character in line {
-            if escaping {
-                if character.isLetter { escaping = false }
-            } else if character == "\u{1B}" {
-                escaping = true
-            } else {
-                plain.append(character)
+            switch escape {
+            case .none:
+                if character == "\u{1B}" { escape = .begun } else { plain.append(character) }
+
+            case .begun:
+                switch character {
+                case "[": escape = .control
+                case "]": escape = .command
+                case " "..."/": break
+                default: escape = .none
+                }
+
+            case .control:
+                if ("@"..."~").contains(character) { escape = .none }
+
+            case .command:
+                if character == "\u{7}" { escape = .none } else if character == "\u{1B}" { escape = .begun }
             }
         }
         return plain
+    }
+
+    private enum Escape {
+        case none, begun, control, command
     }
 }
