@@ -3,7 +3,7 @@
     internal import GitHub_API
     internal import IETF_RFC_7515
     internal import IETF_RFC_7518
-    internal import IETF_RFC_8017
+    internal import Signature
 
     extension GitHub.App {
 
@@ -22,26 +22,29 @@
 
         init(
             identity: Swift.String,
-            key: IETF.RFC.`8017`.PrivateKey,
+            key: Signature.RSA.Key,
             now: Swift.Int64
         ) throws(GitHub.App.Error) {
             let issued = now - Self.backdate
             let expires = issued + Self.lifetime
             let claims = #"{"iat":\#(issued),"exp":\#(expires),"iss":"\#(identity)"}"#
-            do throws(IETF.RFC.`7518`.Error) {
-                let signer = try IETF.RFC.`7518`.Signer(.rs256, key: key)
-                self.compact = try Self.unsigned(claims: claims).signed(by: signer).description
+            let unsigned = try Self.unsigned(claims: claims)
+            do throws(Signature.RS256.Error) {
+                self.compact =
+                    try unsigned
+                    .signed { input throws(Signature.RS256.Error) in try Signature.RS256.sign(message: input, key: key) }
+                    .description
             } catch {
                 throw .signing("\(error)")
             }
         }
 
-        static func unsigned(claims: Swift.String) throws(IETF.RFC.`7518`.Error) -> IETF.RFC.`7515`.JWS {
+        static func unsigned(claims: Swift.String) throws(GitHub.App.Error) -> IETF.RFC.`7515`.JWS {
             do throws(IETF.RFC.`7515`.Error) {
                 let header = try IETF.RFC.`7515`.Header(algorithm: IETF.RFC.`7518`.Algorithm.rs256.description, type: "JWT")
                 return IETF.RFC.`7515`.JWS(header: header, payload: [Byte](utf8: claims))
             } catch {
-                throw .unsupported(.rs256)
+                throw .signing("\(error)")
             }
         }
     }

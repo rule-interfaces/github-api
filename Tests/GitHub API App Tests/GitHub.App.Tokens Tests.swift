@@ -12,6 +12,7 @@
     import IETF_RFC_4648
     import IETF_RFC_8017
     import IETF_RFC_9110
+    import Signature
     import Synchronization
     import Testing
 
@@ -84,6 +85,49 @@
             "-----BEGIN \(label)-----\n\(body)\n-----END \(label)-----\n"
         }
 
+        actor Gate {
+            var released = false
+            var waiting: [CheckedContinuation<Void, Never>] = []
+
+            func pass() async {
+                guard !released else { return }
+                await withCheckedContinuation { waiting.append($0) }
+            }
+
+            func release() {
+                released = true
+                for call in waiting { call.resume() }
+                waiting = []
+            }
+        }
+
+        final class Calls: Sendable {
+            // SAFETY: the lock is held for one change of the count and the waiter, by the tokens' clock and the test.
+            private let state = Mutex<(count: Int, awaited: (count: Int, continuation: CheckedContinuation<Void, Never>)?)>((0, nil))
+
+            func moment() -> Int64 {
+                let reached = state.withLock { state -> CheckedContinuation<Void, Never>? in
+                    state.count += 1
+                    guard let awaited = state.awaited, state.count >= awaited.count else { return nil }
+                    state.awaited = nil
+                    return awaited.continuation
+                }
+                reached?.resume()
+                return `GitHub.App.Tokens Tests`.moment
+            }
+
+            func reach(_ count: Int) async {
+                await withCheckedContinuation { continuation in
+                    let isReached = state.withLock { state in
+                        guard state.count < count else { return true }
+                        state.awaited = (count, continuation)
+                        return false
+                    }
+                    if isReached { continuation.resume() }
+                }
+            }
+        }
+
         final class Fake: Sendable {
             // SAFETY: each lock is held for one read or write by the fake's concurrent answers, and guards only the value it holds.
             let asked = Mutex<[String]>([])
@@ -93,6 +137,11 @@
             let bodies = Mutex<[String]>([])
             // SAFETY: as `asked`.
             let expiry = Mutex("2026-12-22T20:00:00Z")
+            let gate: Gate?
+
+            init(gate: Gate? = nil) {
+                self.gate = gate
+            }
 
             var client: HTTP.Client {
                 HTTP.Client.answered { [self] request in
@@ -104,6 +153,7 @@
                     if let content = request.content {
                         bodies.withLock { $0.append(String(decoding: content.map(\.bitPattern), as: UTF8.self)) }
                     }
+                    if request.method == .post { await gate?.pass() }
                     switch "\(request.method) \(path)" {
                     case "GET /orgs/quill/installation": return Self.response(.ok, GitHub.Example.text(#"{"id":7}"#, of: GitHub.Installation.self))
                     case "GET /users/ada/installation": return Self.response(.ok, GitHub.Example.text(#"{"id":8}"#, of: GitHub.Installation.self))
@@ -197,6 +247,42 @@
         }
 
         @Test
+        func `eight callers that wait for one owner share one exchange, and a cancelled one stops no other`() async throws {
+            let gate = Gate()
+            let fake = Fake(gate: gate)
+            let calls = Calls()
+            let tokens = try Self.tokens(fake) { calls.moment() }
+            let waiting = (0..<8).map { _ in Task { try await tokens.token(for: "quill") } }
+            await calls.reach(8)
+            waiting[0].cancel()
+            await gate.release()
+            for call in waiting { #expect(try await call.value.value == "ghs_quill") }
+            #expect(Self.mints(fake) == 1)
+            #expect(fake.asked.withLock { $0.count } == 2)
+        }
+
+        @Test
+        func `a failed exchange reaches every caller that waits for it, holds no secret and is not kept`() async throws {
+            let gate = Gate()
+            let fake = Fake(gate: gate)
+            let calls = Calls()
+            fake.expiry.withLock { $0 = "" }
+            let tokens = try Self.tokens(fake) { calls.moment() }
+            let waiting = (0..<8).map { _ in Task { try await tokens.token(for: "quill") } }
+            await calls.reach(8)
+            await gate.release()
+            for call in waiting {
+                let failure = await #expect(throws: (any Swift.Error).self) { try await call.value }
+                let shown = Self.shown(try #require(failure))
+                #expect(Self.secrets(fake).allSatisfy { !shown.contains($0) })
+            }
+            #expect(Self.mints(fake) == 1)
+            fake.expiry.withLock { $0 = "2026-12-22T20:00:00Z" }
+            #expect(try await tokens.token(for: "quill").value == "ghs_quill")
+            #expect(Self.mints(fake) == 2)
+        }
+
+        @Test
         func `two sets of permissions never share a token`() async throws {
             let fake = Fake()
             let directory = try Self.directory("narrowed")
@@ -247,16 +333,19 @@
         }
 
         @Test
-        func `no token or key shows in a description`() throws {
+        func `no token or key shows in a description`() async throws {
             let token = GitHub.App.Token(value: "ghs_secret", expires: 1)
             let minted = GitHub.InstallationToken(token: "ghs_secret", expiresAt: .init(text: "2026-12-22T20:00:00Z"))
             let key = try GitHub.App.Key(pem: Self.pkcs1)
+            let tokens = try Self.tokens(Fake())
+            _ = try await tokens.token(for: "quill")
+            let app = GitHub.App(identity: "42", key: key, directory: try Self.directory("shown"))
             var shown = ""
-            for value in [token, minted, key, GitHub.App(identity: "42", key: key, directory: try Self.directory("shown"))] as [Any] {
+            for value in [token, minted, key, try Signature.RSA.Key(pem: Self.pkcs1), app, tokens] as [Any] {
                 shown += String(describing: value) + String(reflecting: value)
                 dump(value, to: &shown)
             }
-            #expect(!shown.contains("ghs_secret"))
+            #expect(!shown.contains("ghs_secret") && !shown.contains("ghs_quill"))
             #expect(!shown.contains("modulus") && !shown.contains("exponent"))
         }
 
@@ -326,7 +415,7 @@
             #expect(String(decoding: claims, as: UTF8.self) == #"{"iat":1797965940,"exp":1797966480,"iss":"42"}"#)
             guard case .value(let key) = try GitHub.App.Key(pem: Self.pkcs1) else { return }
             let signature = try #require([Byte](base64URLEncoded: parts[2]))
-            #expect(IETF.RFC.`8017`.RSASSA.PKCS1(.sha256).verify(signature.map(\.bitPattern), for: Array("\(parts[0]).\(parts[1])".utf8), key: key.publicKey))
+            #expect(IETF.RFC.`8017`.RSASSA.PKCS1(.sha256).verify(signature.map(\.bitPattern), for: Array("\(parts[0]).\(parts[1])".utf8), key: key.verifier))
         }
 
         @Test

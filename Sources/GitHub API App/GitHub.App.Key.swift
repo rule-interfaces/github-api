@@ -1,18 +1,14 @@
 #if App
     public import File_System
     public import GitHub_API
-    internal import IETF_RFC_5958
-    internal import IETF_RFC_7468
-    public import IETF_RFC_8017
-    internal import ISO_8824_1
-    internal import ISO_8825_1
+    public import Signature
 
     extension GitHub.App {
 
         // UNFROZEN: the places a key is read from may grow.
         public enum Key: Sendable, Equatable {
 
-            case value(IETF.RFC.`8017`.PrivateKey)
+            case value(Signature.RSA.Key)
 
             case file(File)
 
@@ -29,7 +25,7 @@
 
     extension GitHub.App.Key {
 
-        func signing() throws(GitHub.App.Error) -> IETF.RFC.`8017`.PrivateKey {
+        func signing() throws(GitHub.App.Error) -> Signature.RSA.Key {
             switch self {
             case .value(let key):
                 return key
@@ -45,24 +41,9 @@
             }
         }
 
-        static func parse(_ text: some StringProtocol) throws(GitHub.App.Error) -> IETF.RFC.`8017`.PrivateKey {
-            let message: IETF.RFC.`7468`.Message
-            do throws(IETF.RFC.`7468`.Error) {
-                message = try IETF.RFC.`7468`.Message(ascii: text)
-            } catch {
-                throw .malformedKey
-            }
-            do throws(ISO.`8824`.`1`.Error) {
-                switch message.label.description {
-                case "RSA PRIVATE KEY":
-                    return try IETF.RFC.`8017`.PrivateKey(derEncoded: message.contents)
-
-                case IETF.RFC.`7468`.Label.privateKey.description:
-                    return try IETF.RFC.`8017`.PrivateKey(derEncoded: try IETF.RFC.`5958`.OneAsymmetricKey(derEncoded: message.contents).privateKey)
-
-                default:
-                    throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "not an RSA private key")
-                }
+        static func parse(_ text: some StringProtocol) throws(GitHub.App.Error) -> Signature.RSA.Key {
+            do throws(Signature.RSA.Key.Error) {
+                return try Signature.RSA.Key(pem: text)
             } catch {
                 throw .malformedKey
             }

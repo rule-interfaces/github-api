@@ -7,15 +7,15 @@
     import HTTP_Client_Interface
     import HTTP_Router_Interface
     import IETF_RFC_3339
-    import IETF_RFC_8017
     import IETF_RFC_9110
+    import Signature
     import Time
 
     extension GitHub.App {
 
         public actor Tokens {
             let identity: Swift.String
-            let key: IETF.RFC.`8017`.PrivateKey
+            let key: Signature.RSA.Key
             let agent: Swift.String
             let version: GitHub.API.Version
             let owners: Swift.Set<GitHub.API.Owner.Login>?
@@ -23,6 +23,7 @@
             let client: HTTP.Client
             let now: @Sendable () -> Swift.Int64
             var held: [Held: Token] = [:]
+            var exchanges: [Held: Task<Result<Token, GitHub.Failure>, Never>] = [:]
 
             public init(
                 identity: Swift.String,
@@ -55,6 +56,10 @@
                 self.client = client
                 self.now = now
             }
+
+            isolated deinit {
+                for exchange in exchanges.values { exchange.cancel() }
+            }
         }
     }
 
@@ -81,6 +86,32 @@
                 self.held[held] = token
                 return token
             }
+            return try await (exchanges[held] ?? exchange(for: held, at: moment)).value.get()
+        }
+
+        private func exchange(for held: GitHub.App.Tokens.Held, at moment: Swift.Int64) -> Task<Result<GitHub.App.Token, GitHub.Failure>, Never> {
+            let exchange = Task { await keep(held, at: moment) }
+            exchanges[held] = exchange
+            return exchange
+        }
+
+        private func keep(_ held: GitHub.App.Tokens.Held, at moment: Swift.Int64) async -> Result<GitHub.App.Token, GitHub.Failure> {
+            defer { exchanges[held] = nil }
+            do throws(GitHub.Failure) {
+                let token = try await mint(held, at: moment)
+                self.held = self.held.filter { $0.value.isUsable(at: moment) }
+                self.held[held] = token
+                do throws(GitHub.App.Error) {
+                    try cache?.write(token, owner: held.owner, permissions: held.permissions)
+                } catch {
+                }
+                return .success(token)
+            } catch {
+                return .failure(error)
+            }
+        }
+
+        private func mint(_ held: GitHub.App.Tokens.Held, at moment: Swift.Int64) async throws(GitHub.Failure) -> GitHub.App.Token {
             let assertion: GitHub.App.Assertion
             do throws(GitHub.App.Error) {
                 assertion = try GitHub.App.Assertion(identity: identity, key: key, now: moment)
@@ -94,17 +125,10 @@
                 throw .unprintable
             }
             let github = GitHub.Path(GitHub.API(over: try authorized(by: assertion.compact)))
-            let installation = try await Self.installation(on: owner, asking: github)
+            let installation = try await Self.installation(on: held.owner, asking: github)
             let minted = try await github.app.installation(installation.id).accessTokens(.init(), .init(permissions: requested))
             guard !minted.token.isEmpty, let expires = minted.expiresAt.value else { throw .unreadable }
-            let token = GitHub.App.Token(value: minted.token, expires: Time.Instant(expires).seconds)
-            self.held = self.held.filter { $0.value.isUsable(at: moment) }
-            self.held[held] = token
-            do throws(GitHub.App.Error) {
-                try cache?.write(token, owner: owner, permissions: held.permissions)
-            } catch {
-            }
-            return token
+            return GitHub.App.Token(value: minted.token, expires: Time.Instant(expires).seconds)
         }
 
         public func client(
