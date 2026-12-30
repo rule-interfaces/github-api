@@ -1,10 +1,12 @@
 #if Git
     import Cardinal
+    import Coder
     import Either
     public import Git
     public import Git_Hosting
     public import GitHub_API
     import IETF_RFC_3339
+    import JSON
     import Operation
     import Operation_Walk
     import Time
@@ -45,9 +47,15 @@
             limit: Cardinal,
             over github: GitHub.Path
         ) async throws(Git.Hosting.Failure) -> [Git.Commit] {
-            let from: IETF.RFC.`3339`.DateTime?
+            let moment: IETF.RFC.`3339`.DateTime?
             do throws(IETF.RFC.`3339`.DateTime.Error) {
-                from = if let since { try IETF.RFC.`3339`.DateTime(since) } else { nil }
+                moment = if let since { try IETF.RFC.`3339`.DateTime(since) } else { nil }
+            } catch {
+                throw .unknown
+            }
+            let from: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+            do throws(JSON.Error) {
+                from = if let moment { try Coder::Coder.Text(moment) } else { nil }
             } catch {
                 throw .unknown
             }
@@ -58,7 +66,7 @@
                 let page: GitHub.API.Page.Listed<GitHub.Commit>
                 do throws(GitHub.Failure) {
                     let reply = try await github.repos(repository.owner.name, repository.name).commits.listReply(
-                        since: from.map { .init($0) },
+                        since: from,
                         perPage: GitHub.API.Page.Size.maximum.count,
                         page: number
                     )

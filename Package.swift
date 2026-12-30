@@ -633,10 +633,12 @@ let package = Package(
             dependencies: [
                 .target(name: "GitHub API"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Git"])),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Git"])),
                 .product(name: "Either", package: "either", condition: .when(traits: ["Git"])),
                 .product(name: "Git", package: "git", condition: .when(traits: ["Git"])),
                 .product(name: "Git Hosting", package: "git", condition: .when(traits: ["Git"])),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339", condition: .when(traits: ["Git"])),
+                .product(name: "JSON", package: "json", condition: .when(traits: ["Git"])),
                 .product(name: "Operation", package: "operation", condition: .when(traits: ["Git"])),
                 .product(name: "Operation Walk", package: "operation", condition: .when(traits: ["Git"])),
                 .product(name: "Time", package: "time", condition: .when(traits: ["Git"])),
