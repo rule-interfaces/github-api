@@ -26,6 +26,19 @@
             self.init(repository: repository, path: path, ref: ref)
         }
 
-        public var description: String { "\(repository)/\(path)@\(ref)" }
+        public var description: String {
+            let (owner, name) = (repository.owner.underlying, repository.name.underlying)
+            let (path, ref) = (path.description, ref.description)
+            var text = ""
+            text.reserveCapacity(owner.utf8.count + name.utf8.count + path.utf8.count + ref.utf8.count + 3)
+            text += owner
+            text += "/"
+            text += name
+            text += "/"
+            text += path
+            text += "@"
+            text += ref
+            return text
+        }
     }
 #endif
