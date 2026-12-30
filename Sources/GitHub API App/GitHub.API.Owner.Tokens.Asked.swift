@@ -68,6 +68,7 @@
             switch (request.method, rest.first) {
             case (.post, "actions") where rest.count == 4 && rest.dropFirst().first == "workflows" && rest.last == "dispatches": return starting
             case (.post, "actions") where rest.count == 4 && rest.dropFirst().first == "runs" && rest.last == "rerun-failed-jobs": return starting
+            case (.post, "actions") where rest.count == 4 && rest.dropFirst().first == "runs" && rest.last == "cancel": return starting
             case (.delete, "git") where branches == .deleted && rest.count > 3 && rest.starts(with: ["git", "refs", "heads"]): return deletion
             default: return nil
             }

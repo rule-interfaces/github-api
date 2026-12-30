@@ -176,6 +176,13 @@
             #expect(github.calls == [.init(line: "POST /repos/acme-works/invented/actions/runs/7/rerun-failed-jobs", owner: "acme-works", permissions: ["actions": "write"])])
         }
 
+        @Test func `cancelling a run asks for actions, and nothing else`() async throws {
+            let github = Stand()
+            let api = try Self.api(try Self.tokens(github), over: github)
+            try await api.repos(Self.slug).actions.run(7).cancel()
+            #expect(github.calls == [.init(line: "POST /repos/acme-works/invented/actions/runs/7/cancel", owner: "acme-works", permissions: ["actions": "write"])])
+        }
+
         @Test func `adding an issue to the project asks for the organization's projects, and nothing else`() async throws {
             let github = Stand()
             let api = GitHub.GraphQL(over: try Self.client(try Self.tokens(github), over: github))
