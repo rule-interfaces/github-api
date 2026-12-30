@@ -41,7 +41,7 @@
             }
             guard response.status.isSuccessful else { throw .refused(nil, response.status) }
             do throws(JSON.Error) {
-                let answer = try JSON.parse(String(decoding: (response.content ?? []).map(\.bitPattern), as: UTF8.self))
+                let answer = try JSON.parse(response.content ?? [])
                 let token = String(answer["value"])
                 guard !token.isEmpty else { throw .typeMismatch(expected: "a token", got: "none") }
                 return token

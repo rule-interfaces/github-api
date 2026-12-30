@@ -32,8 +32,6 @@
             name: File.Path.Component
         ) throws(Error) -> Self {
             let directory = try configurationDirectory(named: name)
-            let service = name.description
-
             let key: Key
             if let keyPath {
                 key = .file(File(keyPath))
@@ -44,7 +42,7 @@
                     throw .key("the signing key path \(value) is not a usable path")
                 }
             } else {
-                key = .keychain(service: service)
+                key = .keychain(service: name.description)
             }
 
             let identity: Swift.String
@@ -52,7 +50,7 @@
                 identity = argument
             } else if let value = Environment.read(Variable.identity), !value.isEmpty {
                 identity = value
-            } else if case .keychain = key {
+            } else if case .keychain(let service) = key {
                 identity = try Keychain.identity(service: service)
             } else {
                 throw .identity

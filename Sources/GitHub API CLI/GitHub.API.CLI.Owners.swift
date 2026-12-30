@@ -16,13 +16,12 @@
         public init(arguments: [Swift.String], remote: Swift.String?) {
             let command = GitHub.API.CLI.Command(arguments)
             let checkout = remote.flatMap { GitHub.API.Repository.Slug(remote: $0) }?.owner.underlying
-            let stated: [[Swift.String]] = [
-                command.flagged,
-                command.repositories,
-                command.path(checkout: checkout),
-                command.named,
-            ]
-            self.init(distinct: stated.first { !$0.isEmpty } ?? checkout.map { [$0] } ?? [])
+            var stated = command.flagged
+            if stated.isEmpty { stated = command.repositories }
+            if stated.isEmpty { stated = command.path(checkout: checkout) }
+            if stated.isEmpty { stated = command.named }
+            if stated.isEmpty, let checkout { stated = [checkout] }
+            self.init(distinct: stated)
         }
 
         private init(distinct logins: [Swift.String]) {

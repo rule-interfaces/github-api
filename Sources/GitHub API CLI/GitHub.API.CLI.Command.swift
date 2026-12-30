@@ -32,7 +32,7 @@
         private mutating func read(long argument: Swift.String, then rest: inout ArraySlice<Swift.String>) {
             if let equals = argument.firstIndex(of: "=") {
                 flags.append((Swift.String(argument[..<equals]), Swift.String(argument[argument.index(after: equals)...])))
-            } else if !switches.contains(argument), let value = Self.value(of: argument, from: &rest) {
+            } else if !isSwitch(argument), let value = Self.value(of: argument, from: &rest) {
                 flags.append((argument, value))
             }
         }
@@ -41,7 +41,7 @@
             var letters = argument.dropFirst()
             while let letter = letters.popFirst() {
                 let name = "-\(letter)"
-                if switches.contains(name) { continue }
+                if isSwitch(name) { continue }
                 if letters.first == "=" { letters = letters.dropFirst() }
                 if !letters.isEmpty {
                     flags.append((name, Swift.String(letters)))
@@ -90,7 +90,7 @@
             }
         }
 
-        private var switches: Swift.Set<Swift.String> {
+        private func isSwitch(_ flag: Swift.String) -> Swift.Bool {
             let own: Swift.String
             switch path.joined(separator: " ") {
             case "accessibility", "agent-task list", "codespace list", "extension search", "issue list", "label list", "project view", "release view", "repo license", "repo view", "search code":
@@ -200,7 +200,7 @@
             case "workflow view": own = "-w --web -y --yaml"
             default: own = ""
             }
-            return Swift.Set(own.split(separator: " ").map { Swift.String($0) } + ["--help"])
+            return flag == "--help" || own.split(separator: " ").contains { $0 == flag }
         }
     }
 

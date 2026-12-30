@@ -14,9 +14,10 @@ extension GitHub.API.Repository {
         }
 
         public init?(_ text: some StringProtocol) {
-            let parts = text.split(separator: "/", omittingEmptySubsequences: false)
-            guard parts.count == 2, !parts[0].isEmpty, !parts[1].isEmpty else { return nil }
-            self.init(owner: .init(_unchecked: String(parts[0])), name: .init(_unchecked: String(parts[1])))
+            guard let slash = text.firstIndex(of: "/") else { return nil }
+            let (owner, name) = (text[..<slash], text[text.index(after: slash)...])
+            guard !owner.isEmpty, !name.isEmpty, !name.contains("/") else { return nil }
+            self.init(owner: .init(_unchecked: String(owner)), name: .init(_unchecked: String(name)))
         }
     }
 }

@@ -25,14 +25,15 @@ extension GitHub.API.Page.Listed: Sendable where Element: Sendable {}
 extension GitHub.API.Page {
     public static func next(_ header: String?) throws(GitHub.Failure) -> Int64? {
         guard let header else { return nil }
-        let links: [IETF.RFC.`8288`.Link]
+        let value: IETF.RFC.`9110`.Field.Value
         do throws(IETF.RFC.`9110`.Field.Error) {
-            let field = IETF.RFC.`9110`.Field(name: .init(unchecked: "Link"), value: try .init(header))
-            do throws(IETF.RFC.`8288`.Link.Parse.Error) {
-                links = try IETF.RFC.`8288`.Link.Parse()([field])
-            } catch {
-                throw IETF.RFC.`9110`.Field.Error.invalidFieldValue(value: header, reason: "\(error)")
-            }
+            value = try .init(header)
+        } catch {
+            throw .unreadable
+        }
+        let links: [IETF.RFC.`8288`.Link]
+        do throws(IETF.RFC.`8288`.Link.Parse.Error) {
+            links = try IETF.RFC.`8288`.Link.Parse()([IETF.RFC.`9110`.Field(name: .init(unchecked: "Link"), value: value)])
         } catch {
             throw .unreadable
         }

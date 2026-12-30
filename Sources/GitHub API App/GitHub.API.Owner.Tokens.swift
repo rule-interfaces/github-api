@@ -29,6 +29,7 @@
                 var own: [Login: String] = [:]
                 for owner in owners {
                     guard let token = setting(Self.variable(owner, prefix: prefix)), Self.sendable(token) else { continue }
+                    if own.isEmpty { own.reserveCapacity(owners.count) }
                     own[owner] = token
                 }
                 self.owners = owners
@@ -69,25 +70,56 @@
         public var missing: [Login] { owners.filter { own[$0] == nil } }
 
         public var announcement: String {
+            var text = "github: "
+            text.reserveCapacity(owners.reduce(256) { $0 + 64 + 2 * ($1.underlying.utf8.count + prefix.utf8.count) })
             guard app == nil else {
-                let others = owners.filter { !installed.contains($0) }.map { owner in
-                    own[owner] == nil
-                        ? "\(owner.underlying) is not called: \(variable(owner)) is not set"
-                        : "\(owner.underlying) is called with \(variable(owner))"
+                Self.list(installed, into: &text)
+                text += " are called as the App of "
+                text += identity
+                for owner in owners where !installed.contains(owner) {
+                    text += "; "
+                    text += owner.underlying
+                    text += own[owner] == nil ? " is not called: " : " is called with "
+                    text += variable(owner)
+                    if own[owner] == nil { text += " is not set" }
                 }
-                let called = "\(Self.listed(installed)) are called as the App of \(identity)"
-                return "github: " + ([called] + others).joined(separator: "; ")
+                return text
             }
-            let missing = missing
-            guard !missing.isEmpty else { return "github: each of \(Self.listed(owners)) has a token of its own" }
-            let none = "github: no token of its own for \(Self.listed(missing)) (\(missing.map(variable).joined(separator: ", ")))"
-            if shared != nil { return "\(none); the shared token serves them" }
-            guard own[control] != nil else { return "\(none), and no shared token; no GitHub call is made" }
-            return "\(none), and no shared token; the token of \(control.underlying) serves them, which reads only what is public there"
+            let missing = owners.lazy.filter { own[$0] == nil }
+            guard !missing.isEmpty else {
+                text += "each of "
+                Self.list(owners, into: &text)
+                text += " has a token of its own"
+                return text
+            }
+            text += "no token of its own for "
+            Self.list(missing, into: &text)
+            var separator = " ("
+            for owner in missing {
+                text += separator
+                text += variable(owner)
+                separator = ", "
+            }
+            text += ")"
+            if shared != nil {
+                text += "; the shared token serves them"
+            } else if own[control] == nil {
+                text += ", and no shared token; no GitHub call is made"
+            } else {
+                text += ", and no shared token; the token of "
+                text += control.underlying
+                text += " serves them, which reads only what is public there"
+            }
+            return text
         }
 
-        static func listed(_ owners: [Login]) -> String {
-            owners.map(\.underlying).joined(separator: ", ")
+        static func list(_ owners: some Swift.Sequence<Login>, into text: inout String) {
+            var separator = ""
+            for owner in owners {
+                text += separator
+                text += owner.underlying
+                separator = ", "
+            }
         }
 
         public func token(for owner: Login?) -> String? {

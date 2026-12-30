@@ -54,9 +54,17 @@
         public var description: Swift.String {
             switch self {
             case .value: "GitHub.App.Key.value(redacted)"
-            case .file(let file): "GitHub.App.Key.file(\(file.path))"
-            case .keychain(let service): "GitHub.App.Key.keychain(\(service))"
+            case .file(let file): Self.described("GitHub.App.Key.file(", file.path.description)
+            case .keychain(let service): Self.described("GitHub.App.Key.keychain(", service)
             }
+        }
+
+        private static func described(_ place: Swift.String, _ value: Swift.String) -> Swift.String {
+            var text = place
+            text.reserveCapacity(place.utf8.count + value.utf8.count + 1)
+            text += value
+            text += ")"
+            return text
         }
     }
 

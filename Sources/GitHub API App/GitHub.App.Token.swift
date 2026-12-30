@@ -27,7 +27,14 @@
     }
 
     extension GitHub.App.Token: Swift.CustomStringConvertible {
-        public var description: Swift.String { "GitHub.App.Token(value: redacted, expires: \(expires))" }
+        public var description: Swift.String {
+            var text = ""
+            text.reserveCapacity(64)
+            text += "GitHub.App.Token(value: redacted, expires: "
+            text += expires.description
+            text += ")"
+            return text
+        }
     }
 
     extension GitHub.App.Token: Swift.CustomDebugStringConvertible {

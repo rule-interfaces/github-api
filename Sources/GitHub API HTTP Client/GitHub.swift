@@ -21,13 +21,21 @@
             } catch {
                 throw .invalidFieldValue(value: "", reason: error.description)
             }
+            let authorization = IETF.RFC.`9110`.Field(name: .authorization, value: try .init(bearer.authorizationHeaderValue()))
+            let accept = IETF.RFC.`9110`.Field(name: .accept, value: .init(unchecked: "application/vnd.github+json"))
+            let version = IETF.RFC.`9110`.Field(name: GitHub.API.Version.field, value: try .init(version.description))
             let api =
-                try client
+                client
                 .origin(IETF.RFC.`3986`.URI(unchecked: "https://api.github.com"))
-                .bearer(bearer)
-                .header(IETF.RFC.`9110`.Field(name: .init(unchecked: "Accept"), value: try .init("application/vnd.github+json")))
-                .header(IETF.RFC.`9110`.Field(name: GitHub.API.Version.field, value: try .init(version.description)))
-                .header(agent)
+                .prepared { request throws(HTTP.Client.Error) in
+                    var request = request
+                    if request.headers[agent.name].isEmpty { request.headers.append(agent) }
+                    if request.headers[version.name].isEmpty { request.headers.append(version) }
+                    if request.headers[accept.name].isEmpty { request.headers.append(accept) }
+                    request.headers.remove(.authorization)
+                    request.headers.append(authorization)
+                    return request
+                }
             let web =
                 client
                 .origin(IETF.RFC.`3986`.URI(unchecked: "https://github.com"))

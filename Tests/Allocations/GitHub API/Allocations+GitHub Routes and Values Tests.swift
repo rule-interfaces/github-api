@@ -36,14 +36,14 @@
         @Test
         func `GitHub JSON shapes, which hold their members`() {
             Self.record("GitHub.GraphQL.Commit.Author.Coder.shape", expected: 7) { Benchmark.consume(GitHub.GraphQL.Commit.Author.Coder().shape) }
-            Self.record("GitHub.GraphQL.Commit.Authors.Answer.Coder.shape", expected: 19) { Benchmark.consume(GitHub.GraphQL.Commit.Authors.Answer.Coder().shape) }
+            Self.record("GitHub.GraphQL.Commit.Authors.Answer.Coder.shape", expected: 20) { Benchmark.consume(GitHub.GraphQL.Commit.Authors.Answer.Coder().shape) }
             Self.record("GitHub.GraphQL.Commit.Authors.Coder.shape", expected: 5) { Benchmark.consume(GitHub.GraphQL.Commit.Authors.Coder().shape) }
-            Self.record("GitHub.GraphQL.Commit.Authorship.Coder.shape", expected: 12) { Benchmark.consume(GitHub.GraphQL.Commit.Authorship.Coder().shape) }
+            Self.record("GitHub.GraphQL.Commit.Authorship.Coder.shape", expected: 13) { Benchmark.consume(GitHub.GraphQL.Commit.Authorship.Coder().shape) }
             Self.record("GitHub.API.OAuth.Exchange.Coder.shape", expected: 4) { Benchmark.consume(GitHub.API.OAuth.Exchange.Coder().shape) }
             Self.record("GitHub.API.OAuth.Token.Coder.shape", expected: 3) { Benchmark.consume(GitHub.API.OAuth.Token.Coder().shape) }
-            Self.record("GitHub.GraphQL.Owner.Repositories.Coder.shape", expected: 6) { Benchmark.consume(GitHub.GraphQL.Owner.Repositories.Coder().shape) }
-            Self.record("GitHub.GraphQL.Owner.Repositories.Page.Coder.shape", expected: 18) { Benchmark.consume(GitHub.GraphQL.Owner.Repositories.Page.Coder().shape) }
-            Self.record("GitHub.GraphQL.Project.Addition.Coder.shape", expected: 4) { Benchmark.consume(GitHub.GraphQL.Project.Addition.Coder().shape) }
+            Self.record("GitHub.GraphQL.Owner.Repositories.Coder.shape", expected: 8) { Benchmark.consume(GitHub.GraphQL.Owner.Repositories.Coder().shape) }
+            Self.record("GitHub.GraphQL.Owner.Repositories.Page.Coder.shape", expected: 25) { Benchmark.consume(GitHub.GraphQL.Owner.Repositories.Page.Coder().shape) }
+            Self.record("GitHub.GraphQL.Project.Addition.Coder.shape", expected: 5) { Benchmark.consume(GitHub.GraphQL.Project.Addition.Coder().shape) }
             Self.record("GitHub.GraphQL.Project.Item.Coder.shape", expected: 8) { Benchmark.consume(GitHub.GraphQL.Project.Item.Coder().shape) }
             Self.record("GitHub.GraphQL.Account.Coder.shape", expected: 2) { Benchmark.consume(GitHub.GraphQL.Account.Coder().shape) }
         }
@@ -56,6 +56,17 @@
             Self.record("GitHub.API.OAuth.Authorization.address", expected: 10) {
                 do throws(IETF.RFC.`3986`.Error) {
                     Benchmark.consume(try authorization.address)
+                } catch {}
+            }
+            Self.record("GitHub.API.Download.init(_: String?, location: String?)", expected: 1) {
+                do throws(GitHub.Failure) {
+                    Benchmark.consume(try GitHub.API.Download("a", location: nil))
+                } catch {}
+            }
+            let link = "<https://api.github.com/user/repos?page=3>; rel=\"next\", <https://api.github.com/user/repos?page=50>; rel=\"last\""
+            Self.record("GitHub.API.Page.next(_:)", expected: 25) {
+                do throws(GitHub.Failure) {
+                    Benchmark.consume(try GitHub.API.Page.next(link))
                 } catch {}
             }
             Self.record("GitHub.API.Workflow.Run.Log.Failure.init(log:)", expected: 5) {

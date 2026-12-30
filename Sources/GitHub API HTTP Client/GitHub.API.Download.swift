@@ -32,7 +32,7 @@
         }
 
         public func text(over http: HTTP.Client, agent: String) async throws(GitHub.Failure) -> String {
-            String(decoding: try await bytes(over: http, agent: agent).map(\.bitPattern), as: UTF8.self)
+            String(decoding: try await bytes(over: http, agent: agent), as: UTF8.self)
         }
     }
 #endif
