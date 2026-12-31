@@ -1,34 +1,27 @@
 public import GitHub
 public import GitHub_API_Calls_1
-public import GitHub_API_Contracts_9
+import GitHub_API_Contracts_9
 public import GitHub_Types
 public import GitHub_Types_2
-public import HTTP
-public import HTTP_Router_Reply
 
 extension GitHub.Path.Gist {
-    public struct Forks: Sendable {
+    public struct Comment: Sendable {
         package let contract: GitHubContracts.API
         package let gistId: Swift.String
+        package let commentId: Int64
     }
 }
 
 extension GitHub.Path.Gist {
-    public var forks: GitHub.Path.Gist.Forks { .init(contract: contract, gistId: gistId) }
+    public func comment(_ commentId: Int64) -> GitHub.Path.Gist.Comment { .init(contract: contract, gistId: gistId, commentId: commentId) }
 }
 
-extension GitHub.Path.Gist.Forks {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.GistSimple] {
-        try await self.contract.gists.forks.list(gistId: self.gistId, GitHubContracts9.Gists.Forks.Request.ListQuery(perPage: perPage, page: page)).body
+extension GitHub.Path.Gist.Comment {
+    public func get() async throws(GitHub.Failure) -> GitHub.GistComment { try await self.contract.gists.comments.get(gistId: self.gistId, commentId: self.commentId) }
+
+    public func update(body: Swift.String) async throws(GitHub.Failure) -> GitHub.GistComment {
+        try await self.contract.gists.comments.update(gistId: self.gistId, commentId: self.commentId, GitHubContracts9.Gists.Comments.Request.Update(body: body))
     }
 
-    public func create() async throws(GitHub.Failure) -> GitHub.BaseGist { try await self.contract.gists.forks.create(gistId: self.gistId).body }
-
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Gists.Forks.Reply.ListHeaders, [GitHub.GistSimple]> {
-        try await self.contract.gists.forks.list(gistId: self.gistId, GitHubContracts9.Gists.Forks.Request.ListQuery(perPage: perPage, page: page))
-    }
-
-    public func createReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Gists.Forks.Reply.CreateHeaders, GitHub.BaseGist> {
-        try await self.contract.gists.forks.create(gistId: self.gistId)
-    }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.gists.comments.delete(gistId: self.gistId, commentId: self.commentId) }
 }

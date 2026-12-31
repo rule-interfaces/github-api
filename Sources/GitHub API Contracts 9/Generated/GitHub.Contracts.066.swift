@@ -63,7 +63,7 @@ extension GitHubContracts9.Markdown {
 }
 
 extension GitHubContracts9.Markdown.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var contentLength: Swift.String?
         public var xCommonMarkerVersion: Swift.String?
 

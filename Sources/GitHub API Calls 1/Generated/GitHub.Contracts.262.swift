@@ -5,29 +5,25 @@ public import GitHub_Types
 public import GitHub_Types_1
 
 extension GitHub.Path.Orgs.Item {
-    public struct IssueFields: Sendable {
+    public struct IssueTypes: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item {
-    public var issueFields: GitHub.Path.Orgs.Item.IssueFields { .init(contract: contract, org: org) }
+    public var issueTypes: GitHub.Path.Orgs.Item.IssueTypes { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.IssueFields {
-    public func list() async throws(GitHub.Failure) -> [GitHub.IssueField?] { try await self.contract.orgs.issueFields.list(org: self.org) }
+extension GitHub.Path.Orgs.Item.IssueTypes {
+    public func list() async throws(GitHub.Failure) -> [GitHub.IssueType?] { try await self.contract.orgs.issueTypes.list(org: self.org) }
 
     public func create(
         name: Swift.String,
-        dataType: GitHubContracts2.Orgs.IssueFields.Request.Create.DataType,
+        isEnabled: Bool,
         description: Swift.String? = nil,
-        visibility: GitHubContracts2.Orgs.IssueFields.Request.Create.Visibility? = nil,
-        options: [GitHubContracts2.Orgs.IssueFields.Request.Create.Options]? = nil
-    ) async throws(GitHub.Failure) -> GitHub.IssueField? {
-        try await self.contract.orgs.issueFields.create(
-            org: self.org,
-            GitHubContracts2.Orgs.IssueFields.Request.Create(name: name, dataType: dataType, description: description, visibility: visibility, options: options)
-        )
+        color: GitHubContracts2.Orgs.IssueTypes.Request.Create.Color? = nil
+    ) async throws(GitHub.Failure) -> GitHub.IssueType? {
+        try await self.contract.orgs.issueTypes.create(org: self.org, GitHubContracts2.Orgs.IssueTypes.Request.Create(name: name, isEnabled: isEnabled, description: description, color: color))
     }
 }

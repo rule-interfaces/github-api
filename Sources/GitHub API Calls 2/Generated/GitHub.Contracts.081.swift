@@ -1,29 +1,32 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_4
+public import GitHub_API_Contracts_4
 public import GitHub_Types
-public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Repos.Item.Actions.Variables {
-    public struct Item: Sendable {
+extension GitHub.Path.Repos.Item.Actions {
+    public struct Workflows: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let name: Swift.String
     }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Variables {
-    public func callAsFunction(_ name: Swift.String) -> GitHub.Path.Repos.Item.Actions.Variables.Item { .init(contract: contract, owner: owner, repo: repo, name: name) }
+extension GitHub.Path.Repos.Item.Actions {
+    public var workflows: GitHub.Path.Repos.Item.Actions.Workflows { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Variables.Item {
-    public func get() async throws(GitHub.Failure) -> GitHub.ActionsVariable { try await self.contract.repos.actions.variables.get(owner: self.owner, repo: self.repo, name: self.name) }
-
-    public func update(name: Swift.String? = nil, value: Swift.String? = nil) async throws(GitHub.Failure) {
-        try await self.contract.repos.actions.variables.update(owner: self.owner, repo: self.repo, name: self.name, GitHubContracts4.Repos.Actions.Variables.Request.Update(name: name, value: value))
+extension GitHub.Path.Repos.Item.Actions.Workflows {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts4.Repos.Actions.Workflows.Reply.List {
+        try await self.contract.repos.actions.workflows.list(owner: self.owner, repo: self.repo, GitHubContracts4.Repos.Actions.Workflows.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.actions.variables.delete(owner: self.owner, repo: self.repo, name: self.name) }
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.Workflows.Reply.ListHeaders, GitHubContracts4.Repos.Actions.Workflows.Reply.List> {
+        try await self.contract.repos.actions.workflows.list(owner: self.owner, repo: self.repo, GitHubContracts4.Repos.Actions.Workflows.Request.ListQuery(perPage: perPage, page: page))
+    }
 }

@@ -32,6 +32,7 @@ extension GitHub {
         public var assignees: [GitHub.SimpleUser]?
         public var reachability: GitHub.DependabotAlertWithRepository.Reachability?
 
+        @inline(never)
         public init(
             number: Int64,
             state: GitHub.DependabotAlertWithRepository.State,

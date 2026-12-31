@@ -19,6 +19,7 @@ extension GitHub {
         public var performedViaGithubApp: GitHub.NullableIntegration?
         public var projectCard: GitHub.AddedToProjectIssueEvent.ProjectCard?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

@@ -60,7 +60,7 @@ extension GitHubContracts3.Orgs.PrivateRegistries.PublicKey {
 }
 
 extension GitHubContracts3.Orgs.PrivateRegistries.PublicKey.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

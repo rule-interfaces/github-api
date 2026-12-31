@@ -4,40 +4,30 @@ public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 import GitHub_API_Contracts_5
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
 
-extension GitHub.Path.Repos.Item.Environment.Variables {
-    public struct Item: Sendable {
+extension GitHub.Path.Repos.Item.Environment {
+    public struct ProtectionRule: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
         package let environmentName: Swift.String
-        package let name: Swift.String
+        package let protectionRuleId: Int64
     }
 }
 
-extension GitHub.Path.Repos.Item.Environment.Variables {
-    public func callAsFunction(_ name: Swift.String) -> GitHub.Path.Repos.Item.Environment.Variables.Item {
-        .init(contract: contract, owner: owner, repo: repo, environmentName: environmentName, name: name)
+extension GitHub.Path.Repos.Item.Environment {
+    public func protectionRule(_ protectionRuleId: Int64) -> GitHub.Path.Repos.Item.Environment.ProtectionRule {
+        .init(contract: contract, owner: owner, repo: repo, environmentName: environmentName, protectionRuleId: protectionRuleId)
     }
 }
 
-extension GitHub.Path.Repos.Item.Environment.Variables.Item {
-    public func get() async throws(GitHub.Failure) -> GitHub.ActionsVariable {
-        try await self.contract.repos.environments.variables.get(owner: self.owner, repo: self.repo, environmentName: self.environmentName, name: self.name)
-    }
-
-    public func update(name: Swift.String? = nil, value: Swift.String? = nil) async throws(GitHub.Failure) {
-        try await self.contract.repos.environments.variables.update(
-            owner: self.owner,
-            repo: self.repo,
-            environmentName: self.environmentName,
-            name: self.name,
-            GitHubContracts5.Repos.Environments.Variables.Request.Update(name: name, value: value)
-        )
+extension GitHub.Path.Repos.Item.Environment.ProtectionRule {
+    public func get() async throws(GitHub.Failure) -> GitHub.DeploymentProtectionRule {
+        try await self.contract.repos.environments.deploymentProtectionRules.get(owner: self.owner, repo: self.repo, environmentName: self.environmentName, protectionRuleId: self.protectionRuleId)
     }
 
     public func delete() async throws(GitHub.Failure) {
-        try await self.contract.repos.environments.variables.delete(owner: self.owner, repo: self.repo, environmentName: self.environmentName, name: self.name)
+        try await self.contract.repos.environments.deploymentProtectionRules.delete(owner: self.owner, repo: self.repo, environmentName: self.environmentName, protectionRuleId: self.protectionRuleId)
     }
 }

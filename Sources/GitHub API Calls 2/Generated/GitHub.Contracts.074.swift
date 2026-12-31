@@ -6,7 +6,7 @@ public import GitHub_Types
 public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item.Actions.Runners {
-    public struct RegistrationToken: Sendable {
+    public struct RemoveToken: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,9 +14,9 @@ extension GitHub.Path.Repos.Item.Actions.Runners {
 }
 
 extension GitHub.Path.Repos.Item.Actions.Runners {
-    public var registrationToken: GitHub.Path.Repos.Item.Actions.Runners.RegistrationToken { .init(contract: contract, owner: owner, repo: repo) }
+    public var removeToken: GitHub.Path.Repos.Item.Actions.Runners.RemoveToken { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Runners.RegistrationToken {
-    public func create() async throws(GitHub.Failure) -> GitHub.AuthenticationToken { try await self.contract.repos.actions.runners.registrationToken.create(owner: self.owner, repo: self.repo) }
+extension GitHub.Path.Repos.Item.Actions.Runners.RemoveToken {
+    public func create() async throws(GitHub.Failure) -> GitHub.AuthenticationToken { try await self.contract.repos.actions.runners.removeToken.create(owner: self.owner, repo: self.repo) }
 }

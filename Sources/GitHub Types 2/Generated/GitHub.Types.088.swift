@@ -8,7 +8,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct LicenseContent: Hashable, Sendable, JSON.Coded {
         public var name: Swift.String
         public var path: Swift.String
@@ -58,7 +58,7 @@ extension GitHub {
 }
 
 extension GitHub.LicenseContent {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var git: Coder::Coder.Text<IETF.RFC.`3986`.URI>?

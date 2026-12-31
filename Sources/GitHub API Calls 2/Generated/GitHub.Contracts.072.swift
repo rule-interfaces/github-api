@@ -1,12 +1,11 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_4
+public import GitHub_API_Contracts_4
 public import GitHub_Types
-public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item.Actions.Runners {
-    public struct Downloads: Sendable {
+    public struct GenerateJitconfig: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,9 +13,20 @@ extension GitHub.Path.Repos.Item.Actions.Runners {
 }
 
 extension GitHub.Path.Repos.Item.Actions.Runners {
-    public var downloads: GitHub.Path.Repos.Item.Actions.Runners.Downloads { .init(contract: contract, owner: owner, repo: repo) }
+    public var generateJitconfig: GitHub.Path.Repos.Item.Actions.Runners.GenerateJitconfig { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Runners.Downloads {
-    public func list() async throws(GitHub.Failure) -> [GitHub.RunnerApplication] { try await self.contract.repos.actions.runners.downloads.list(owner: self.owner, repo: self.repo) }
+extension GitHub.Path.Repos.Item.Actions.Runners.GenerateJitconfig {
+    public func create(
+        name: Swift.String,
+        runnerGroupId: Int64,
+        labels: [Swift.String],
+        workFolder: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> GitHubContracts4.Repos.Actions.Runners.GenerateJitconfig.Reply.Create {
+        try await self.contract.repos.actions.runners.generateJitconfig.create(
+            owner: self.owner,
+            repo: self.repo,
+            GitHubContracts4.Repos.Actions.Runners.GenerateJitconfig.Request.Create(name: name, runnerGroupId: runnerGroupId, labels: labels, workFolder: workFolder)
+        )
+    }
 }

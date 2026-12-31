@@ -148,7 +148,7 @@ extension GitHubContracts10.Users.ProjectsV2 {
 }
 
 extension GitHubContracts10.Users.ProjectsV2.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -158,7 +158,7 @@ extension GitHubContracts10.Users.ProjectsV2.Reply {
 }
 
 extension GitHubContracts10.Users.ProjectsV2.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

@@ -1,33 +1,42 @@
+public import Coder
 public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_6
+public import GitHub_API_Contracts_6
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
+public import IETF_RFC_3339
 
-extension GitHub.Path.Repos.Item.Issue {
-    public struct Suggestion: Sendable {
+extension GitHub.Path.Repos.Item {
+    public struct Milestone: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let issueNumber: Int64
-        package let suggestionId: Int64
+        package let milestoneNumber: Int64
     }
 }
 
-extension GitHub.Path.Repos.Item.Issue {
-    public func suggestion(_ suggestionId: Int64) -> GitHub.Path.Repos.Item.Issue.Suggestion {
-        .init(contract: contract, owner: owner, repo: repo, issueNumber: issueNumber, suggestionId: suggestionId)
-    }
+extension GitHub.Path.Repos.Item {
+    public func milestone(_ milestoneNumber: Int64) -> GitHub.Path.Repos.Item.Milestone { .init(contract: contract, owner: owner, repo: repo, milestoneNumber: milestoneNumber) }
 }
 
-extension GitHub.Path.Repos.Item.Issue.Suggestion {
-    public func approve() async throws(GitHub.Failure) -> GitHub.IssueSuggestion {
-        try await self.contract.repos.issues.suggestions.approve(owner: self.owner, repo: self.repo, issueNumber: self.issueNumber, suggestionId: self.suggestionId)
+extension GitHub.Path.Repos.Item.Milestone {
+    public func get() async throws(GitHub.Failure) -> GitHub.Milestone { try await self.contract.repos.milestones.get(owner: self.owner, repo: self.repo, milestoneNumber: self.milestoneNumber) }
+
+    public func update(
+        title: Swift.String? = nil,
+        state: GitHubContracts6.Repos.Milestones.Request.Update.State? = nil,
+        description: Swift.String? = nil,
+        dueOn: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(GitHub.Failure) -> GitHub.Milestone {
+        try await self.contract.repos.milestones.update(
+            owner: self.owner,
+            repo: self.repo,
+            milestoneNumber: self.milestoneNumber,
+            GitHubContracts6.Repos.Milestones.Request.Update(title: title, state: state, description: description, dueOn: dueOn)
+        )
     }
 
-    public func dismiss() async throws(GitHub.Failure) -> GitHub.IssueSuggestion {
-        try await self.contract.repos.issues.suggestions.dismiss(owner: self.owner, repo: self.repo, issueNumber: self.issueNumber, suggestionId: self.suggestionId)
-    }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.milestones.delete(owner: self.owner, repo: self.repo, milestoneNumber: self.milestoneNumber) }
 }

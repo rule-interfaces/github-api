@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DependabotAlertSecurityVulnerability: Hashable, Sendable, JSON.Coded {
         public var package: GitHub.DependabotAlertPackage
         public var severity: GitHub.DependabotAlertSecurityVulnerability.Severity

@@ -253,7 +253,7 @@ extension GitHub.GlobalAdvisory {
 }
 
 extension GitHub.GlobalAdvisory {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Cvss: Hashable, Sendable, JSON.Coded {
         public var vectorString: Swift.String?
         public var score: Double?

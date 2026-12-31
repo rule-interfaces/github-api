@@ -3,25 +3,28 @@ public import GitHub_API_Calls_1
 public import GitHub_API_Contracts_9
 public import GitHub_Types
 public import GitHub_Types_2
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Team.Memberships {
-    public struct Item: Sendable {
+extension GitHub.Path.Team {
+    public struct Teams: Sendable {
         package let contract: GitHubContracts.API
         package let teamId: Int64
-        package let username: Swift.String
     }
 }
 
-extension GitHub.Path.Team.Memberships {
-    public func callAsFunction(_ username: Swift.String) -> GitHub.Path.Team.Memberships.Item { .init(contract: contract, teamId: teamId, username: username) }
+extension GitHub.Path.Team {
+    public var teams: GitHub.Path.Team.Teams { .init(contract: contract, teamId: teamId) }
 }
 
-extension GitHub.Path.Team.Memberships.Item {
-    public func get() async throws(GitHub.Failure) -> GitHub.TeamMembership { try await self.contract.teams.memberships.get(teamId: self.teamId, username: self.username) }
-
-    public func replace(role: GitHubContracts9.Teams.Memberships.Request.Replace.Role? = nil) async throws(GitHub.Failure) -> GitHub.TeamMembership {
-        try await self.contract.teams.memberships.replace(teamId: self.teamId, username: self.username, GitHubContracts9.Teams.Memberships.Request.Replace(role: role))
+extension GitHub.Path.Team.Teams {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.Team] {
+        try await self.contract.teams.teams.list(teamId: self.teamId, GitHubContracts9.Teams.Teams.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.teams.memberships.delete(teamId: self.teamId, username: self.username) }
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Teams.Teams.Reply.ListHeaders, [GitHub.Team]> {
+        try await self.contract.teams.teams.list(teamId: self.teamId, GitHubContracts9.Teams.Teams.Request.ListQuery(perPage: perPage, page: page))
+    }
 }

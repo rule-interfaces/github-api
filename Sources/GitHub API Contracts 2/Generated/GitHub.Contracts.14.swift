@@ -180,7 +180,7 @@ extension GitHubContracts2.Orgs.CopilotSpaces {
 }
 
 extension GitHubContracts2.Orgs.CopilotSpaces.Reply {
-    public struct GetOrgQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetOrgQueryHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

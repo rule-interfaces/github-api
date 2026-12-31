@@ -1,19 +1,30 @@
 public import GitHub
 import GitHub_API_Contracts_9
 public import GitHub_Types
-public import GitHub_Types_1
+public import JSON
 
-extension GitHub.Path.CodesOfConduct {
-    public struct Item: Sendable {
+extension GitHub.Path {
+    public struct Credentials: Sendable {
         package let contract: GitHubContracts.API
-        package let key: Swift.String
     }
 }
 
-extension GitHub.Path.CodesOfConduct {
-    public func callAsFunction(_ key: Swift.String) -> GitHub.Path.CodesOfConduct.Item { .init(contract: contract, key: key) }
+extension GitHub.Path {
+    public var credentials: GitHub.Path.Credentials { .init(contract: contract) }
 }
 
-extension GitHub.Path.CodesOfConduct.Item {
-    public func get() async throws(GitHub.Failure) -> GitHub.CodeOfConduct { try await self.contract.codesOfConduct.get(key: self.key) }
+extension GitHub.Path.Credentials {
+    public struct Revoke: Sendable {
+        package let contract: GitHubContracts.API
+    }
+}
+
+extension GitHub.Path.Credentials {
+    public var revoke: GitHub.Path.Credentials.Revoke { .init(contract: contract) }
+}
+
+extension GitHub.Path.Credentials.Revoke {
+    public func create(credentials: [Swift.String]) async throws(GitHub.Failure) -> JSON {
+        try await self.contract.credentials.revoke.create(GitHubContracts9.Credentials.Revoke.Request.Create(credentials: credentials))
+    }
 }

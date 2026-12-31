@@ -122,7 +122,7 @@ extension GitHubContracts5.Repos.Commits.Comments {
 }
 
 extension GitHubContracts5.Repos.Commits.Comments.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -132,7 +132,7 @@ extension GitHubContracts5.Repos.Commits.Comments.Reply {
 }
 
 extension GitHubContracts5.Repos.Commits.Comments.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

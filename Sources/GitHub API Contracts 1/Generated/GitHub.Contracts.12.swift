@@ -211,7 +211,7 @@ extension GitHubContracts1.Orgs.Actions.HostedRunners {
 }
 
 extension GitHubContracts1.Orgs.Actions.HostedRunners.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -234,7 +234,7 @@ extension GitHubContracts1.Orgs.Actions.HostedRunners.Reply {
 }
 
 extension GitHubContracts1.Orgs.Actions.HostedRunners.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

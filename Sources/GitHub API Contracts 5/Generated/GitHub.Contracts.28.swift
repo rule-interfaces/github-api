@@ -74,7 +74,7 @@ extension GitHubContracts5.Repos.Codespaces.New.Reply {
 }
 
 extension GitHubContracts5.Repos.Codespaces.New.Reply.Get {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Defaults: Hashable, Sendable, JSON.Coded {
         public var location: Swift.String
         public var devcontainerPath: Swift.String?

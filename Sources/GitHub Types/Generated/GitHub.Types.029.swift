@@ -14,6 +14,7 @@ extension GitHub {
         public var protection: GitHub.BranchProtection?
         public var protectionUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
+        @inline(never)
         public init(
             name: Swift.String,
             commit: GitHub.ShortBranch.Commit,

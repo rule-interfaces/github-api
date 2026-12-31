@@ -105,7 +105,7 @@ extension GitHubContracts6.Repos.Git.Commits {
 }
 
 extension GitHubContracts6.Repos.Git.Commits.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

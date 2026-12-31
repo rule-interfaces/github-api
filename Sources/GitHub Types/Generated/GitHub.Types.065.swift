@@ -14,6 +14,7 @@ extension GitHub {
         public var label: GitHub.Label?
         public var labels: [GitHub.Label]?
 
+        @inline(never)
         public init(
             action: Swift.String,
             issue: GitHub.Indirect<GitHub.Issue>,

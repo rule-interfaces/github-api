@@ -1,22 +1,19 @@
 public import GitHub
 public import GitHub_API_Calls_1
-import GitHub_API_Contracts_10
+public import GitHub_API_Contracts_10
 public import GitHub_Types
 
-extension GitHub.Path.User.Item {
-    public struct Project: Sendable {
+extension GitHub.Path.Users {
+    public struct Item: Sendable {
         package let contract: GitHubContracts.API
-        package let userId: Swift.String
-        package let projectNumber: Int64
+        package let username: Swift.String
     }
 }
 
-extension GitHub.Path.User.Item {
-    public func project(_ projectNumber: Int64) -> GitHub.Path.User.Item.Project { .init(contract: contract, userId: userId, projectNumber: projectNumber) }
+extension GitHub.Path.Users {
+    public func callAsFunction(_ username: Swift.String) -> GitHub.Path.Users.Item { .init(contract: contract, username: username) }
 }
 
-extension GitHub.Path.User.Item.Project {
-    public func drafts(title: Swift.String, body: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.ProjectsV2ItemSimple {
-        try await self.contract.user.projectsV2.drafts(userId: self.userId, projectNumber: self.projectNumber, GitHubContracts10.User.ProjectsV2.Request.Drafts(title: title, body: body))
-    }
+extension GitHub.Path.Users.Item {
+    public func get() async throws(GitHub.Failure) -> GitHubContracts10.Users.Reply.Get { try await self.contract.users.get(username: self.username) }
 }

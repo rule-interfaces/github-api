@@ -19,6 +19,7 @@ extension GitHub {
         public var hasMultipleSingleFiles: Bool?
         public var singleFilePaths: [Swift.String]?
 
+        @inline(never)
         public init(
             token: Swift.String,
             expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,

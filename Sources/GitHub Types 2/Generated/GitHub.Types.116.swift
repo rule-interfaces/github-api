@@ -17,6 +17,7 @@ extension GitHub {
         public var hasMultipleSingleFiles: Bool?
         public var singleFilePaths: [Swift.String]?
 
+        @inline(never)
         public init(
             permissions: GitHub.AppPermissions,
             repositorySelection: GitHub.NullableScopedInstallation.RepositorySelection,

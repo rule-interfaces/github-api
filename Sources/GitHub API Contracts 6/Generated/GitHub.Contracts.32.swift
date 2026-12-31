@@ -74,7 +74,7 @@ extension GitHubContracts6.Repos.Issues.Dependencies.Blocking {
 }
 
 extension GitHubContracts6.Repos.Issues.Dependencies.Blocking.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

@@ -28,6 +28,7 @@ extension GitHub {
         public var latestStatusUpdate: GitHub.NullableProjectsV2StatusUpdate?
         public var isTemplate: Bool?
 
+        @inline(never)
         public init(
             id: Double,
             nodeId: Swift.String,

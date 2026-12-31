@@ -118,6 +118,7 @@ extension GitHub {
         public var securityAndAnalysis: GitHub.SecurityAndAnalysis?
         public var customProperties: JSON?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

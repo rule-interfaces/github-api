@@ -1,32 +1,22 @@
 public import GitHub
 public import GitHub_API_Calls_1
-public import GitHub_API_Contracts_10
+import GitHub_API_Contracts_10
 public import GitHub_Types
-public import GitHub_Types_2
+public import GitHub_Types_1
 
 extension GitHub.Path.User {
-    public struct IssueField: Sendable {
+    public struct Key: Sendable {
         package let contract: GitHubContracts.API
-        package let issueFieldId: Int64
+        package let keyId: Int64
     }
 }
 
 extension GitHub.Path.User {
-    public func issueField(_ issueFieldId: Int64) -> GitHub.Path.User.IssueField { .init(contract: contract, issueFieldId: issueFieldId) }
+    public func key(_ keyId: Int64) -> GitHub.Path.User.Key { .init(contract: contract, keyId: keyId) }
 }
 
-extension GitHub.Path.User.IssueField {
-    public func update(
-        name: Swift.String? = nil,
-        description: Swift.String? = nil,
-        visibility: GitHubContracts10.User.IssueFields.Request.Update.Visibility? = nil,
-        options: [GitHubContracts10.User.IssueFields.Request.Update.Options]? = nil
-    ) async throws(GitHub.Failure) -> GitHub.UserIssueField? {
-        try await self.contract.user.issueFields.update(
-            issueFieldId: self.issueFieldId,
-            GitHubContracts10.User.IssueFields.Request.Update(name: name, description: description, visibility: visibility, options: options)
-        )
-    }
+extension GitHub.Path.User.Key {
+    public func get() async throws(GitHub.Failure) -> GitHub.Key { try await self.contract.user.keys.get(keyId: self.keyId) }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.user.issueFields.delete(issueFieldId: self.issueFieldId) }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.user.keys.delete(keyId: self.keyId) }
 }

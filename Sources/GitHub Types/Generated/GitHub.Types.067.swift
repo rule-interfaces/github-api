@@ -15,6 +15,7 @@ extension GitHub {
         public var action: Swift.String
         public var release: GitHub.ReleaseEvent.Release
 
+        @inline(never)
         public init(action: Swift.String, release: GitHub.ReleaseEvent.Release) {
             self.action = action
             self.release = release
@@ -53,6 +54,7 @@ extension GitHub.ReleaseEvent {
         public var isShortDescriptionHtmlTruncated: Bool?
         public var shortDescriptionHtml: Swift.String?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

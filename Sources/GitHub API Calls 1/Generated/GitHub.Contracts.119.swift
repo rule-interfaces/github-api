@@ -1,22 +1,30 @@
 public import GitHub
-import GitHub_API_Contracts_1
+public import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
 public import GitHub_Types
+public import GitHub_Types_1
 
-extension GitHub.Path.Orgs.Item.Actions.Permissions.SelfHostedRunners {
-    public struct Repository: Sendable {
+extension GitHub.Path.Orgs.Item.Actions.Permissions {
+    public struct Workflow: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let repositoryId: Int64
     }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.Permissions.SelfHostedRunners {
-    public func repository(_ repositoryId: Int64) -> GitHub.Path.Orgs.Item.Actions.Permissions.SelfHostedRunners.Repository { .init(contract: contract, org: org, repositoryId: repositoryId) }
+extension GitHub.Path.Orgs.Item.Actions.Permissions {
+    public var workflow: GitHub.Path.Orgs.Item.Actions.Permissions.Workflow { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.Permissions.SelfHostedRunners.Repository {
-    public func replace() async throws(GitHub.Failure) { try await self.contract.orgs.actions.permissions.selfHostedRunners.repositories.replace(org: self.org, repositoryId: self.repositoryId) }
+extension GitHub.Path.Orgs.Item.Actions.Permissions.Workflow {
+    public func get() async throws(GitHub.Failure) -> GitHub.ActionsGetDefaultWorkflowPermissions { try await self.contract.orgs.actions.permissions.workflow.get(org: self.org) }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.actions.permissions.selfHostedRunners.repositories.delete(org: self.org, repositoryId: self.repositoryId) }
+    public func replace(
+        defaultWorkflowPermissions: GitHubContracts1.Orgs.Actions.Permissions.Workflow.Request.Replace.DefaultWorkflowPermissions? = nil,
+        canApprovePullRequestReviews: Bool? = nil
+    ) async throws(GitHub.Failure) {
+        try await self.contract.orgs.actions.permissions.workflow.replace(
+            org: self.org,
+            GitHubContracts1.Orgs.Actions.Permissions.Workflow.Request.Replace(defaultWorkflowPermissions: defaultWorkflowPermissions, canApprovePullRequestReviews: canApprovePullRequestReviews)
+        )
+    }
 }

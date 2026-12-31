@@ -2,24 +2,27 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Contracts_9
 public import GitHub_Types
+public import GitHub_Types_2
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path {
-    public struct Gist: Sendable {
+extension GitHub.Path.Gist {
+    public struct Commits: Sendable {
         package let contract: GitHubContracts.API
         package let gistId: Swift.String
     }
 }
 
-extension GitHub.Path {
-    public func gist(_ gistId: Swift.String) -> GitHub.Path.Gist { .init(contract: contract, gistId: gistId) }
+extension GitHub.Path.Gist {
+    public var commits: GitHub.Path.Gist.Commits { .init(contract: contract, gistId: gistId) }
 }
 
-extension GitHub.Path.Gist {
-    public func get() async throws(GitHub.Failure) -> GitHub.GistSimple { try await self.contract.gists.get(gistId: self.gistId) }
-
-    public func update(description: Swift.String? = nil, files: [Swift.String: GitHubContracts9.Gists.Request.Update.Files]? = nil) async throws(GitHub.Failure) -> GitHub.GistSimple {
-        try await self.contract.gists.update(gistId: self.gistId, GitHubContracts9.Gists.Request.Update(description: description, files: files))
+extension GitHub.Path.Gist.Commits {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.GistCommit] {
+        try await self.contract.gists.commits.list(gistId: self.gistId, GitHubContracts9.Gists.Commits.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.gists.delete(gistId: self.gistId) }
+    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Gists.Commits.Reply.ListHeaders, [GitHub.GistCommit]> {
+        try await self.contract.gists.commits.list(gistId: self.gistId, GitHubContracts9.Gists.Commits.Request.ListQuery(perPage: perPage, page: page))
+    }
 }

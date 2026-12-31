@@ -3,20 +3,26 @@ public import GitHub_API_Calls_1
 public import GitHub_API_Contracts_10
 public import GitHub_Types
 public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
 
 extension GitHub.Path.Users.Item {
-    public struct Hovercard: Sendable {
+    public struct Keys: Sendable {
         package let contract: GitHubContracts.API
         package let username: Swift.String
     }
 }
 
 extension GitHub.Path.Users.Item {
-    public var hovercard: GitHub.Path.Users.Item.Hovercard { .init(contract: contract, username: username) }
+    public var keys: GitHub.Path.Users.Item.Keys { .init(contract: contract, username: username) }
 }
 
-extension GitHub.Path.Users.Item.Hovercard {
-    public func get(subjectType: GitHubContracts10.Users.Hovercard.Request.GetQuery.SubjectType? = nil, subjectId: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.Hovercard {
-        try await self.contract.users.hovercard.get(username: self.username, GitHubContracts10.Users.Hovercard.Request.GetQuery(subjectType: subjectType, subjectId: subjectId))
+extension GitHub.Path.Users.Item.Keys {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.KeySimple] {
+        try await self.contract.users.keys.list(username: self.username, GitHubContracts10.Users.Keys.Request.ListQuery(perPage: perPage, page: page)).body
+    }
+
+    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts10.Users.Keys.Reply.ListHeaders, [GitHub.KeySimple]> {
+        try await self.contract.users.keys.list(username: self.username, GitHubContracts10.Users.Keys.Request.ListQuery(perPage: perPage, page: page))
     }
 }

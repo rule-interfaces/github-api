@@ -1,24 +1,22 @@
 public import GitHub
-public import GitHub_API_Contracts_8
+import GitHub_API_Contracts_8
 public import GitHub_Types
 public import GitHub_Types_1
+public import JSON
 
 extension GitHub.Path.App.Hook {
-    public struct Deliveries: Sendable {
+    public struct Delivery: Sendable {
         package let contract: GitHubContracts.API
+        package let deliveryId: Int64
     }
 }
 
 extension GitHub.Path.App.Hook {
-    public var deliveries: GitHub.Path.App.Hook.Deliveries { .init(contract: contract) }
+    public func delivery(_ deliveryId: Int64) -> GitHub.Path.App.Hook.Delivery { .init(contract: contract, deliveryId: deliveryId) }
 }
 
-extension GitHub.Path.App.Hook.Deliveries {
-    public func list(
-        perPage: Int64? = nil,
-        cursor: Swift.String? = nil,
-        status: GitHubContracts8.App.Hook.Deliveries.Request.ListQuery.Status? = nil
-    ) async throws(GitHub.Failure) -> [GitHub.HookDeliveryItem] {
-        try await self.contract.app.hook.deliveries.list(GitHubContracts8.App.Hook.Deliveries.Request.ListQuery(perPage: perPage, cursor: cursor, status: status))
-    }
+extension GitHub.Path.App.Hook.Delivery {
+    public func get() async throws(GitHub.Failure) -> GitHub.HookDelivery { try await self.contract.app.hook.deliveries.get(deliveryId: self.deliveryId) }
+
+    public func attempts() async throws(GitHub.Failure) -> JSON { try await self.contract.app.hook.deliveries.attempts(deliveryId: self.deliveryId) }
 }

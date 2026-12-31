@@ -110,6 +110,7 @@ extension GitHub {
         public var anonymousAccessEnabled: Bool?
         public var codeSearchIndexStatus: GitHub.NullableRepository.CodeSearchIndexStatus?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

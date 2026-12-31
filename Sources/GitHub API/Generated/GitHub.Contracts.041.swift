@@ -2,52 +2,42 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_5
+import GitHub_API_Contracts_5
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Environment {
-    public struct Variables: Sendable {
+    public struct BranchPolicy: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
         package let environmentName: Swift.String
+        package let branchPolicyId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item.Environment {
-    public var variables: GitHub.Path.Repos.Item.Environment.Variables { .init(contract: contract, owner: owner, repo: repo, environmentName: environmentName) }
+    public func branchPolicy(_ branchPolicyId: Int64) -> GitHub.Path.Repos.Item.Environment.BranchPolicy {
+        .init(contract: contract, owner: owner, repo: repo, environmentName: environmentName, branchPolicyId: branchPolicyId)
+    }
 }
 
-extension GitHub.Path.Repos.Item.Environment.Variables {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts5.Repos.Environments.Variables.Reply.List {
-        try await self.contract.repos.environments.variables.list(
-            owner: self.owner,
-            repo: self.repo,
-            environmentName: self.environmentName,
-            GitHubContracts5.Repos.Environments.Variables.Request.ListQuery(perPage: perPage, page: page)
-        ).body
+extension GitHub.Path.Repos.Item.Environment.BranchPolicy {
+    public func get() async throws(GitHub.Failure) -> GitHub.DeploymentBranchPolicy {
+        try await self.contract.repos.environments.deploymentBranchPolicies.get(owner: self.owner, repo: self.repo, environmentName: self.environmentName, branchPolicyId: self.branchPolicyId)
     }
 
-    public func create(name: Swift.String, value: Swift.String) async throws(GitHub.Failure) {
-        try await self.contract.repos.environments.variables.create(
+    public func replace(name: Swift.String) async throws(GitHub.Failure) -> GitHub.DeploymentBranchPolicy {
+        try await self.contract.repos.environments.deploymentBranchPolicies.replace(
             owner: self.owner,
             repo: self.repo,
             environmentName: self.environmentName,
-            GitHubContracts5.Repos.Environments.Variables.Request.Create(name: name, value: value)
+            branchPolicyId: self.branchPolicyId,
+            GitHubContracts5.Repos.Environments.DeploymentBranchPolicies.Request.Replace(name: name)
         )
     }
 
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts5.Repos.Environments.Variables.Reply.ListHeaders, GitHubContracts5.Repos.Environments.Variables.Reply.List> {
-        try await self.contract.repos.environments.variables.list(
-            owner: self.owner,
-            repo: self.repo,
-            environmentName: self.environmentName,
-            GitHubContracts5.Repos.Environments.Variables.Request.ListQuery(perPage: perPage, page: page)
-        )
+    public func delete() async throws(GitHub.Failure) {
+        try await self.contract.repos.environments.deploymentBranchPolicies.delete(owner: self.owner, repo: self.repo, environmentName: self.environmentName, branchPolicyId: self.branchPolicyId)
     }
 }

@@ -52,6 +52,7 @@ extension GitHub {
         public var stack: GitHub.PullRequestStack?
         public var draft: Bool?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             id: Int64,
@@ -242,7 +243,7 @@ extension GitHub.PullRequestSimple.AuthorAssociation {
 }
 
 extension GitHub.PullRequestSimple {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Labels: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
@@ -276,7 +277,7 @@ extension GitHub.PullRequestSimple {
 }
 
 extension GitHub.PullRequestSimple {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Head: Hashable, Sendable, JSON.Coded {
         public var label: Swift.String
         public var ref: Swift.String
@@ -284,6 +285,7 @@ extension GitHub.PullRequestSimple {
         public var sha: Swift.String
         public var user: GitHub.NullableSimpleUser?
 
+        @inline(never)
         public init(label: Swift.String, ref: Swift.String, repo: GitHub.Repository, sha: Swift.String, user: GitHub.NullableSimpleUser? = nil) {
             self.label = label
             self.ref = ref
@@ -295,7 +297,7 @@ extension GitHub.PullRequestSimple {
 }
 
 extension GitHub.PullRequestSimple {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Base: Hashable, Sendable, JSON.Coded {
         public var label: Swift.String
         public var ref: Swift.String
@@ -303,6 +305,7 @@ extension GitHub.PullRequestSimple {
         public var sha: Swift.String
         public var user: GitHub.NullableSimpleUser?
 
+        @inline(never)
         public init(label: Swift.String, ref: Swift.String, repo: GitHub.Repository, sha: Swift.String, user: GitHub.NullableSimpleUser? = nil) {
             self.label = label
             self.ref = ref

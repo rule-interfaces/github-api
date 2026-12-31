@@ -1,53 +1,74 @@
 public import GitHub
 public import GitHub_API_Calls_1
-public import GitHub_API_Contracts_12
+public import GitHub_API_Contracts_9
 public import GitHub_Types
+public import GitHub_Types_2
 public import HTTP
 public import HTTP_Router_Reply
-public import JSON
 
 extension GitHub.Path {
-    public struct TemplateRepo: Sendable {
+    public struct Team: Sendable {
         package let contract: GitHubContracts.API
-        package let templateOwner: Swift.String
-        package let templateRepo: Swift.String
+        package let teamId: Int64
     }
 }
 
 extension GitHub.Path {
-    public func templateRepo(_ templateOwner: Swift.String, _ templateRepo: Swift.String) -> GitHub.Path.TemplateRepo {
-        .init(contract: contract, templateOwner: templateOwner, templateRepo: templateRepo)
-    }
+    public func team(_ teamId: Int64) -> GitHub.Path.Team { .init(contract: contract, teamId: teamId) }
 }
 
-extension GitHub.Path.TemplateRepo {
-    public func generate(
+extension GitHub.Path.Team {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get() async throws(GitHub.Failure) -> GitHub.TeamFull { try await self.contract.teams.get(teamId: self.teamId) }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func update(
         name: Swift.String,
-        owner: Swift.String? = nil,
         description: Swift.String? = nil,
-        includeAllBranches: Bool? = nil,
-        private: Bool? = nil,
-        customProperties: JSON? = nil
-    ) async throws(GitHub.Failure) -> GitHub.FullRepository {
-        try await self.contract.repos.generate(
-            templateOwner: self.templateOwner,
-            templateRepo: self.templateRepo,
-            GitHubContracts12.Repos.Request.Generate(name: name, owner: owner, description: description, includeAllBranches: includeAllBranches, private: `private`, customProperties: customProperties)
+        privacy: GitHubContracts9.Teams.Request.Update.Privacy? = nil,
+        notificationSetting: GitHubContracts9.Teams.Request.Update.NotificationSetting? = nil,
+        permission: GitHubContracts9.Teams.Request.Update.Permission? = nil,
+        parentTeamId: Int64? = nil,
+        parentTeamSlug: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> GitHub.TeamFull {
+        try await self.contract.teams.update(
+            teamId: self.teamId,
+            GitHubContracts9.Teams.Request.Update(
+                name: name,
+                description: description,
+                privacy: privacy,
+                notificationSetting: notificationSetting,
+                permission: permission,
+                parentTeamId: parentTeamId,
+                parentTeamSlug: parentTeamSlug
+            )
         ).body
     }
 
-    public func generateReply(
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func delete() async throws(GitHub.Failure) { try await self.contract.teams.delete(teamId: self.teamId) }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func updateReply(
         name: Swift.String,
-        owner: Swift.String? = nil,
         description: Swift.String? = nil,
-        includeAllBranches: Bool? = nil,
-        private: Bool? = nil,
-        customProperties: JSON? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts12.Repos.Reply.GenerateHeaders, GitHub.FullRepository> {
-        try await self.contract.repos.generate(
-            templateOwner: self.templateOwner,
-            templateRepo: self.templateRepo,
-            GitHubContracts12.Repos.Request.Generate(name: name, owner: owner, description: description, includeAllBranches: includeAllBranches, private: `private`, customProperties: customProperties)
+        privacy: GitHubContracts9.Teams.Request.Update.Privacy? = nil,
+        notificationSetting: GitHubContracts9.Teams.Request.Update.NotificationSetting? = nil,
+        permission: GitHubContracts9.Teams.Request.Update.Permission? = nil,
+        parentTeamId: Int64? = nil,
+        parentTeamSlug: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHub.TeamFull> {
+        try await self.contract.teams.update(
+            teamId: self.teamId,
+            GitHubContracts9.Teams.Request.Update(
+                name: name,
+                description: description,
+                privacy: privacy,
+                notificationSetting: notificationSetting,
+                permission: permission,
+                parentTeamId: parentTeamId,
+                parentTeamSlug: parentTeamSlug
+            )
         )
     }
 }

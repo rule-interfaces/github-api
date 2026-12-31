@@ -32,6 +32,7 @@ extension GitHub {
         public var linkedPullRequests: [GitHub.PullRequestSimple]?
         public var linkedIssues: [GitHub.CodeScanningAlertLinkedIssue]?
 
+        @inline(never)
         public init(
             number: Int64,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,

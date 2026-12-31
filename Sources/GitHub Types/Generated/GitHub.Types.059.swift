@@ -25,6 +25,7 @@ extension GitHub {
         public var committer: GitHub.NullableGitUser?
         public var textMatches: [GitHub.CommitSearchResultItem.TextMatches]?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             sha: Swift.String,

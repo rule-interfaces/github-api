@@ -108,7 +108,7 @@ extension GitHubContracts9.Teams.Members {
 }
 
 extension GitHubContracts9.Teams.Members.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

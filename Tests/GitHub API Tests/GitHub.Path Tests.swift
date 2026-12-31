@@ -141,7 +141,7 @@ struct `GitHub.Path Tests` {
         #expect(try await Wire.asked { _ = try await $0.users("u").installation.get() }.reference == "/users/u/installation")
         #expect(try await Wire.asked { _ = try await $0.installation.repositories.list(perPage: 100, page: 1) }.reference == "/installation/repositories?per_page=100&page=1")
 
-        let mint = try await Wire.asked { _ = try await $0.app.installation(7).accessTokens(.init(), .init(permissions: .init(contents: .read))) }
+        let mint = try await Wire.asked { _ = try await $0.app.installation(7).accessTokens(permissions: .init(contents: .read)) }
         #expect(mint == .init(method: .post, reference: "/app/installations/7/access_tokens", body: #"{"permissions":{"contents":"read"}}"#))
     }
 }

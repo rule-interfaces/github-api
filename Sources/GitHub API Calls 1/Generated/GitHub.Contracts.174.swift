@@ -4,21 +4,18 @@ import GitHub_API_Contracts_12
 public import GitHub_Types
 
 extension GitHub.Path.Orgs.Item.Attestations {
-    public struct BulkList: Sendable {
+    public struct DeleteRequest: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.Attestations {
-    public var bulkList: GitHub.Path.Orgs.Item.Attestations.BulkList { .init(contract: contract, org: org) }
+    public var deleteRequest: GitHub.Path.Orgs.Item.Attestations.DeleteRequest { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Attestations.BulkList {
-    public func create(
-        _ query: GitHubContracts1.Orgs.Attestations.BulkList.Request.CreateQuery,
-        _ request: GitHubContracts1.Orgs.Attestations.BulkList.Request.Create
-    ) async throws(GitHub.Failure) -> GitHubContracts1.Orgs.Attestations.BulkList.Reply.Create {
-        try await self.contract.orgs.attestations.bulkList.create(org: self.org, query, request)
+extension GitHub.Path.Orgs.Item.Attestations.DeleteRequest {
+    public func create(_ request: GitHubContracts1.Orgs.Attestations.DeleteRequest.Request.CreateBody) async throws(GitHub.Failure) {
+        try await self.contract.orgs.attestations.deleteRequest.create(org: self.org, request)
     }
 }

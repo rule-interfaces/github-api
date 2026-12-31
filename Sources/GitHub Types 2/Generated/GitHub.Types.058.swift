@@ -101,6 +101,7 @@ extension GitHub {
         public var networkCount: Int64?
         public var masterBranch: Swift.String?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

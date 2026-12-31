@@ -19,6 +19,7 @@ extension GitHub {
         public var user: GitHub.NullableSimpleUser?
         public var permissions: GitHub.OrgMembership.Permissions?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             state: GitHub.OrgMembership.State,

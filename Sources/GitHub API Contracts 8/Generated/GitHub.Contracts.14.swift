@@ -102,7 +102,7 @@ extension GitHubContracts8.Agents.Tasks {
 }
 
 extension GitHubContracts8.Agents.Tasks.Reply {
-    public struct GetQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetQueryHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

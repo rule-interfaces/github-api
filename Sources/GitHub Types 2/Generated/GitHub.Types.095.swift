@@ -9,7 +9,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ReleaseAsset: Hashable, Sendable, JSON.Coded {
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var browserDownloadUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
@@ -26,6 +26,7 @@ extension GitHub {
         public var digest: Swift.String?
         public var uploader: GitHub.NullableSimpleUser?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             browserDownloadUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

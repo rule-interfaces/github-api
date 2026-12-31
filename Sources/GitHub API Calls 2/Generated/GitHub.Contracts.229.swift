@@ -1,12 +1,12 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_6
+public import GitHub_API_Contracts_6
 public import GitHub_Types
 public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Import {
-    public struct LargeFiles: Sendable {
+    public struct Lfs: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,9 +14,12 @@ extension GitHub.Path.Repos.Item.Import {
 }
 
 extension GitHub.Path.Repos.Item.Import {
-    public var largeFiles: GitHub.Path.Repos.Item.Import.LargeFiles { .init(contract: contract, owner: owner, repo: repo) }
+    public var lfs: GitHub.Path.Repos.Item.Import.Lfs { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Import.LargeFiles {
-    public func list() async throws(GitHub.Failure) -> [GitHub.PorterLargeFile] { try await self.contract.repos.`import`.largeFiles.list(owner: self.owner, repo: self.repo) }
+extension GitHub.Path.Repos.Item.Import.Lfs {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func update(useLfs: GitHubContracts6.Repos.Import.Lfs.Request.Update.UseLfs) async throws(GitHub.Failure) -> GitHub.Import {
+        try await self.contract.repos.`import`.lfs.update(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Import.Lfs.Request.Update(useLfs: useLfs))
+    }
 }

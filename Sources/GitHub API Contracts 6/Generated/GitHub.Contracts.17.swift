@@ -139,7 +139,7 @@ extension GitHubContracts6.Repos.Import {
 }
 
 extension GitHubContracts6.Repos.Import.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

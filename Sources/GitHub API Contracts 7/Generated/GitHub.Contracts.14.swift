@@ -132,7 +132,7 @@ extension GitHubContracts7.Repos.Pulls.RequestedReviewers {
 }
 
 extension GitHubContracts7.Repos.Pulls.RequestedReviewers.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

@@ -4,21 +4,21 @@ public import GitHub_API_Contracts_9
 public import GitHub_Types
 
 extension GitHub.Path.Enterprise.Copilot.Policies {
-    public struct CodingAgent: Sendable {
+    public struct CopilotInTheCloud: Sendable {
         package let contract: GitHubContracts.API
         package let enterprise: Swift.String
     }
 }
 
 extension GitHub.Path.Enterprise.Copilot.Policies {
-    public var codingAgent: GitHub.Path.Enterprise.Copilot.Policies.CodingAgent { .init(contract: contract, enterprise: enterprise) }
+    public var copilotInTheCloud: GitHub.Path.Enterprise.Copilot.Policies.CopilotInTheCloud { .init(contract: contract, enterprise: enterprise) }
 }
 
-extension GitHub.Path.Enterprise.Copilot.Policies.CodingAgent {
-    public func replace(policyState: GitHubContracts9.Enterprises.Copilot.Policies.CodingAgent.Request.Replace.PolicyState) async throws(GitHub.Failure) {
-        try await self.contract.enterprises.copilot.policies.codingAgent.replace(
+extension GitHub.Path.Enterprise.Copilot.Policies.CopilotInTheCloud {
+    public func replace(policyState: GitHubContracts9.Enterprises.Copilot.Policies.CopilotInTheCloud.Request.Replace.PolicyState) async throws(GitHub.Failure) {
+        try await self.contract.enterprises.copilot.policies.copilotInTheCloud.replace(
             enterprise: self.enterprise,
-            GitHubContracts9.Enterprises.Copilot.Policies.CodingAgent.Request.Replace(policyState: policyState)
+            GitHubContracts9.Enterprises.Copilot.Policies.CopilotInTheCloud.Request.Replace(policyState: policyState)
         )
     }
 }

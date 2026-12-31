@@ -3,19 +3,20 @@ import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_2
 public import GitHub_Types
 
-extension GitHub.Path.Orgs.Item {
-    public struct Codespaces: Sendable {
+extension GitHub.Path.Orgs.Item.Codespaces {
+    public struct Access: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
-extension GitHub.Path.Orgs.Item {
-    public var codespaces: GitHub.Path.Orgs.Item.Codespaces { .init(contract: contract, org: org) }
+extension GitHub.Path.Orgs.Item.Codespaces {
+    public var access: GitHub.Path.Orgs.Item.Codespaces.Access { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Codespaces {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts2.Orgs.Codespaces.Reply.List {
-        try await self.contract.orgs.codespaces.list(org: self.org, GitHubContracts2.Orgs.Codespaces.Request.ListQuery(perPage: perPage, page: page))
+extension GitHub.Path.Orgs.Item.Codespaces.Access {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func replace(visibility: GitHubContracts2.Orgs.Codespaces.Access.Request.Replace.Visibility, selectedUsernames: [Swift.String]? = nil) async throws(GitHub.Failure) {
+        try await self.contract.orgs.codespaces.access.replace(org: self.org, GitHubContracts2.Orgs.Codespaces.Access.Request.Replace(visibility: visibility, selectedUsernames: selectedUsernames))
     }
 }

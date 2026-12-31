@@ -62,6 +62,7 @@ extension GitHub {
         public var webCommitSignoffRequired: Bool?
         public var archivedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             login: Swift.String,
             id: Int64,

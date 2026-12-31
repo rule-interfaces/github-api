@@ -1,57 +1,39 @@
-public import Coder
 public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_7
 public import GitHub_Types
-public import GitHub_Types_2
 public import HTTP
 public import HTTP_Router_Reply
-public import IETF_RFC_3339
 
-extension GitHub.Path.Repos.Item.Ghsa {
-    public struct Comments: Sendable {
+extension GitHub.Path.Repos.Item {
+    public struct Stack: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let ghsaId: Swift.String
+        package let stackNumber: Int64
     }
 }
 
-extension GitHub.Path.Repos.Item.Ghsa {
-    public var comments: GitHub.Path.Repos.Item.Ghsa.Comments { .init(contract: contract, owner: owner, repo: repo, ghsaId: ghsaId) }
+extension GitHub.Path.Repos.Item {
+    public func stack(_ stackNumber: Int64) -> GitHub.Path.Repos.Item.Stack { .init(contract: contract, owner: owner, repo: repo, stackNumber: stackNumber) }
 }
 
-extension GitHub.Path.Repos.Item.Ghsa.Comments {
-    public func list(since: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.RepositoryAdvisoryComment] {
-        try await self.contract.repos.securityAdvisories.comments.list(
-            owner: self.owner,
-            repo: self.repo,
-            ghsaId: self.ghsaId,
-            GitHubContracts7.Repos.SecurityAdvisories.Comments.Request.ListQuery(since: since, perPage: perPage, page: page)
-        ).body
+extension GitHub.Path.Repos.Item.Stack {
+    public func get() async throws(GitHub.Failure) -> GitHubContracts7.Repos.Stacks.Reply.Get {
+        try await self.contract.repos.stacks.get(owner: self.owner, repo: self.repo, stackNumber: self.stackNumber)
     }
 
-    public func create(body: Swift.String) async throws(GitHub.Failure) -> GitHub.RepositoryAdvisoryComment {
-        try await self.contract.repos.securityAdvisories.comments.create(
-            owner: self.owner,
-            repo: self.repo,
-            ghsaId: self.ghsaId,
-            GitHubContracts7.Repos.SecurityAdvisories.Comments.Request.Create(body: body)
-        )
+    public func add(pullRequests: [Int64]) async throws(GitHub.Failure) -> GitHubContracts7.Repos.Stacks.Reply.Add {
+        try await self.contract.repos.stacks.add(owner: self.owner, repo: self.repo, stackNumber: self.stackNumber, GitHubContracts7.Repos.Stacks.Request.Add(pullRequests: pullRequests))
     }
 
-    public func listReply(
-        since: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.SecurityAdvisories.Comments.Reply.ListHeaders, [GitHub.RepositoryAdvisoryComment]> {
-        try await self.contract.repos.securityAdvisories.comments.list(
-            owner: self.owner,
-            repo: self.repo,
-            ghsaId: self.ghsaId,
-            GitHubContracts7.Repos.SecurityAdvisories.Comments.Request.ListQuery(since: since, perPage: perPage, page: page)
-        )
+    public func unstack() async throws(GitHub.Failure) -> GitHubContracts7.Repos.Stacks.Reply.Unstack? {
+        try await self.contract.repos.stacks.unstack(owner: self.owner, repo: self.repo, stackNumber: self.stackNumber).body
+    }
+
+    public func unstackReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHubContracts7.Repos.Stacks.Reply.Unstack?> {
+        try await self.contract.repos.stacks.unstack(owner: self.owner, repo: self.repo, stackNumber: self.stackNumber)
     }
 }

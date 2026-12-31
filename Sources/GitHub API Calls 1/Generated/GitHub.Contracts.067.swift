@@ -1,43 +1,28 @@
 public import GitHub
-public import GitHub_API_Contracts_9
+import GitHub_API_Contracts_9
 public import GitHub_Types
-public import GitHub_Types_2
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_1
 
-extension GitHub.Path.MarketplaceListing.Plan {
-    public struct Accounts: Sendable {
+extension GitHub.Path {
+    public struct Meta: Sendable {
         package let contract: GitHubContracts.API
-        package let planId: Int64
     }
 }
 
-extension GitHub.Path.MarketplaceListing.Plan {
-    public var accounts: GitHub.Path.MarketplaceListing.Plan.Accounts { .init(contract: contract, planId: planId) }
+extension GitHub.Path {
+    public var meta: GitHub.Path.Meta { .init(contract: contract) }
 }
 
-extension GitHub.Path.MarketplaceListing.Plan.Accounts {
-    public func list(
-        sort: GitHubContracts9.MarketplaceListing.Plans.Accounts.Request.ListQuery.Sort? = nil,
-        direction: GitHubContracts9.MarketplaceListing.Plans.Accounts.Request.ListQuery.Direction? = nil,
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> [GitHub.MarketplacePurchase] {
-        try await self.contract.marketplaceListing.plans.accounts.list(
-            planId: self.planId,
-            GitHubContracts9.MarketplaceListing.Plans.Accounts.Request.ListQuery(sort: sort, direction: direction, perPage: perPage, page: page)
-        ).body
-    }
+extension GitHub.Path.Meta {
+    public func get() async throws(GitHub.Failure) -> GitHub.ApiOverview { try await self.contract.meta.get() }
+}
 
-    public func listReply(
-        sort: GitHubContracts9.MarketplaceListing.Plans.Accounts.Request.ListQuery.Sort? = nil,
-        direction: GitHubContracts9.MarketplaceListing.Plans.Accounts.Request.ListQuery.Direction? = nil,
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.MarketplaceListing.Plans.Accounts.Reply.ListHeaders, [GitHub.MarketplacePurchase]> {
-        try await self.contract.marketplaceListing.plans.accounts.list(
-            planId: self.planId,
-            GitHubContracts9.MarketplaceListing.Plans.Accounts.Request.ListQuery(sort: sort, direction: direction, perPage: perPage, page: page)
-        )
+extension GitHub.Path {
+    public struct Networks: Sendable {
+        package let contract: GitHubContracts.API
     }
+}
+
+extension GitHub.Path {
+    public var networks: GitHub.Path.Networks { .init(contract: contract) }
 }

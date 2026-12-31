@@ -42,6 +42,7 @@ extension GitHub {
         public var hubUrl: Coder::Coder.Text<IETF.RFC.`6570`.Template>?
         public var topicSearchUrl: Coder::Coder.Text<IETF.RFC.`6570`.Template>?
 
+        @inline(never)
         public init(
             currentUserUrl: Coder::Coder.Text<IETF.RFC.`6570`.Template>,
             currentUserAuthorizationsHtmlUrl: Coder::Coder.Text<IETF.RFC.`6570`.Template>,

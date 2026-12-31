@@ -7,30 +7,28 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Gist {
-    public struct Comments: Sendable {
+    public struct Forks: Sendable {
         package let contract: GitHubContracts.API
         package let gistId: Swift.String
     }
 }
 
 extension GitHub.Path.Gist {
-    public var comments: GitHub.Path.Gist.Comments { .init(contract: contract, gistId: gistId) }
+    public var forks: GitHub.Path.Gist.Forks { .init(contract: contract, gistId: gistId) }
 }
 
-extension GitHub.Path.Gist.Comments {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.GistComment] {
-        try await self.contract.gists.comments.list(gistId: self.gistId, GitHubContracts9.Gists.Comments.Request.ListQuery(perPage: perPage, page: page)).body
+extension GitHub.Path.Gist.Forks {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.GistSimple] {
+        try await self.contract.gists.forks.list(gistId: self.gistId, GitHubContracts9.Gists.Forks.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func create(body: Swift.String) async throws(GitHub.Failure) -> GitHub.GistComment {
-        try await self.contract.gists.comments.create(gistId: self.gistId, GitHubContracts9.Gists.Comments.Request.Create(body: body)).body
+    public func create() async throws(GitHub.Failure) -> GitHub.BaseGist { try await self.contract.gists.forks.create(gistId: self.gistId).body }
+
+    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Gists.Forks.Reply.ListHeaders, [GitHub.GistSimple]> {
+        try await self.contract.gists.forks.list(gistId: self.gistId, GitHubContracts9.Gists.Forks.Request.ListQuery(perPage: perPage, page: page))
     }
 
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Gists.Comments.Reply.ListHeaders, [GitHub.GistComment]> {
-        try await self.contract.gists.comments.list(gistId: self.gistId, GitHubContracts9.Gists.Comments.Request.ListQuery(perPage: perPage, page: page))
-    }
-
-    public func createReply(body: Swift.String) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Gists.Comments.Reply.CreateHeaders, GitHub.GistComment> {
-        try await self.contract.gists.comments.create(gistId: self.gistId, GitHubContracts9.Gists.Comments.Request.Create(body: body))
+    public func createReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Gists.Forks.Reply.CreateHeaders, GitHub.BaseGist> {
+        try await self.contract.gists.forks.create(gistId: self.gistId)
     }
 }

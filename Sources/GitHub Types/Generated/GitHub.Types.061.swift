@@ -44,6 +44,7 @@ extension GitHub {
         public var retentionPeriodMinutes: Int64?
         public var retentionExpiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             id: Int64,
             name: Swift.String,

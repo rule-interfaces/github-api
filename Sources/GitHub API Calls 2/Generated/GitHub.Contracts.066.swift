@@ -3,10 +3,10 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 import GitHub_API_Contracts_4
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item.Actions.Permissions {
-    public struct ForkPrWorkflowsPrivateRepos: Sendable {
+    public struct SelectedActions: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,29 +14,17 @@ extension GitHub.Path.Repos.Item.Actions.Permissions {
 }
 
 extension GitHub.Path.Repos.Item.Actions.Permissions {
-    public var forkPrWorkflowsPrivateRepos: GitHub.Path.Repos.Item.Actions.Permissions.ForkPrWorkflowsPrivateRepos { .init(contract: contract, owner: owner, repo: repo) }
+    public var selectedActions: GitHub.Path.Repos.Item.Actions.Permissions.SelectedActions { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Permissions.ForkPrWorkflowsPrivateRepos {
-    public func get() async throws(GitHub.Failure) -> GitHub.ActionsForkPrWorkflowsPrivateRepos {
-        try await self.contract.repos.actions.permissions.forkPrWorkflowsPrivateRepos.get(owner: self.owner, repo: self.repo)
-    }
+extension GitHub.Path.Repos.Item.Actions.Permissions.SelectedActions {
+    public func get() async throws(GitHub.Failure) -> GitHub.SelectedActions { try await self.contract.repos.actions.permissions.selectedActions.get(owner: self.owner, repo: self.repo) }
 
-    public func replace(
-        runWorkflowsFromForkPullRequests: Bool,
-        sendWriteTokensToWorkflows: Bool? = nil,
-        sendSecretsAndVariables: Bool? = nil,
-        requireApprovalForForkPrWorkflows: Bool? = nil
-    ) async throws(GitHub.Failure) {
-        try await self.contract.repos.actions.permissions.forkPrWorkflowsPrivateRepos.replace(
+    public func replace(githubOwnedAllowed: Bool? = nil, verifiedAllowed: Bool? = nil, patternsAllowed: [Swift.String]? = nil) async throws(GitHub.Failure) {
+        try await self.contract.repos.actions.permissions.selectedActions.replace(
             owner: self.owner,
             repo: self.repo,
-            GitHubContracts4.Repos.Actions.Permissions.ForkPrWorkflowsPrivateRepos.Request.Replace(
-                runWorkflowsFromForkPullRequests: runWorkflowsFromForkPullRequests,
-                sendWriteTokensToWorkflows: sendWriteTokensToWorkflows,
-                sendSecretsAndVariables: sendSecretsAndVariables,
-                requireApprovalForForkPrWorkflows: requireApprovalForForkPrWorkflows
-            )
+            GitHubContracts4.Repos.Actions.Permissions.SelectedActions.Request.Replace(githubOwnedAllowed: githubOwnedAllowed, verifiedAllowed: verifiedAllowed, patternsAllowed: patternsAllowed)
         )
     }
 }

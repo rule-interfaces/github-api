@@ -9,7 +9,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Pull {
-    public struct Files: Sendable {
+    public struct MergeAsync: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -18,25 +18,53 @@ extension GitHub.Path.Repos.Item.Pull {
 }
 
 extension GitHub.Path.Repos.Item.Pull {
-    public var files: GitHub.Path.Repos.Item.Pull.Files { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber) }
+    public var mergeAsync: GitHub.Path.Repos.Item.Pull.MergeAsync { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber) }
 }
 
-extension GitHub.Path.Repos.Item.Pull.Files {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.DiffEntry] {
-        try await self.contract.repos.pulls.files.list(
+extension GitHub.Path.Repos.Item.Pull.MergeAsync {
+    public func replace(
+        commitTitle: Swift.String? = nil,
+        commitMessage: Swift.String? = nil,
+        sha: Swift.String? = nil,
+        mergeMethod: GitHubContracts7.Repos.Pulls.MergeAsync.Request.Replace.MergeMethod? = nil,
+        mergeAction: GitHubContracts7.Repos.Pulls.MergeAsync.Request.Replace.MergeAction? = nil,
+        bypassRules: Bool? = nil
+    ) async throws(GitHub.Failure) -> GitHub.PullRequestMergeAsyncResult {
+        try await self.contract.repos.pulls.mergeAsync.replace(
             owner: self.owner,
             repo: self.repo,
             pullNumber: self.pullNumber,
-            GitHubContracts7.Repos.Pulls.Files.Request.ListQuery(perPage: perPage, page: page)
+            GitHubContracts7.Repos.Pulls.MergeAsync.Request.Replace(
+                commitTitle: commitTitle,
+                commitMessage: commitMessage,
+                sha: sha,
+                mergeMethod: mergeMethod,
+                mergeAction: mergeAction,
+                bypassRules: bypassRules
+            )
         ).body
     }
 
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.Files.Reply.ListHeaders, [GitHub.DiffEntry]> {
-        try await self.contract.repos.pulls.files.list(
+    public func replaceReply(
+        commitTitle: Swift.String? = nil,
+        commitMessage: Swift.String? = nil,
+        sha: Swift.String? = nil,
+        mergeMethod: GitHubContracts7.Repos.Pulls.MergeAsync.Request.Replace.MergeMethod? = nil,
+        mergeAction: GitHubContracts7.Repos.Pulls.MergeAsync.Request.Replace.MergeAction? = nil,
+        bypassRules: Bool? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHub.PullRequestMergeAsyncResult> {
+        try await self.contract.repos.pulls.mergeAsync.replace(
             owner: self.owner,
             repo: self.repo,
             pullNumber: self.pullNumber,
-            GitHubContracts7.Repos.Pulls.Files.Request.ListQuery(perPage: perPage, page: page)
+            GitHubContracts7.Repos.Pulls.MergeAsync.Request.Replace(
+                commitTitle: commitTitle,
+                commitMessage: commitMessage,
+                sha: sha,
+                mergeMethod: mergeMethod,
+                mergeAction: mergeAction,
+                bypassRules: bypassRules
+            )
         )
     }
 }

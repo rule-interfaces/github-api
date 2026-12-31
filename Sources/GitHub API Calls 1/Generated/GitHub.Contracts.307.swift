@@ -1,34 +1,40 @@
 public import GitHub
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_3
+import GitHub_API_Contracts_3
 public import GitHub_Types
 public import GitHub_Types_2
 
 extension GitHub.Path.Orgs.Item.SecretScanning {
-    public struct PatternConfigurations: Sendable {
+    public struct Pattern: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
+        package let patternId: Int64
     }
 }
 
 extension GitHub.Path.Orgs.Item.SecretScanning {
-    public var patternConfigurations: GitHub.Path.Orgs.Item.SecretScanning.PatternConfigurations { .init(contract: contract, org: org) }
+    public func pattern(_ patternId: Int64) -> GitHub.Path.Orgs.Item.SecretScanning.Pattern { .init(contract: contract, org: org, patternId: patternId) }
 }
 
-extension GitHub.Path.Orgs.Item.SecretScanning.PatternConfigurations {
-    public func get() async throws(GitHub.Failure) -> GitHub.SecretScanningPatternConfiguration { try await self.contract.orgs.secretScanning.patternConfigurations.get(org: self.org) }
-
+extension GitHub.Path.Orgs.Item.SecretScanning.Pattern {
     public func update(
-        patternConfigVersion: Swift.String? = nil,
-        providerPatternSettings: [GitHubContracts3.Orgs.SecretScanning.PatternConfigurations.Request.Update.ProviderPatternSettings]? = nil,
-        customPatternSettings: [GitHubContracts3.Orgs.SecretScanning.PatternConfigurations.Request.Update.CustomPatternSettings]? = nil
-    ) async throws(GitHub.Failure) -> GitHubContracts3.Orgs.SecretScanning.PatternConfigurations.Reply.Update {
-        try await self.contract.orgs.secretScanning.patternConfigurations.update(
+        pattern: Swift.String? = nil,
+        startDelimiter: Swift.String? = nil,
+        endDelimiter: Swift.String? = nil,
+        mustMatch: [Swift.String]? = nil,
+        mustNotMatch: [Swift.String]? = nil,
+        customPatternVersion: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> GitHub.SecretScanningCustomPattern {
+        try await self.contract.orgs.secretScanning.customPatterns.update(
             org: self.org,
-            GitHubContracts3.Orgs.SecretScanning.PatternConfigurations.Request.Update(
-                patternConfigVersion: patternConfigVersion,
-                providerPatternSettings: providerPatternSettings,
-                customPatternSettings: customPatternSettings
+            patternId: self.patternId,
+            GitHubContracts3.Orgs.SecretScanning.CustomPatterns.Request.Update(
+                pattern: pattern,
+                startDelimiter: startDelimiter,
+                endDelimiter: endDelimiter,
+                mustMatch: mustMatch,
+                mustNotMatch: mustNotMatch,
+                customPatternVersion: customPatternVersion
             )
         )
     }

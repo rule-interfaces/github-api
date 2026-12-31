@@ -178,6 +178,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Request {
         public var requireActorWritePermission: Bool?
         public var continuousHistory: Bool?
 
+        @inline(never)
         public init(
             name: Swift.String,
             prompt: Swift.String,
@@ -228,6 +229,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Request {
         public var prompt: Swift.String?
         public var tools: [Swift.String]?
 
+        @inline(never)
         public init(
             name: Swift.String? = nil,
             enabled: Bool? = nil,
@@ -257,7 +259,7 @@ extension GitHubContracts8.Agents.Repos.Automations {
 }
 
 extension GitHubContracts8.Agents.Repos.Automations.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -300,6 +302,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Reply {
         public var model: Swift.String?
         public var reasoningEffort: Swift.String?
 
+        @inline(never)
         public init(
             id: Swift.String,
             name: Swift.String,
@@ -361,6 +364,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Reply {
         public var model: Swift.String?
         public var reasoningEffort: Swift.String?
 
+        @inline(never)
         public init(
             id: Swift.String,
             name: Swift.String,
@@ -422,6 +426,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Reply {
         public var model: Swift.String?
         public var reasoningEffort: Swift.String?
 
+        @inline(never)
         public init(
             id: Swift.String,
             name: Swift.String,
@@ -2387,6 +2392,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Reply.List.Automations {
         public var secretScanningAlert: GitHubContracts8.Agents.Repos.Automations.Reply.List.Automations.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Repos.Automations.Reply.List.Automations.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Repos.Automations.Reply.List.Automations.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Repos.Automations.Reply.List.Automations.Triggers.IssueOpened? = nil,
@@ -2489,6 +2495,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Reply.List {
         public var reasoningEffort: Swift.String?
         public var triggers: GitHubContracts8.Agents.Repos.Automations.Reply.List.Automations.Triggers?
 
+        @inline(never)
         public init(
             id: Swift.String,
             name: Swift.String,
@@ -4451,6 +4458,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Request.Create {
         public var secretScanningAlert: GitHubContracts8.Agents.Repos.Automations.Request.Create.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Repos.Automations.Request.Create.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Repos.Automations.Request.Create.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Repos.Automations.Request.Create.Triggers.IssueOpened? = nil,
@@ -6411,6 +6419,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Reply.Create {
         public var secretScanningAlert: GitHubContracts8.Agents.Repos.Automations.Reply.Create.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Repos.Automations.Reply.Create.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Repos.Automations.Reply.Create.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Repos.Automations.Reply.Create.Triggers.IssueOpened? = nil,
@@ -8362,6 +8371,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Reply.Get {
         public var secretScanningAlert: GitHubContracts8.Agents.Repos.Automations.Reply.Get.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Repos.Automations.Reply.Get.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Repos.Automations.Reply.Get.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Repos.Automations.Reply.Get.Triggers.IssueOpened? = nil,
@@ -10358,6 +10368,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Request.Update {
         public var secretScanningAlert: GitHubContracts8.Agents.Repos.Automations.Request.Update.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Repos.Automations.Request.Update.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Repos.Automations.Request.Update.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Repos.Automations.Request.Update.Triggers.IssueOpened? = nil,
@@ -12302,6 +12313,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Reply.Update {
         public var secretScanningAlert: GitHubContracts8.Agents.Repos.Automations.Reply.Update.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Repos.Automations.Reply.Update.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Repos.Automations.Reply.Update.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Repos.Automations.Reply.Update.Triggers.IssueOpened? = nil,

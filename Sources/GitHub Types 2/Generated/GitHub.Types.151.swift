@@ -7,7 +7,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct NullablePinnedIssueComment: Hashable, Sendable, JSON.Coded {
         public var pinnedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var pinnedBy: GitHub.NullableSimpleUser?

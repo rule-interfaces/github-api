@@ -78,11 +78,11 @@ extension GitHubContracts1.Orgs.Attestations.BulkList {
 extension GitHubContracts1.Orgs.Attestations.BulkList.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var attestationsSubjectDigests: [Swift.String: [GitHubContracts1.Orgs.Attestations.BulkList.Reply.Create.AttestationsSubjectDigests]]?
+        public var attestationsSubjectDigests: [Swift.String: [GitHubContracts1.Orgs.Attestations.BulkList.Reply.Create.AttestationsSubjectDigests]?]?
         public var pageInfo: GitHubContracts1.Orgs.Attestations.BulkList.Reply.Create.PageInfo?
 
         public init(
-            attestationsSubjectDigests: [Swift.String: [GitHubContracts1.Orgs.Attestations.BulkList.Reply.Create.AttestationsSubjectDigests]]? = nil,
+            attestationsSubjectDigests: [Swift.String: [GitHubContracts1.Orgs.Attestations.BulkList.Reply.Create.AttestationsSubjectDigests]?]? = nil,
             pageInfo: GitHubContracts1.Orgs.Attestations.BulkList.Reply.Create.PageInfo? = nil
         ) {
             self.attestationsSubjectDigests = attestationsSubjectDigests

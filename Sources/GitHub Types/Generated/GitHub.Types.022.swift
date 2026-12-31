@@ -40,6 +40,7 @@ extension GitHub {
         public var collaboratingTeams: [GitHub.Team]?
         public var privateFork: GitHub.RepositoryAdvisory.PrivateFork?
 
+        @inline(never)
         public init(
             ghsaId: Swift.String,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
@@ -432,7 +433,7 @@ extension GitHub.RepositoryAdvisory {
 }
 
 extension GitHub.RepositoryAdvisory {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Cvss: Hashable, Sendable, JSON.Coded {
         public var vectorString: Swift.String?
         public var score: Double?
@@ -471,7 +472,7 @@ extension GitHub.RepositoryAdvisory {
 }
 
 extension GitHub.RepositoryAdvisory {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PrivateFork: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
@@ -520,6 +521,7 @@ extension GitHub.RepositoryAdvisory {
         public var hooksUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var description: Swift.String?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

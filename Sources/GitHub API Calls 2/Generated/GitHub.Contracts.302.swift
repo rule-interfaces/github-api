@@ -7,7 +7,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Stats {
-    public struct CommitActivity: Sendable {
+    public struct Contributors: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -15,15 +15,15 @@ extension GitHub.Path.Repos.Item.Stats {
 }
 
 extension GitHub.Path.Repos.Item.Stats {
-    public var commitActivity: GitHub.Path.Repos.Item.Stats.CommitActivity { .init(contract: contract, owner: owner, repo: repo) }
+    public var contributors: GitHub.Path.Repos.Item.Stats.Contributors { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Stats.CommitActivity {
-    public func list() async throws(GitHub.Failure) -> GitHubContracts7.Repos.Stats.CommitActivity.Reply.ListReply {
-        try await self.contract.repos.stats.commitActivity.list(owner: self.owner, repo: self.repo).body
+extension GitHub.Path.Repos.Item.Stats.Contributors {
+    public func list() async throws(GitHub.Failure) -> GitHubContracts7.Repos.Stats.Contributors.Reply.ListReply {
+        try await self.contract.repos.stats.contributors.list(owner: self.owner, repo: self.repo).body
     }
 
-    public func listReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHubContracts7.Repos.Stats.CommitActivity.Reply.ListReply> {
-        try await self.contract.repos.stats.commitActivity.list(owner: self.owner, repo: self.repo)
+    public func listReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHubContracts7.Repos.Stats.Contributors.Reply.ListReply> {
+        try await self.contract.repos.stats.contributors.list(owner: self.owner, repo: self.repo)
     }
 }

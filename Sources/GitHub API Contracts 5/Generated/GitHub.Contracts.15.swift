@@ -6,6 +6,7 @@ public import GitHub_Types
 public import GitHub_Types_1
 public import GitHub_Types_2
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -25,6 +26,7 @@ extension GitHubContracts5.Repos.CodeScanning {
                 analysisId: Int64,
                 _ query: GitHubContracts5.Repos.CodeScanning.Analyses.Request.DeleteQuery
             ) async throws(GitHub.Failure) -> GitHub.CodeScanningAnalysisDeletion
+            func getSarif(owner: Swift.String, repo: Swift.String, analysisId: Int64) async throws(GitHub.Failure) -> JSON
         }
     }
 }
@@ -65,6 +67,19 @@ extension GitHubContracts5.Repos.CodeScanning.Analyses.Delete: HTTP.Operation {
         "code-scanning/analyses"
         \.analysisId
         HTTP.Query.form(GitHubContracts5.Repos.CodeScanning.Analyses.Request.DeleteQuery.self)
+    }
+}
+
+extension GitHubContracts5.Repos.CodeScanning.Analyses.GetSarif: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "repos"
+        \.owner
+        \.repo
+        "code-scanning/analyses"
+        \.analysisId
+        HTTP.Header.Exact<HTTP.Router.Request>(.init(unchecked: "Accept"), .init(unchecked: "application/sarif+json"))
     }
 }
 

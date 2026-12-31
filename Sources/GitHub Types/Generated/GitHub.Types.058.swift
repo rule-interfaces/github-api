@@ -25,6 +25,7 @@ extension GitHub {
         public var lineNumbers: [Swift.String]?
         public var textMatches: [GitHub.CodeSearchResultItem.TextMatches]?
 
+        @inline(never)
         public init(
             name: Swift.String,
             path: Swift.String,

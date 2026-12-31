@@ -1,21 +1,21 @@
 public import GitHub
 
 extension GitHub.Path {
-    public struct AppManifests: Sendable {
+    public struct Apps: Sendable {
         package let contract: GitHubContracts.API
     }
 }
 
 extension GitHub.Path {
-    public var appManifests: GitHub.Path.AppManifests { .init(contract: contract) }
+    public var apps: GitHub.Path.Apps { .init(contract: contract) }
 }
 
 extension GitHub.Path {
-    public struct Applications: Sendable {
+    public struct Assignments: Sendable {
         package let contract: GitHubContracts.API
     }
 }
 
 extension GitHub.Path {
-    public var applications: GitHub.Path.Applications { .init(contract: contract) }
+    public var assignments: GitHub.Path.Assignments { .init(contract: contract) }
 }

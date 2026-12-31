@@ -161,7 +161,7 @@ extension GitHub.DependabotAlertSecurityAdvisory {
 }
 
 extension GitHub.DependabotAlertSecurityAdvisory {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Cvss: Hashable, Sendable, JSON.Coded {
         public var score: Double
         public var vectorString: Swift.String?

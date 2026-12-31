@@ -1,25 +1,30 @@
 public import GitHub
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_2
+public import GitHub_API_Contracts_2
 public import GitHub_Types
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Orgs.Item.Codespaces.Access {
-    public struct SelectedUsers: Sendable {
+extension GitHub.Path.Orgs.Item.Codespaces {
+    public struct Secrets: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
-extension GitHub.Path.Orgs.Item.Codespaces.Access {
-    public var selectedUsers: GitHub.Path.Orgs.Item.Codespaces.Access.SelectedUsers { .init(contract: contract, org: org) }
+extension GitHub.Path.Orgs.Item.Codespaces {
+    public var secrets: GitHub.Path.Orgs.Item.Codespaces.Secrets { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Codespaces.Access.SelectedUsers {
-    public func create(selectedUsernames: [Swift.String]) async throws(GitHub.Failure) {
-        try await self.contract.orgs.codespaces.access.selectedUsers.create(org: self.org, GitHubContracts2.Orgs.Codespaces.Access.SelectedUsers.Request.Create(selectedUsernames: selectedUsernames))
+extension GitHub.Path.Orgs.Item.Codespaces.Secrets {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts2.Orgs.Codespaces.Secrets.Reply.List {
+        try await self.contract.orgs.codespaces.secrets.list(org: self.org, GitHubContracts2.Orgs.Codespaces.Secrets.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func delete(selectedUsernames: [Swift.String]) async throws(GitHub.Failure) {
-        try await self.contract.orgs.codespaces.access.selectedUsers.delete(org: self.org, GitHubContracts2.Orgs.Codespaces.Access.SelectedUsers.Request.Delete(selectedUsernames: selectedUsernames))
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts2.Orgs.Codespaces.Secrets.Reply.ListHeaders, GitHubContracts2.Orgs.Codespaces.Secrets.Reply.List> {
+        try await self.contract.orgs.codespaces.secrets.list(org: self.org, GitHubContracts2.Orgs.Codespaces.Secrets.Request.ListQuery(perPage: perPage, page: page))
     }
 }

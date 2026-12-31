@@ -3,10 +3,10 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 import GitHub_API_Contracts_5
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
 
-extension GitHub.Path.Repos.Item.CodeScanning.Alert.Autofix {
-    public struct Commits: Sendable {
+extension GitHub.Path.Repos.Item.CodeScanning.Alert {
+    public struct Instances: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,17 +14,17 @@ extension GitHub.Path.Repos.Item.CodeScanning.Alert.Autofix {
     }
 }
 
-extension GitHub.Path.Repos.Item.CodeScanning.Alert.Autofix {
-    public var commits: GitHub.Path.Repos.Item.CodeScanning.Alert.Autofix.Commits { .init(contract: contract, owner: owner, repo: repo, alertNumber: alertNumber) }
+extension GitHub.Path.Repos.Item.CodeScanning.Alert {
+    public var instances: GitHub.Path.Repos.Item.CodeScanning.Alert.Instances { .init(contract: contract, owner: owner, repo: repo, alertNumber: alertNumber) }
 }
 
-extension GitHub.Path.Repos.Item.CodeScanning.Alert.Autofix.Commits {
-    public func create(targetRef: Swift.String? = nil, message: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.CodeScanningAutofixCommitsResponse {
-        try await self.contract.repos.codeScanning.alerts.autofix.commits.create(
+extension GitHub.Path.Repos.Item.CodeScanning.Alert.Instances {
+    public func list(page: Int64? = nil, perPage: Int64? = nil, ref: Swift.String? = nil, pr: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.CodeScanningAlertInstanceList] {
+        try await self.contract.repos.codeScanning.alerts.instances.list(
             owner: self.owner,
             repo: self.repo,
             alertNumber: self.alertNumber,
-            GitHubContracts5.Repos.CodeScanning.Alerts.Autofix.Commits.Request.Create(targetRef: targetRef, message: message)
+            GitHubContracts5.Repos.CodeScanning.Alerts.Instances.Request.ListQuery(page: page, perPage: perPage, ref: ref, pr: pr)
         )
     }
 }

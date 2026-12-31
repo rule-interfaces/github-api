@@ -3,36 +3,31 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_3
 public import GitHub_Types
-public import JSON
+public import GitHub_Types_2
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Orgs.Item.Team.Copilot {
-    public struct Customizations: Sendable {
+extension GitHub.Path.Orgs.Item.Team {
+    public struct Invitations: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
         package let teamSlug: Swift.String
     }
 }
 
-extension GitHub.Path.Orgs.Item.Team.Copilot {
-    public var customizations: GitHub.Path.Orgs.Item.Team.Copilot.Customizations { .init(contract: contract, org: org, teamSlug: teamSlug) }
+extension GitHub.Path.Orgs.Item.Team {
+    public var invitations: GitHub.Path.Orgs.Item.Team.Invitations { .init(contract: contract, org: org, teamSlug: teamSlug) }
 }
 
-extension GitHub.Path.Orgs.Item.Team.Copilot.Customizations {
-    public func get() async throws(GitHub.Failure) -> GitHubContracts3.Orgs.Teams.Copilot.Customizations.Reply.Get {
-        try await self.contract.orgs.teams.copilot.customizations.get(org: self.org, teamSlug: self.teamSlug)
+extension GitHub.Path.Orgs.Item.Team.Invitations {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.OrganizationInvitation] {
+        try await self.contract.orgs.teams.invitations.list(org: self.org, teamSlug: self.teamSlug, GitHubContracts3.Orgs.Teams.Invitations.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func replace(
-        pluginAssignments: [Swift.String: GitHubContracts3.Orgs.Teams.Copilot.Customizations.Request.Replace.PluginAssignments]? = nil,
-        extraKnownMarketplaces: [Swift.String: JSON]? = nil,
-        additional: [Swift.String: JSON] = [:]
-    ) async throws(GitHub.Failure) -> GitHubContracts3.Orgs.Teams.Copilot.Customizations.Reply.Replace {
-        try await self.contract.orgs.teams.copilot.customizations.replace(
-            org: self.org,
-            teamSlug: self.teamSlug,
-            GitHubContracts3.Orgs.Teams.Copilot.Customizations.Request.Replace(pluginAssignments: pluginAssignments, extraKnownMarketplaces: extraKnownMarketplaces, additional: additional)
-        )
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.Teams.Invitations.Reply.ListHeaders, [GitHub.OrganizationInvitation]> {
+        try await self.contract.orgs.teams.invitations.list(org: self.org, teamSlug: self.teamSlug, GitHubContracts3.Orgs.Teams.Invitations.Request.ListQuery(perPage: perPage, page: page))
     }
-
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.teams.copilot.customizations.delete(org: self.org, teamSlug: self.teamSlug) }
 }

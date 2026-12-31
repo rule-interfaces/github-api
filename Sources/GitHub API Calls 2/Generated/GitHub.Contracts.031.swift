@@ -3,49 +3,38 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_3
 public import GitHub_Types
+public import GitHub_Types_1
 public import GitHub_Types_2
-public import HTTP
-public import HTTP_Router_Reply
 
-extension GitHub.Path.Orgs.Item.Project.View {
-    public struct Items: Sendable {
+extension GitHub.Path.Orgs.Item {
+    public struct Ruleset: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let projectNumber: Int64
-        package let viewNumber: Int64
+        package let rulesetId: Int64
     }
 }
 
-extension GitHub.Path.Orgs.Item.Project.View {
-    public var items: GitHub.Path.Orgs.Item.Project.View.Items { .init(contract: contract, org: org, projectNumber: projectNumber, viewNumber: viewNumber) }
+extension GitHub.Path.Orgs.Item {
+    public func ruleset(_ rulesetId: Int64) -> GitHub.Path.Orgs.Item.Ruleset { .init(contract: contract, org: org, rulesetId: rulesetId) }
 }
 
-extension GitHub.Path.Orgs.Item.Project.View.Items {
-    public func list(
-        fields: GitHubContracts3.Orgs.ProjectsV2.Views.Items.Request.ListQuery.FieldsValue? = nil,
-        before: Swift.String? = nil,
-        after: Swift.String? = nil,
-        perPage: Int64? = nil
-    ) async throws(GitHub.Failure) -> [GitHub.ProjectsV2ItemWithContent] {
-        try await self.contract.orgs.projectsV2.views.items.list(
-            org: self.org,
-            projectNumber: self.projectNumber,
-            viewNumber: self.viewNumber,
-            GitHubContracts3.Orgs.ProjectsV2.Views.Items.Request.ListQuery(fields: fields, before: before, after: after, perPage: perPage)
-        ).body
-    }
+extension GitHub.Path.Orgs.Item.Ruleset {
+    public func get() async throws(GitHub.Failure) -> GitHub.RepositoryRuleset { try await self.contract.orgs.rulesets.get(org: self.org, rulesetId: self.rulesetId) }
 
-    public func listReply(
-        fields: GitHubContracts3.Orgs.ProjectsV2.Views.Items.Request.ListQuery.FieldsValue? = nil,
-        before: Swift.String? = nil,
-        after: Swift.String? = nil,
-        perPage: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.ProjectsV2.Views.Items.Reply.ListHeaders, [GitHub.ProjectsV2ItemWithContent]> {
-        try await self.contract.orgs.projectsV2.views.items.list(
+    public func replace(
+        name: Swift.String? = nil,
+        target: GitHubContracts3.Orgs.Rulesets.Request.Replace.Target? = nil,
+        enforcement: GitHubContracts3.Orgs.Rulesets.Request.Replace.Enforcement? = nil,
+        bypassActors: [GitHub.RepositoryRulesetBypassActor]? = nil,
+        conditions: GitHub.OrgRulesetConditions? = nil,
+        rules: [GitHub.OrgRules]? = nil
+    ) async throws(GitHub.Failure) -> GitHub.RepositoryRuleset {
+        try await self.contract.orgs.rulesets.replace(
             org: self.org,
-            projectNumber: self.projectNumber,
-            viewNumber: self.viewNumber,
-            GitHubContracts3.Orgs.ProjectsV2.Views.Items.Request.ListQuery(fields: fields, before: before, after: after, perPage: perPage)
+            rulesetId: self.rulesetId,
+            GitHubContracts3.Orgs.Rulesets.Request.Replace(name: name, target: target, enforcement: enforcement, bypassActors: bypassActors, conditions: conditions, rules: rules)
         )
     }
+
+    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.rulesets.delete(org: self.org, rulesetId: self.rulesetId) }
 }

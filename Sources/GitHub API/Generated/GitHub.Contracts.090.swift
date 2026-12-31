@@ -9,51 +9,37 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Pull {
-    public struct Reviews: Sendable {
+    public struct Comment: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
         package let pullNumber: Int64
+        package let commentId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item.Pull {
-    public var reviews: GitHub.Path.Repos.Item.Pull.Reviews { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber) }
+    public func comment(_ commentId: Int64) -> GitHub.Path.Repos.Item.Pull.Comment { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber, commentId: commentId) }
 }
 
-extension GitHub.Path.Repos.Item.Pull.Reviews {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.PullRequestReview] {
-        try await self.contract.repos.pulls.reviews.list(
+extension GitHub.Path.Repos.Item.Pull.Comment {
+    public func replies(body: Swift.String) async throws(GitHub.Failure) -> GitHub.PullRequestReviewComment {
+        try await self.contract.repos.pulls.comments.replies(
             owner: self.owner,
             repo: self.repo,
             pullNumber: self.pullNumber,
-            GitHubContracts7.Repos.Pulls.Reviews.Request.ListQuery(perPage: perPage, page: page)
+            commentId: self.commentId,
+            GitHubContracts7.Repos.Pulls.Comments.Request.Replies(body: body)
         ).body
     }
 
-    public func create(
-        commitId: Swift.String? = nil,
-        body: Swift.String? = nil,
-        event: GitHubContracts7.Repos.Pulls.Reviews.Request.Create.Event? = nil,
-        comments: [GitHubContracts7.Repos.Pulls.Reviews.Request.Create.Comments]? = nil
-    ) async throws(GitHub.Failure) -> GitHub.PullRequestReview {
-        try await self.contract.repos.pulls.reviews.create(
+    public func repliesReply(body: Swift.String) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.Comments.Reply.RepliesHeaders, GitHub.PullRequestReviewComment> {
+        try await self.contract.repos.pulls.comments.replies(
             owner: self.owner,
             repo: self.repo,
             pullNumber: self.pullNumber,
-            GitHubContracts7.Repos.Pulls.Reviews.Request.Create(commitId: commitId, body: body, event: event, comments: comments)
-        )
-    }
-
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.Reviews.Reply.ListHeaders, [GitHub.PullRequestReview]> {
-        try await self.contract.repos.pulls.reviews.list(
-            owner: self.owner,
-            repo: self.repo,
-            pullNumber: self.pullNumber,
-            GitHubContracts7.Repos.Pulls.Reviews.Request.ListQuery(perPage: perPage, page: page)
+            commentId: self.commentId,
+            GitHubContracts7.Repos.Pulls.Comments.Request.Replies(body: body)
         )
     }
 }

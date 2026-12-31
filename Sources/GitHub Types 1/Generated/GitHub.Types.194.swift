@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct NullableCodespaceMachine: Hashable, Sendable, JSON.Coded {
         public var name: Swift.String
         public var displayName: Swift.String

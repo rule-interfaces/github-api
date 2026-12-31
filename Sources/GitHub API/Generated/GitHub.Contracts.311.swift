@@ -1,9 +1,10 @@
 public import GitHub
 public import GitHub_API_Calls_1
-import GitHub_API_Contracts_9
+public import GitHub_API_Contracts_9
 public import GitHub_Types
+public import GitHub_Types_2
 
-extension GitHub.Path.Team.Members {
+extension GitHub.Path.Team.Memberships {
     public struct Item: Sendable {
         package let contract: GitHubContracts.API
         package let teamId: Int64
@@ -11,14 +12,19 @@ extension GitHub.Path.Team.Members {
     }
 }
 
-extension GitHub.Path.Team.Members {
-    public func callAsFunction(_ username: Swift.String) -> GitHub.Path.Team.Members.Item { .init(contract: contract, teamId: teamId, username: username) }
+extension GitHub.Path.Team.Memberships {
+    public func callAsFunction(_ username: Swift.String) -> GitHub.Path.Team.Memberships.Item { .init(contract: contract, teamId: teamId, username: username) }
 }
 
-extension GitHub.Path.Team.Members.Item {
-    public func get() async throws(GitHub.Failure) { try await self.contract.teams.members.get(teamId: self.teamId, username: self.username) }
+extension GitHub.Path.Team.Memberships.Item {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get() async throws(GitHub.Failure) -> GitHub.TeamMembership { try await self.contract.teams.memberships.get(teamId: self.teamId, username: self.username) }
 
-    public func replace() async throws(GitHub.Failure) { try await self.contract.teams.members.replace(teamId: self.teamId, username: self.username) }
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func replace(role: GitHubContracts9.Teams.Memberships.Request.Replace.Role? = nil) async throws(GitHub.Failure) -> GitHub.TeamMembership {
+        try await self.contract.teams.memberships.replace(teamId: self.teamId, username: self.username, GitHubContracts9.Teams.Memberships.Request.Replace(role: role))
+    }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.teams.members.delete(teamId: self.teamId, username: self.username) }
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func delete() async throws(GitHub.Failure) { try await self.contract.teams.memberships.delete(teamId: self.teamId, username: self.username) }
 }

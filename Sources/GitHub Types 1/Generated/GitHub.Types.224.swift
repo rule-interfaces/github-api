@@ -31,7 +31,7 @@ extension GitHub {
 }
 
 extension GitHub.ProtectedBranchRequiredStatusCheck {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Checks: Hashable, Sendable, JSON.Coded {
         public var context: Swift.String
         public var appId: Int64?

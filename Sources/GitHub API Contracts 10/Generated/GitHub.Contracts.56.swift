@@ -183,7 +183,7 @@ extension GitHubContracts10.Users.CopilotSpaces {
 }
 
 extension GitHubContracts10.Users.CopilotSpaces.Reply {
-    public struct GetUsernameQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetUsernameQueryHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

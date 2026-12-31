@@ -128,6 +128,7 @@ extension GitHubContracts8.App.Installations.Request {
         public var repositoryIds: [Int64]?
         public var permissions: GitHub.AppPermissions?
 
+        @inline(never)
         public init(repositories: [Swift.String]? = nil, repositoryIds: [Int64]? = nil, permissions: GitHub.AppPermissions? = nil) {
             self.repositories = repositories
             self.repositoryIds = repositoryIds
@@ -141,7 +142,7 @@ extension GitHubContracts8.App.Installations {
 }
 
 extension GitHubContracts8.App.Installations.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

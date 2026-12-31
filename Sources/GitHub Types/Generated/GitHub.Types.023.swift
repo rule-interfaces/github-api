@@ -47,6 +47,7 @@ extension GitHub {
         public var headCommit: GitHub.NullableSimpleCommit?
         public var headRepositoryId: Int64?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

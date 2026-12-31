@@ -109,7 +109,7 @@ extension GitHub.TimelineCommittedEvent {
 }
 
 extension GitHub.TimelineCommittedEvent {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Verification: Hashable, Sendable, JSON.Coded {
         public var verified: Bool
         public var reason: Swift.String

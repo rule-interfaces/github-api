@@ -1,20 +1,29 @@
 public import GitHub
-import GitHub_API_Contracts_9
+public import GitHub_API_Contracts_9
 public import GitHub_Types
-public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
 
 extension GitHub.Path {
-    public struct Licenses: Sendable {
+    public struct Markdown: Sendable {
         package let contract: GitHubContracts.API
     }
 }
 
 extension GitHub.Path {
-    public var licenses: GitHub.Path.Licenses { .init(contract: contract) }
+    public var markdown: GitHub.Path.Markdown { .init(contract: contract) }
 }
 
-extension GitHub.Path.Licenses {
-    public func list(featured: Bool? = nil, perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.LicenseSimple] {
-        try await self.contract.licenses.list(GitHubContracts9.Licenses.Request.ListQuery(featured: featured, perPage: perPage, page: page))
+extension GitHub.Path.Markdown {
+    public func create(text: Swift.String, mode: GitHubContracts9.Markdown.Request.Create.Mode? = nil, context: Swift.String? = nil) async throws(GitHub.Failure) -> Swift.String {
+        try await self.contract.markdown.create(GitHubContracts9.Markdown.Request.Create(text: text, mode: mode, context: context)).body
+    }
+
+    public func createReply(
+        text: Swift.String,
+        mode: GitHubContracts9.Markdown.Request.Create.Mode? = nil,
+        context: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Markdown.Reply.CreateHeaders, Swift.String> {
+        try await self.contract.markdown.create(GitHubContracts9.Markdown.Request.Create(text: text, mode: mode, context: context))
     }
 }

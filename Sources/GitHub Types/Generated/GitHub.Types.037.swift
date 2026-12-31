@@ -24,6 +24,7 @@ extension GitHub {
         public var scannedRepositories: [GitHub.CodeScanningVariantAnalysis.ScannedRepositories]?
         public var skippedRepositories: GitHub.CodeScanningVariantAnalysis.SkippedRepositories?
 
+        @inline(never)
         public init(
             id: Int64,
             controllerRepo: GitHub.SimpleRepository,

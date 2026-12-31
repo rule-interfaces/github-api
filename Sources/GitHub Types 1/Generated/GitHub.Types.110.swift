@@ -101,7 +101,7 @@ extension GitHub.ContentFile {
 }
 
 extension GitHub.ContentFile {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Links: Hashable, Sendable, JSON.Coded {
         public var `self`: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var git: Coder::Coder.Text<IETF.RFC.`3986`.URI>?

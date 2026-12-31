@@ -95,7 +95,7 @@ extension GitHub.PullRequestStackMinimal {
 }
 
 extension GitHub.PullRequestStackMinimal {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PullRequests: Hashable, Sendable, JSON.Coded {
         public var number: Int64
         public var state: GitHub.PullRequestStackMinimal.PullRequests.State

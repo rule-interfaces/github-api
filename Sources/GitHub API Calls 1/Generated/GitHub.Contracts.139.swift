@@ -2,44 +2,40 @@ public import GitHub
 public import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
 public import GitHub_Types
-public import GitHub_Types_2
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Orgs.Item.Actions {
-    public struct RunnerGroup: Sendable {
+extension GitHub.Path.Orgs.Item.Actions.RunnerGroup {
+    public struct HostedRunners: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
         package let runnerGroupId: Int64
     }
 }
 
-extension GitHub.Path.Orgs.Item.Actions {
-    public func runnerGroup(_ runnerGroupId: Int64) -> GitHub.Path.Orgs.Item.Actions.RunnerGroup { .init(contract: contract, org: org, runnerGroupId: runnerGroupId) }
+extension GitHub.Path.Orgs.Item.Actions.RunnerGroup {
+    public var hostedRunners: GitHub.Path.Orgs.Item.Actions.RunnerGroup.HostedRunners { .init(contract: contract, org: org, runnerGroupId: runnerGroupId) }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.RunnerGroup {
-    public func get() async throws(GitHub.Failure) -> GitHub.RunnerGroupsOrg { try await self.contract.orgs.actions.runnerGroups.get(org: self.org, runnerGroupId: self.runnerGroupId) }
-
-    public func update(
-        name: Swift.String,
-        visibility: GitHubContracts1.Orgs.Actions.RunnerGroups.Request.Update.Visibility? = nil,
-        allowsPublicRepositories: Bool? = nil,
-        restrictedToWorkflows: Bool? = nil,
-        selectedWorkflows: [Swift.String]? = nil,
-        networkConfigurationId: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> GitHub.RunnerGroupsOrg {
-        try await self.contract.orgs.actions.runnerGroups.update(
+extension GitHub.Path.Orgs.Item.Actions.RunnerGroup.HostedRunners {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Reply.List {
+        try await self.contract.orgs.actions.runnerGroups.hostedRunners.list(
             org: self.org,
             runnerGroupId: self.runnerGroupId,
-            GitHubContracts1.Orgs.Actions.RunnerGroups.Request.Update(
-                name: name,
-                visibility: visibility,
-                allowsPublicRepositories: allowsPublicRepositories,
-                restrictedToWorkflows: restrictedToWorkflows,
-                selectedWorkflows: selectedWorkflows,
-                networkConfigurationId: networkConfigurationId
-            )
-        )
+            GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Request.ListQuery(perPage: perPage, page: page)
+        ).body
     }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.actions.runnerGroups.delete(org: self.org, runnerGroupId: self.runnerGroupId) }
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure)
+        -> HTTP.Reply.Message<GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Reply.ListHeaders, GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Reply.List>
+    {
+        try await self.contract.orgs.actions.runnerGroups.hostedRunners.list(
+            org: self.org,
+            runnerGroupId: self.runnerGroupId,
+            GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Request.ListQuery(perPage: perPage, page: page)
+        )
+    }
 }

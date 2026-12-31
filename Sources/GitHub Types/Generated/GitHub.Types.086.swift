@@ -20,6 +20,7 @@ extension GitHub {
         public var performedViaGithubApp: GitHub.Integration?
         public var projectCard: GitHub.ConvertedNoteToIssueIssueEvent.ProjectCard?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

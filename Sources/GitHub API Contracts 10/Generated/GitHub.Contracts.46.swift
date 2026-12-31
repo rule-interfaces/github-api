@@ -207,7 +207,7 @@ extension GitHubContracts10.Users.ProjectsV2.Items {
 }
 
 extension GitHubContracts10.Users.ProjectsV2.Items.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -217,7 +217,7 @@ extension GitHubContracts10.Users.ProjectsV2.Items.Reply {
 }
 
 extension GitHubContracts10.Users.ProjectsV2.Items.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -385,7 +385,7 @@ extension GitHubContracts10.Users.ProjectsV2.Items.Request.Update.Fields {
 }
 
 extension GitHubContracts10.Users.ProjectsV2.Items.Request.Update {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Fields: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var value: GitHubContracts10.Users.ProjectsV2.Items.Request.Update.Fields.Value?

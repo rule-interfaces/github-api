@@ -6,7 +6,7 @@ public import GitHub_Types
 public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Import {
-    public struct Authors: Sendable {
+    public struct LargeFiles: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,11 +14,10 @@ extension GitHub.Path.Repos.Item.Import {
 }
 
 extension GitHub.Path.Repos.Item.Import {
-    public var authors: GitHub.Path.Repos.Item.Import.Authors { .init(contract: contract, owner: owner, repo: repo) }
+    public var largeFiles: GitHub.Path.Repos.Item.Import.LargeFiles { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Import.Authors {
-    public func list(since: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.PorterAuthor] {
-        try await self.contract.repos.`import`.authors.list(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Import.Authors.Request.ListQuery(since: since))
-    }
+extension GitHub.Path.Repos.Item.Import.LargeFiles {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func list() async throws(GitHub.Failure) -> [GitHub.PorterLargeFile] { try await self.contract.repos.`import`.largeFiles.list(owner: self.owner, repo: self.repo) }
 }

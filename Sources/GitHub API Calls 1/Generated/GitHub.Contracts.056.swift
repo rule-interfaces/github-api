@@ -4,26 +4,20 @@ public import GitHub_Types
 public import HTTP
 public import HTTP_Router_Reply
 
-extension GitHub.Path {
-    public struct Markdown: Sendable {
+extension GitHub.Path.Markdown {
+    public struct Raw: Sendable {
         package let contract: GitHubContracts.API
     }
 }
 
-extension GitHub.Path {
-    public var markdown: GitHub.Path.Markdown { .init(contract: contract) }
+extension GitHub.Path.Markdown {
+    public var raw: GitHub.Path.Markdown.Raw { .init(contract: contract) }
 }
 
-extension GitHub.Path.Markdown {
-    public func create(text: Swift.String, mode: GitHubContracts9.Markdown.Request.Create.Mode? = nil, context: Swift.String? = nil) async throws(GitHub.Failure) -> Swift.String {
-        try await self.contract.markdown.create(GitHubContracts9.Markdown.Request.Create(text: text, mode: mode, context: context)).body
-    }
+extension GitHub.Path.Markdown.Raw {
+    public func create(_ request: Swift.String) async throws(GitHub.Failure) -> Swift.String { try await self.contract.markdown.raw.create(request).body }
 
-    public func createReply(
-        text: Swift.String,
-        mode: GitHubContracts9.Markdown.Request.Create.Mode? = nil,
-        context: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Markdown.Reply.CreateHeaders, Swift.String> {
-        try await self.contract.markdown.create(GitHubContracts9.Markdown.Request.Create(text: text, mode: mode, context: context))
+    public func createReply(_ request: Swift.String) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Markdown.Raw.Reply.CreateHeaders, Swift.String> {
+        try await self.contract.markdown.raw.create(request)
     }
 }

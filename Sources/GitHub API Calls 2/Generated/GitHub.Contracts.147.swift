@@ -1,14 +1,15 @@
+public import Coder
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_5
+import GitHub_API_Contracts_5
 public import GitHub_Types
 public import GitHub_Types_1
-public import HTTP
-public import HTTP_Router_Reply
+public import IETF_RFC_3339
+public import IETF_RFC_3986
 
 extension GitHub.Path.Repos.Item.CodeScanning {
-    public struct DefaultSetup: Sendable {
+    public struct Sarifs: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -16,52 +17,30 @@ extension GitHub.Path.Repos.Item.CodeScanning {
 }
 
 extension GitHub.Path.Repos.Item.CodeScanning {
-    public var defaultSetup: GitHub.Path.Repos.Item.CodeScanning.DefaultSetup { .init(contract: contract, owner: owner, repo: repo) }
+    public var sarifs: GitHub.Path.Repos.Item.CodeScanning.Sarifs { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.CodeScanning.DefaultSetup {
-    public func get() async throws(GitHub.Failure) -> GitHub.CodeScanningDefaultSetup { try await self.contract.repos.codeScanning.defaultSetup.get(owner: self.owner, repo: self.repo) }
-
-    public func update(
-        state: GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.State? = nil,
-        runnerType: GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.RunnerType? = nil,
-        runnerLabel: Swift.String? = nil,
-        querySuite: GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.QuerySuite? = nil,
-        threatModel: GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.ThreatModel? = nil,
-        languages: [GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.Languages]? = nil
-    ) async throws(GitHub.Failure) -> GitHubContracts5.Repos.CodeScanning.DefaultSetup.Reply.UpdateReply {
-        try await self.contract.repos.codeScanning.defaultSetup.update(
+extension GitHub.Path.Repos.Item.CodeScanning.Sarifs {
+    public func create(
+        commitSha: Swift.String,
+        ref: Swift.String,
+        sarif: Swift.String,
+        checkoutUri: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        toolName: Swift.String? = nil,
+        validate: Bool? = nil
+    ) async throws(GitHub.Failure) -> GitHub.CodeScanningSarifsReceipt {
+        try await self.contract.repos.codeScanning.sarifs.create(
             owner: self.owner,
             repo: self.repo,
-            GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update(
-                state: state,
-                runnerType: runnerType,
-                runnerLabel: runnerLabel,
-                querySuite: querySuite,
-                threatModel: threatModel,
-                languages: languages
-            )
-        ).body
-    }
-
-    public func updateReply(
-        state: GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.State? = nil,
-        runnerType: GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.RunnerType? = nil,
-        runnerLabel: Swift.String? = nil,
-        querySuite: GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.QuerySuite? = nil,
-        threatModel: GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.ThreatModel? = nil,
-        languages: [GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update.Languages]? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHubContracts5.Repos.CodeScanning.DefaultSetup.Reply.UpdateReply> {
-        try await self.contract.repos.codeScanning.defaultSetup.update(
-            owner: self.owner,
-            repo: self.repo,
-            GitHubContracts5.Repos.CodeScanning.DefaultSetup.Request.Update(
-                state: state,
-                runnerType: runnerType,
-                runnerLabel: runnerLabel,
-                querySuite: querySuite,
-                threatModel: threatModel,
-                languages: languages
+            GitHubContracts5.Repos.CodeScanning.Sarifs.Request.Create(
+                commitSha: commitSha,
+                ref: ref,
+                sarif: sarif,
+                checkoutUri: checkoutUri,
+                startedAt: startedAt,
+                toolName: toolName,
+                validate: validate
             )
         )
     }

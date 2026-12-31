@@ -3,33 +3,30 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_6
 public import GitHub_Types
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Repos.Item.InteractionLimits.Pulls {
-    public struct CreationCap: Sendable {
+extension GitHub.Path.Repos.Item {
+    public struct Invitations: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
     }
 }
 
-extension GitHub.Path.Repos.Item.InteractionLimits.Pulls {
-    public var creationCap: GitHub.Path.Repos.Item.InteractionLimits.Pulls.CreationCap { .init(contract: contract, owner: owner, repo: repo) }
+extension GitHub.Path.Repos.Item {
+    public var invitations: GitHub.Path.Repos.Item.Invitations { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.InteractionLimits.Pulls.CreationCap {
-    public func get() async throws(GitHub.Failure) -> GitHubContracts6.Repos.InteractionLimits.Pulls.CreationCap.Reply.Get {
-        try await self.contract.repos.interactionLimits.pulls.creationCap.get(owner: self.owner, repo: self.repo)
+extension GitHub.Path.Repos.Item.Invitations {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.RepositoryInvitation] {
+        try await self.contract.repos.invitations.list(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Invitations.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func update(
-        enabled: Bool,
-        maxOpenPullRequests: Int64? = nil,
-        includeDrafts: Bool? = nil
-    ) async throws(GitHub.Failure) -> GitHubContracts6.Repos.InteractionLimits.Pulls.CreationCap.Reply.Update {
-        try await self.contract.repos.interactionLimits.pulls.creationCap.update(
-            owner: self.owner,
-            repo: self.repo,
-            GitHubContracts6.Repos.InteractionLimits.Pulls.CreationCap.Request.Update(enabled: enabled, maxOpenPullRequests: maxOpenPullRequests, includeDrafts: includeDrafts)
-        )
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Invitations.Reply.ListHeaders, [GitHub.RepositoryInvitation]> {
+        try await self.contract.repos.invitations.list(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Invitations.Request.ListQuery(perPage: perPage, page: page))
     }
 }

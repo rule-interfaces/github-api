@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CodeScanningAnalysisDeletion: Hashable, Sendable, JSON.Coded {
         public var nextAnalysisUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var confirmDeleteUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?

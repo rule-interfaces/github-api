@@ -1,43 +1,45 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_5
+import GitHub_API_Contracts_5
 public import GitHub_Types
+public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Dependabot {
-    public struct Alert: Sendable {
+    public struct Secret: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let alertNumber: Int64
+        package let secretName: Swift.String
     }
 }
 
 extension GitHub.Path.Repos.Item.Dependabot {
-    public func alert(_ alertNumber: Int64) -> GitHub.Path.Repos.Item.Dependabot.Alert { .init(contract: contract, owner: owner, repo: repo, alertNumber: alertNumber) }
+    public func secret(_ secretName: Swift.String) -> GitHub.Path.Repos.Item.Dependabot.Secret { .init(contract: contract, owner: owner, repo: repo, secretName: secretName) }
 }
 
-extension GitHub.Path.Repos.Item.Dependabot.Alert {
-    public func get() async throws(GitHub.Failure) -> GitHub.DependabotAlert { try await self.contract.repos.dependabot.alerts.get(owner: self.owner, repo: self.repo, alertNumber: self.alertNumber) }
+extension GitHub.Path.Repos.Item.Dependabot.Secret {
+    public func get() async throws(GitHub.Failure) -> GitHub.DependabotSecret { try await self.contract.repos.dependabot.secrets.get(owner: self.owner, repo: self.repo, secretName: self.secretName) }
 
-    public func update(
-        state: GitHubContracts5.Repos.Dependabot.Alerts.Request.Update.State? = nil,
-        dismissedReason: GitHubContracts5.Repos.Dependabot.Alerts.Request.Update.DismissedReason? = nil,
-        dismissedComment: Swift.String? = nil,
-        assignees: [Swift.String]? = nil,
-        agentAssignment: GitHubContracts5.Repos.Dependabot.Alerts.Request.Update.AgentAssignment? = nil
-    ) async throws(GitHub.Failure) -> GitHub.DependabotAlert {
-        try await self.contract.repos.dependabot.alerts.update(
+    public func replace(encryptedValue: Swift.String? = nil, keyId: Swift.String? = nil) async throws(GitHub.Failure) {
+        _ = try await self.contract.repos.dependabot.secrets.replace(
             owner: self.owner,
             repo: self.repo,
-            alertNumber: self.alertNumber,
-            GitHubContracts5.Repos.Dependabot.Alerts.Request.Update(
-                state: state,
-                dismissedReason: dismissedReason,
-                dismissedComment: dismissedComment,
-                assignees: assignees,
-                agentAssignment: agentAssignment
-            )
+            secretName: self.secretName,
+            GitHubContracts5.Repos.Dependabot.Secrets.Request.Replace(encryptedValue: encryptedValue, keyId: keyId)
+        )
+    }
+
+    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.dependabot.secrets.delete(owner: self.owner, repo: self.repo, secretName: self.secretName) }
+
+    public func replaceReply(encryptedValue: Swift.String? = nil, keyId: Swift.String? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, HTTP.Reply.Nothing> {
+        try await self.contract.repos.dependabot.secrets.replace(
+            owner: self.owner,
+            repo: self.repo,
+            secretName: self.secretName,
+            GitHubContracts5.Repos.Dependabot.Secrets.Request.Replace(encryptedValue: encryptedValue, keyId: keyId)
         )
     }
 }

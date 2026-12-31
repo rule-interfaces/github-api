@@ -12,6 +12,7 @@ extension GitHub {
         public var action: Swift.String
         public var forkee: GitHub.ForkEvent.Forkee
 
+        @inline(never)
         public init(action: Swift.String, forkee: GitHub.ForkEvent.Forkee) {
             self.action = action
             self.forkee = forkee
@@ -134,6 +135,7 @@ extension GitHub.ForkEvent {
         public var defaultBranch: Swift.String?
         public var `public`: Bool?
 
+        @inline(never)
         public init(
             id: Int64? = nil,
             nodeId: Swift.String? = nil,

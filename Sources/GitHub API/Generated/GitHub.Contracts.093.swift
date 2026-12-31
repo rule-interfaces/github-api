@@ -4,76 +4,48 @@ public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_7
 public import GitHub_Types
-public import GitHub_Types_1
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item.Pull {
-    public struct Identifier: Sendable {
+    public struct Review: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
         package let pullNumber: Int64
-        package let identifier: Swift.String
+        package let reviewId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item.Pull {
-    public func identifier(_ identifier: Swift.String) -> GitHub.Path.Repos.Item.Pull.Identifier {
-        .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber, identifier: identifier)
-    }
+    public func review(_ reviewId: Int64) -> GitHub.Path.Repos.Item.Pull.Review { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber, reviewId: reviewId) }
 }
 
-extension GitHub.Path.Repos.Item.Pull.Identifier {
-    public func get(page: Int64? = nil, perPage: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts7.Repos.Pulls.Artifacts.Reply.Get {
-        try await self.contract.repos.pulls.artifacts.get(
+extension GitHub.Path.Repos.Item.Pull.Review {
+    public func get() async throws(GitHub.Failure) -> GitHub.PullRequestReview {
+        try await self.contract.repos.pulls.reviews.get(owner: self.owner, repo: self.repo, pullNumber: self.pullNumber, reviewId: self.reviewId)
+    }
+
+    public func replace(body: Swift.String) async throws(GitHub.Failure) -> GitHub.PullRequestReview {
+        try await self.contract.repos.pulls.reviews.replace(
             owner: self.owner,
             repo: self.repo,
             pullNumber: self.pullNumber,
-            identifier: self.identifier,
-            GitHubContracts7.Repos.Pulls.Artifacts.Request.GetQuery(page: page, perPage: perPage)
+            reviewId: self.reviewId,
+            GitHubContracts7.Repos.Pulls.Reviews.Request.Replace(body: body)
         )
     }
 
-    public func replace(
-        body: Swift.String,
-        type: GitHubContracts7.Repos.Pulls.Artifacts.Request.Replace.TypeValue? = nil,
-        commitOid: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> GitHub.PullRequestArtifact {
-        try await self.contract.repos.pulls.artifacts.replace(
+    public func delete() async throws(GitHub.Failure) -> GitHub.PullRequestReview {
+        try await self.contract.repos.pulls.reviews.delete(owner: self.owner, repo: self.repo, pullNumber: self.pullNumber, reviewId: self.reviewId)
+    }
+
+    public func events(event: GitHubContracts7.Repos.Pulls.Reviews.Request.Events.Event, body: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.PullRequestReview {
+        try await self.contract.repos.pulls.reviews.events(
             owner: self.owner,
             repo: self.repo,
             pullNumber: self.pullNumber,
-            identifier: self.identifier,
-            GitHubContracts7.Repos.Pulls.Artifacts.Request.Replace(body: body, type: type, commitOid: commitOid)
-        ).body
-    }
-
-    public func update(body: Swift.String? = nil, commitOid: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.PullRequestArtifact {
-        try await self.contract.repos.pulls.artifacts.update(
-            owner: self.owner,
-            repo: self.repo,
-            pullNumber: self.pullNumber,
-            identifier: self.identifier,
-            GitHubContracts7.Repos.Pulls.Artifacts.Request.Update(body: body, commitOid: commitOid)
-        )
-    }
-
-    public func delete() async throws(GitHub.Failure) {
-        try await self.contract.repos.pulls.artifacts.delete(owner: self.owner, repo: self.repo, pullNumber: self.pullNumber, identifier: self.identifier)
-    }
-
-    public func replaceReply(
-        body: Swift.String,
-        type: GitHubContracts7.Repos.Pulls.Artifacts.Request.Replace.TypeValue? = nil,
-        commitOid: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHub.PullRequestArtifact> {
-        try await self.contract.repos.pulls.artifacts.replace(
-            owner: self.owner,
-            repo: self.repo,
-            pullNumber: self.pullNumber,
-            identifier: self.identifier,
-            GitHubContracts7.Repos.Pulls.Artifacts.Request.Replace(body: body, type: type, commitOid: commitOid)
+            reviewId: self.reviewId,
+            GitHubContracts7.Repos.Pulls.Reviews.Request.Events(event: event, body: body)
         )
     }
 }

@@ -5,32 +5,41 @@ public import GitHub_Types
 public import GitHub_Types_2
 
 extension GitHub.Path.Orgs.Item.Actions {
-    public struct Policy: Sendable {
+    public struct RunnerGroup: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let policyId: Int64
+        package let runnerGroupId: Int64
     }
 }
 
 extension GitHub.Path.Orgs.Item.Actions {
-    public func policy(_ policyId: Int64) -> GitHub.Path.Orgs.Item.Actions.Policy { .init(contract: contract, org: org, policyId: policyId) }
+    public func runnerGroup(_ runnerGroupId: Int64) -> GitHub.Path.Orgs.Item.Actions.RunnerGroup { .init(contract: contract, org: org, runnerGroupId: runnerGroupId) }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.Policy {
-    public func get() async throws(GitHub.Failure) -> GitHub.ActionsPolicy { try await self.contract.orgs.actions.policies.get(org: self.org, policyId: self.policyId) }
+extension GitHub.Path.Orgs.Item.Actions.RunnerGroup {
+    public func get() async throws(GitHub.Failure) -> GitHub.RunnerGroupsOrg { try await self.contract.orgs.actions.runnerGroups.get(org: self.org, runnerGroupId: self.runnerGroupId) }
 
-    public func replace(
-        name: Swift.String? = nil,
-        enforcement: GitHubContracts1.Orgs.Actions.Policies.Request.Replace.Enforcement? = nil,
-        conditions: GitHub.ActionsPolicyOrgConditions? = nil,
-        rules: [GitHub.ActionsRule]? = nil
-    ) async throws(GitHub.Failure) -> GitHub.ActionsPolicy {
-        try await self.contract.orgs.actions.policies.replace(
+    public func update(
+        name: Swift.String,
+        visibility: GitHubContracts1.Orgs.Actions.RunnerGroups.Request.Update.Visibility? = nil,
+        allowsPublicRepositories: Bool? = nil,
+        restrictedToWorkflows: Bool? = nil,
+        selectedWorkflows: [Swift.String]? = nil,
+        networkConfigurationId: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> GitHub.RunnerGroupsOrg {
+        try await self.contract.orgs.actions.runnerGroups.update(
             org: self.org,
-            policyId: self.policyId,
-            GitHubContracts1.Orgs.Actions.Policies.Request.Replace(name: name, enforcement: enforcement, conditions: conditions, rules: rules)
+            runnerGroupId: self.runnerGroupId,
+            GitHubContracts1.Orgs.Actions.RunnerGroups.Request.Update(
+                name: name,
+                visibility: visibility,
+                allowsPublicRepositories: allowsPublicRepositories,
+                restrictedToWorkflows: restrictedToWorkflows,
+                selectedWorkflows: selectedWorkflows,
+                networkConfigurationId: networkConfigurationId
+            )
         )
     }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.actions.policies.delete(org: self.org, policyId: self.policyId) }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.actions.runnerGroups.delete(org: self.org, runnerGroupId: self.runnerGroupId) }
 }

@@ -2,47 +2,25 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_7
+import GitHub_API_Contracts_7
 public import GitHub_Types
-public import GitHub_Types_2
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_1
 
-extension GitHub.Path.Repos.Item.Pull.Review {
-    public struct Comments: Sendable {
+extension GitHub.Path.Repos.Item {
+    public struct Dir: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let pullNumber: Int64
-        package let reviewId: Int64
+        package let dir: Swift.String
     }
 }
 
-extension GitHub.Path.Repos.Item.Pull.Review {
-    public var comments: GitHub.Path.Repos.Item.Pull.Review.Comments { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber, reviewId: reviewId) }
+extension GitHub.Path.Repos.Item {
+    public func dir(_ dir: Swift.String) -> GitHub.Path.Repos.Item.Dir { .init(contract: contract, owner: owner, repo: repo, dir: dir) }
 }
 
-extension GitHub.Path.Repos.Item.Pull.Review.Comments {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.ReviewComment] {
-        try await self.contract.repos.pulls.reviews.comments.list(
-            owner: self.owner,
-            repo: self.repo,
-            pullNumber: self.pullNumber,
-            reviewId: self.reviewId,
-            GitHubContracts7.Repos.Pulls.Reviews.Comments.Request.ListQuery(perPage: perPage, page: page)
-        ).body
-    }
-
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.Reviews.Comments.Reply.ListHeaders, [GitHub.ReviewComment]> {
-        try await self.contract.repos.pulls.reviews.comments.list(
-            owner: self.owner,
-            repo: self.repo,
-            pullNumber: self.pullNumber,
-            reviewId: self.reviewId,
-            GitHubContracts7.Repos.Pulls.Reviews.Comments.Request.ListQuery(perPage: perPage, page: page)
-        )
+extension GitHub.Path.Repos.Item.Dir {
+    public func get(ref: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.ContentFile {
+        try await self.contract.repos.readme.get(owner: self.owner, repo: self.repo, dir: self.dir, GitHubContracts7.Repos.Readme.Request.GetOwnerRepoDirQuery(ref: ref))
     }
 }

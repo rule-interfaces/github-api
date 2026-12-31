@@ -76,7 +76,7 @@ extension GitHubContracts8.Agents.Automations {
 }
 
 extension GitHubContracts8.Agents.Automations.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -102,6 +102,7 @@ extension GitHubContracts8.Agents.Automations.Reply {
         public var reasoningEffort: Swift.String?
         public var triggers: GitHubContracts8.Agents.Automations.Reply.List.Triggers?
 
+        @inline(never)
         public init(
             id: Swift.String,
             repository: GitHubContracts8.Agents.Automations.Reply.List.Repository,
@@ -2054,6 +2055,7 @@ extension GitHubContracts8.Agents.Automations.Reply.List {
         public var secretScanningAlert: GitHubContracts8.Agents.Automations.Reply.List.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Automations.Reply.List.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Automations.Reply.List.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Automations.Reply.List.Triggers.IssueOpened? = nil,

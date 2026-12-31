@@ -4,9 +4,11 @@ public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_6
 public import GitHub_Types
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Repos.Item {
-    public struct Issue: Sendable {
+extension GitHub.Path.Repos.Item.Issue {
+    public struct Events: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,45 +16,29 @@ extension GitHub.Path.Repos.Item {
     }
 }
 
-extension GitHub.Path.Repos.Item {
-    public func issue(_ issueNumber: Int64) -> GitHub.Path.Repos.Item.Issue { .init(contract: contract, owner: owner, repo: repo, issueNumber: issueNumber) }
+extension GitHub.Path.Repos.Item.Issue {
+    public var events: GitHub.Path.Repos.Item.Issue.Events { .init(contract: contract, owner: owner, repo: repo, issueNumber: issueNumber) }
 }
 
-extension GitHub.Path.Repos.Item.Issue {
-    public func get() async throws(GitHub.Failure) -> GitHub.Issue { try await self.contract.repos.issues.get(owner: self.owner, repo: self.repo, issueNumber: self.issueNumber) }
-
-    public func update(
-        title: GitHubContracts6.Repos.Issues.Request.Update.Title? = nil,
-        body: Swift.String? = nil,
-        assignee: Swift.String? = nil,
-        state: GitHubContracts6.Repos.Issues.Request.Update.State? = nil,
-        status: Swift.String? = nil,
-        stateReason: GitHubContracts6.Repos.Issues.Request.Update.StateReason? = nil,
-        duplicateIssueId: Int64? = nil,
-        milestone: GitHubContracts6.Repos.Issues.Request.Update.Milestone? = nil,
-        labels: [GitHubContracts6.Repos.Issues.Request.Update.Labels]? = nil,
-        assignees: [GitHubContracts6.Repos.Issues.Request.Update.Assignees]? = nil,
-        issueFieldValues: [GitHubContracts6.Repos.Issues.Request.Update.IssueFieldValues]? = nil,
-        type: GitHubContracts6.Repos.Issues.Request.Update.TypeValue? = nil
-    ) async throws(GitHub.Failure) -> GitHubContracts6.Repos.Issues.Reply.Update {
-        try await self.contract.repos.issues.update(
+extension GitHub.Path.Repos.Item.Issue.Events {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.IssueEventForIssue] {
+        try await self.contract.repos.issues.events.list(
             owner: self.owner,
             repo: self.repo,
             issueNumber: self.issueNumber,
-            GitHubContracts6.Repos.Issues.Request.Update(
-                title: title,
-                body: body,
-                assignee: assignee,
-                state: state,
-                status: status,
-                stateReason: stateReason,
-                duplicateIssueId: duplicateIssueId,
-                milestone: milestone,
-                labels: labels,
-                assignees: assignees,
-                issueFieldValues: issueFieldValues,
-                type: type
-            )
+            GitHubContracts6.Repos.Issues.Events.Request.ListOwnerRepoIssueNumberQuery(perPage: perPage, page: page)
+        ).body
+    }
+
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Issues.Events.Reply.ListOwnerRepoIssueNumberHeaders, [GitHub.IssueEventForIssue]> {
+        try await self.contract.repos.issues.events.list(
+            owner: self.owner,
+            repo: self.repo,
+            issueNumber: self.issueNumber,
+            GitHubContracts6.Repos.Issues.Events.Request.ListOwnerRepoIssueNumberQuery(perPage: perPage, page: page)
         )
     }
 }

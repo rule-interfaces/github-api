@@ -34,6 +34,7 @@ extension GitHub {
         public var organizationId: Int64?
         public var enterpriseId: Int64?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

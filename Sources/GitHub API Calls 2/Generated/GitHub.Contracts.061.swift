@@ -3,11 +3,10 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_4
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Actions {
-    public struct OrganizationVariables: Sendable {
+    public struct Permissions: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -15,26 +14,17 @@ extension GitHub.Path.Repos.Item.Actions {
 }
 
 extension GitHub.Path.Repos.Item.Actions {
-    public var organizationVariables: GitHub.Path.Repos.Item.Actions.OrganizationVariables { .init(contract: contract, owner: owner, repo: repo) }
+    public var permissions: GitHub.Path.Repos.Item.Actions.Permissions { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.OrganizationVariables {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts4.Repos.Actions.OrganizationVariables.Reply.List {
-        try await self.contract.repos.actions.organizationVariables.list(
-            owner: self.owner,
-            repo: self.repo,
-            GitHubContracts4.Repos.Actions.OrganizationVariables.Request.ListQuery(perPage: perPage, page: page)
-        ).body
-    }
+extension GitHub.Path.Repos.Item.Actions.Permissions {
+    public func get() async throws(GitHub.Failure) -> GitHub.ActionsRepositoryPermissions { try await self.contract.repos.actions.permissions.get(owner: self.owner, repo: self.repo) }
 
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.OrganizationVariables.Reply.ListHeaders, GitHubContracts4.Repos.Actions.OrganizationVariables.Reply.List> {
-        try await self.contract.repos.actions.organizationVariables.list(
+    public func replace(enabled: Bool, allowedActions: GitHubContracts4.Repos.Actions.Permissions.Request.Replace.AllowedActions? = nil, shaPinningRequired: Bool? = nil) async throws(GitHub.Failure) {
+        try await self.contract.repos.actions.permissions.replace(
             owner: self.owner,
             repo: self.repo,
-            GitHubContracts4.Repos.Actions.OrganizationVariables.Request.ListQuery(perPage: perPage, page: page)
+            GitHubContracts4.Repos.Actions.Permissions.Request.Replace(enabled: enabled, allowedActions: allowedActions, shaPinningRequired: shaPinningRequired)
         )
     }
 }

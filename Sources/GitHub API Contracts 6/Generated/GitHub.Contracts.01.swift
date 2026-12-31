@@ -87,7 +87,7 @@ extension GitHubContracts6.Repos.Git.Blobs {
 }
 
 extension GitHubContracts6.Repos.Git.Blobs.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

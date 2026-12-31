@@ -1,19 +1,13 @@
 public import GitHub
 public import GitHub_API_Calls_1
-import GitHub_API_Contracts_9
-public import GitHub_Types
 
 extension GitHub.Path {
-    public struct Classroom: Sendable {
+    public struct Enterprise: Sendable {
         package let contract: GitHubContracts.API
-        package let classroomId: Int64
+        package let enterprise: Swift.String
     }
 }
 
 extension GitHub.Path {
-    public func classroom(_ classroomId: Int64) -> GitHub.Path.Classroom { .init(contract: contract, classroomId: classroomId) }
-}
-
-extension GitHub.Path.Classroom {
-    public func get() async throws(GitHub.Failure) { try await self.contract.classrooms.get(classroomId: self.classroomId) }
+    public func enterprise(_ enterprise: Swift.String) -> GitHub.Path.Enterprise { .init(contract: contract, enterprise: enterprise) }
 }

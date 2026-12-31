@@ -103,6 +103,7 @@ extension GitHub {
         public var isTemplate: Bool?
         public var webCommitSignoffRequired: Bool?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

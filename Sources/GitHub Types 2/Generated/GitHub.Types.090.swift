@@ -9,7 +9,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PageBuild: Hashable, Sendable, JSON.Coded {
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var status: Swift.String
@@ -43,7 +43,7 @@ extension GitHub {
 }
 
 extension GitHub.PageBuild {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Error: Hashable, Sendable, JSON.Coded {
         public var message: Swift.String?
 

@@ -14,6 +14,7 @@ extension GitHub {
         public var action: Swift.String
         public var comment: GitHub.CommitCommentEvent.Comment
 
+        @inline(never)
         public init(action: Swift.String, comment: GitHub.CommitCommentEvent.Comment) {
             self.action = action
             self.comment = comment
@@ -38,6 +39,7 @@ extension GitHub.CommitCommentEvent {
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var reactions: GitHub.ReactionRollup?
 
+        @inline(never)
         public init(
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,

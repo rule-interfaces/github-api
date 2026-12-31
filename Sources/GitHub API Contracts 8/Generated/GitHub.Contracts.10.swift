@@ -143,7 +143,7 @@ extension GitHubContracts8.Agents.Repos.Pulls.AgentMerge {
 }
 
 extension GitHubContracts8.Agents.Repos.Pulls.AgentMerge.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var cacheControl: Swift.String?
 
         public init(cacheControl: Swift.String? = nil) {
@@ -175,7 +175,7 @@ extension GitHubContracts8.Agents.Repos.Pulls.AgentMerge.Reply {
 }
 
 extension GitHubContracts8.Agents.Repos.Pulls.AgentMerge.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var cacheControl: Swift.String?
 
         public init(cacheControl: Swift.String? = nil) {
@@ -207,7 +207,7 @@ extension GitHubContracts8.Agents.Repos.Pulls.AgentMerge.Reply {
 }
 
 extension GitHubContracts8.Agents.Repos.Pulls.AgentMerge.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var cacheControl: Swift.String?
 
         public init(cacheControl: Swift.String? = nil) {

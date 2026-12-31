@@ -27,6 +27,7 @@ extension GitHub {
         public var installation: GitHub.NullableScopedInstallation?
         public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             id: Int64,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

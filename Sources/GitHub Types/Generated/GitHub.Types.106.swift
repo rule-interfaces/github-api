@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct TimelineDisconnectedEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
@@ -16,6 +16,7 @@ extension GitHub {
         public var commitUrl: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

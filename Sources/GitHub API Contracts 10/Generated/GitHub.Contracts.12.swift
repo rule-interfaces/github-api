@@ -91,7 +91,7 @@ extension GitHubContracts10.User.Emails {
 }
 
 extension GitHubContracts10.User.Emails.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

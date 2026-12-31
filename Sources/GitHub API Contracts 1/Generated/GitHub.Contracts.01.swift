@@ -52,7 +52,7 @@ extension GitHubContracts1.Orgs.Actions.Cache.Usage {
 }
 
 extension GitHubContracts1.Orgs.Actions.Cache.Usage.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

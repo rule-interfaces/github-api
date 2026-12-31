@@ -1,12 +1,11 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_5
+public import GitHub_API_Contracts_5
 public import GitHub_Types
-public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item.CodeScanning.Codeql {
-    public struct Databases: Sendable {
+    public struct VariantAnalyses: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,9 +13,27 @@ extension GitHub.Path.Repos.Item.CodeScanning.Codeql {
 }
 
 extension GitHub.Path.Repos.Item.CodeScanning.Codeql {
-    public var databases: GitHub.Path.Repos.Item.CodeScanning.Codeql.Databases { .init(contract: contract, owner: owner, repo: repo) }
+    public var variantAnalyses: GitHub.Path.Repos.Item.CodeScanning.Codeql.VariantAnalyses { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.CodeScanning.Codeql.Databases {
-    public func list() async throws(GitHub.Failure) -> [GitHub.CodeScanningCodeqlDatabase] { try await self.contract.repos.codeScanning.codeql.databases.list(owner: self.owner, repo: self.repo) }
+extension GitHub.Path.Repos.Item.CodeScanning.Codeql.VariantAnalyses {
+    public func create(
+        language: GitHubContracts5.Repos.CodeScanning.Codeql.VariantAnalyses.Request.Create.Language,
+        queryPack: Swift.String,
+        repositories: [Swift.String]? = nil,
+        repositoryLists: [Swift.String]? = nil,
+        repositoryOwners: [Swift.String]? = nil
+    ) async throws(GitHub.Failure) -> GitHub.CodeScanningVariantAnalysis {
+        try await self.contract.repos.codeScanning.codeql.variantAnalyses.create(
+            owner: self.owner,
+            repo: self.repo,
+            GitHubContracts5.Repos.CodeScanning.Codeql.VariantAnalyses.Request.Create(
+                language: language,
+                queryPack: queryPack,
+                repositories: repositories,
+                repositoryLists: repositoryLists,
+                repositoryOwners: repositoryOwners
+            )
+        )
+    }
 }

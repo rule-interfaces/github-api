@@ -138,7 +138,7 @@ extension GitHubContracts4.Repos.Actions.Artifacts {
 }
 
 extension GitHubContracts4.Repos.Actions.Artifacts.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -161,7 +161,7 @@ extension GitHubContracts4.Repos.Actions.Artifacts.Reply {
 }
 
 extension GitHubContracts4.Repos.Actions.Artifacts.Reply {
-    public struct GetOwnerRepoArtifactIdArchiveFormatHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetOwnerRepoArtifactIdArchiveFormatHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

@@ -3,20 +3,30 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 import GitHub_API_Contracts_4
 public import GitHub_Types
+public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Actions {
-    public struct CacheStep: Sendable {
+    public struct ConcurrencyGroup: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let cacheId: Int64
+        package let concurrencyGroupName: Swift.String
     }
 }
 
 extension GitHub.Path.Repos.Item.Actions {
-    public func cache(_ cacheId: Int64) -> GitHub.Path.Repos.Item.Actions.CacheStep { .init(contract: contract, owner: owner, repo: repo, cacheId: cacheId) }
+    public func concurrencyGroup(_ concurrencyGroupName: Swift.String) -> GitHub.Path.Repos.Item.Actions.ConcurrencyGroup {
+        .init(contract: contract, owner: owner, repo: repo, concurrencyGroupName: concurrencyGroupName)
+    }
 }
 
-extension GitHub.Path.Repos.Item.Actions.CacheStep {
-    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.actions.caches.delete(owner: self.owner, repo: self.repo, cacheId: self.cacheId) }
+extension GitHub.Path.Repos.Item.Actions.ConcurrencyGroup {
+    public func list(aheadOfRun: Int64? = nil, aheadOfJob: Int64? = nil) async throws(GitHub.Failure) -> GitHub.ConcurrencyGroup {
+        try await self.contract.repos.actions.concurrencyGroups.list(
+            owner: self.owner,
+            repo: self.repo,
+            concurrencyGroupName: self.concurrencyGroupName,
+            GitHubContracts4.Repos.Actions.ConcurrencyGroups.Request.ListOwnerRepoConcurrencyGroupNameQuery(aheadOfRun: aheadOfRun, aheadOfJob: aheadOfJob)
+        )
+    }
 }

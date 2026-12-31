@@ -9,6 +9,7 @@ extension GitHub {
         public var action: Swift.String
         public var discussion: GitHub.Discussion
 
+        @inline(never)
         public init(action: Swift.String, discussion: GitHub.Discussion) {
             self.action = action
             self.discussion = discussion

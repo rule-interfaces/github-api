@@ -8,7 +8,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Orgs.Item.Team {
-    public struct Invitations: Sendable {
+    public struct Members: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
         package let teamSlug: Swift.String
@@ -16,18 +16,19 @@ extension GitHub.Path.Orgs.Item.Team {
 }
 
 extension GitHub.Path.Orgs.Item.Team {
-    public var invitations: GitHub.Path.Orgs.Item.Team.Invitations { .init(contract: contract, org: org, teamSlug: teamSlug) }
+    public var members: GitHub.Path.Orgs.Item.Team.Members { .init(contract: contract, org: org, teamSlug: teamSlug) }
 }
 
-extension GitHub.Path.Orgs.Item.Team.Invitations {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.OrganizationInvitation] {
-        try await self.contract.orgs.teams.invitations.list(org: self.org, teamSlug: self.teamSlug, GitHubContracts3.Orgs.Teams.Invitations.Request.ListQuery(perPage: perPage, page: page)).body
+extension GitHub.Path.Orgs.Item.Team.Members {
+    public func list(role: GitHubContracts3.Orgs.Teams.Members.Request.ListQuery.Role? = nil, perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.TeamMember] {
+        try await self.contract.orgs.teams.members.list(org: self.org, teamSlug: self.teamSlug, GitHubContracts3.Orgs.Teams.Members.Request.ListQuery(role: role, perPage: perPage, page: page)).body
     }
 
     public func listReply(
+        role: GitHubContracts3.Orgs.Teams.Members.Request.ListQuery.Role? = nil,
         perPage: Int64? = nil,
         page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.Teams.Invitations.Reply.ListHeaders, [GitHub.OrganizationInvitation]> {
-        try await self.contract.orgs.teams.invitations.list(org: self.org, teamSlug: self.teamSlug, GitHubContracts3.Orgs.Teams.Invitations.Request.ListQuery(perPage: perPage, page: page))
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.Teams.Members.Reply.ListHeaders, [GitHub.TeamMember]> {
+        try await self.contract.orgs.teams.members.list(org: self.org, teamSlug: self.teamSlug, GitHubContracts3.Orgs.Teams.Members.Request.ListQuery(role: role, perPage: perPage, page: page))
     }
 }

@@ -56,6 +56,7 @@ extension GitHub {
         public var businessPlus: Bool?
         public var ldapDn: Swift.String?
 
+        @inline(never)
         public init(
             login: Swift.String,
             id: Int64,

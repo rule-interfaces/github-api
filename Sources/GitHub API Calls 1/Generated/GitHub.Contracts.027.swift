@@ -16,3 +16,13 @@ extension GitHub.Path {
 extension GitHub.Path.App {
     public func get(clientId: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.Integration? { try await self.contract.app.get(GitHubContracts8.App.Request.GetQuery(clientId: clientId)) }
 }
+
+extension GitHub.Path.App {
+    public struct Hook: Sendable {
+        package let contract: GitHubContracts.API
+    }
+}
+
+extension GitHub.Path.App {
+    public var hook: GitHub.Path.App.Hook { .init(contract: contract) }
+}

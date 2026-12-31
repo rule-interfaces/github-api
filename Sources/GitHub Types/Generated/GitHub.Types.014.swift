@@ -22,6 +22,7 @@ extension GitHub {
         public var owner: GitHub.NullableSimpleUser?
         public var repository: GitHub.NullableMinimalRepository?
 
+        @inline(never)
         public init(
             id: Int64,
             name: Swift.String,

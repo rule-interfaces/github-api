@@ -126,7 +126,7 @@
             }
             let github = GitHub.Path(GitHub.API(over: try authorized(by: assertion.compact)))
             let installation = try await Self.installation(on: held.owner, asking: github)
-            let minted = try await github.app.installation(installation.id).accessTokens(.init(), .init(permissions: requested))
+            let minted = try await github.app.installation(installation.id).accessTokens(permissions: requested)
             guard !minted.token.isEmpty, let expires = minted.expiresAt.value else { throw .unreadable }
             return GitHub.App.Token(value: minted.token, expires: Time.Instant(expires).seconds)
         }

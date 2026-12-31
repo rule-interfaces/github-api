@@ -4,26 +4,21 @@ import GitHub_API_Contracts_3
 public import GitHub_Types
 public import GitHub_Types_1
 
-extension GitHub.Path.Orgs.Item.Properties.Installations {
-    public struct Property: Sendable {
+extension GitHub.Path.Orgs.Item.Properties {
+    public struct Schema: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let propertyName: Swift.String
     }
 }
 
-extension GitHub.Path.Orgs.Item.Properties.Installations {
-    public func property(_ propertyName: Swift.String) -> GitHub.Path.Orgs.Item.Properties.Installations.Property { .init(contract: contract, org: org, propertyName: propertyName) }
+extension GitHub.Path.Orgs.Item.Properties {
+    public var schema: GitHub.Path.Orgs.Item.Properties.Schema { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Properties.Installations.Property {
-    public func update(repositoryValues: [GitHub.RepositoryExternalPropertyPayload]) async throws(GitHub.Failure) {
-        try await self.contract.orgs.properties.installations.values.update(
-            org: self.org,
-            propertyName: self.propertyName,
-            GitHubContracts3.Orgs.Properties.Installations.Values.Request.UpdateOrgPropertyName(repositoryValues: repositoryValues)
-        )
-    }
+extension GitHub.Path.Orgs.Item.Properties.Schema {
+    public func list() async throws(GitHub.Failure) -> [GitHub.CustomProperty] { try await self.contract.orgs.properties.schema.list(org: self.org) }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.properties.installations.values.delete(org: self.org, propertyName: self.propertyName) }
+    public func update(properties: [GitHub.CustomPropertyBatchItemPayload]) async throws(GitHub.Failure) -> [GitHub.CustomProperty] {
+        try await self.contract.orgs.properties.schema.update(org: self.org, GitHubContracts3.Orgs.Properties.Schema.Request.Update(properties: properties))
+    }
 }

@@ -24,6 +24,7 @@ extension GitHub {
         public var commits: [GitHub.Commit]
         public var files: [GitHub.DiffEntry]?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

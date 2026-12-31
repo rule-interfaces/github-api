@@ -2,11 +2,9 @@ public import GitHub
 public import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
 
 extension GitHub.Path.Orgs.Item.Actions.RunnerGroup {
-    public struct HostedRunners: Sendable {
+    public struct Repositories: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
         package let runnerGroupId: Int64
@@ -14,28 +12,23 @@ extension GitHub.Path.Orgs.Item.Actions.RunnerGroup {
 }
 
 extension GitHub.Path.Orgs.Item.Actions.RunnerGroup {
-    public var hostedRunners: GitHub.Path.Orgs.Item.Actions.RunnerGroup.HostedRunners { .init(contract: contract, org: org, runnerGroupId: runnerGroupId) }
+    public var repositories: GitHub.Path.Orgs.Item.Actions.RunnerGroup.Repositories { .init(contract: contract, org: org, runnerGroupId: runnerGroupId) }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.RunnerGroup.HostedRunners {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Reply.List {
-        try await self.contract.orgs.actions.runnerGroups.hostedRunners.list(
+extension GitHub.Path.Orgs.Item.Actions.RunnerGroup.Repositories {
+    public func list(page: Int64? = nil, perPage: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts1.Orgs.Actions.RunnerGroups.Repositories.Reply.List {
+        try await self.contract.orgs.actions.runnerGroups.repositories.list(
             org: self.org,
             runnerGroupId: self.runnerGroupId,
-            GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Request.ListQuery(perPage: perPage, page: page)
-        ).body
+            GitHubContracts1.Orgs.Actions.RunnerGroups.Repositories.Request.ListQuery(page: page, perPage: perPage)
+        )
     }
 
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure)
-        -> HTTP.Reply.Message<GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Reply.ListHeaders, GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Reply.List>
-    {
-        try await self.contract.orgs.actions.runnerGroups.hostedRunners.list(
+    public func replace(selectedRepositoryIds: [Int64]) async throws(GitHub.Failure) {
+        try await self.contract.orgs.actions.runnerGroups.repositories.replace(
             org: self.org,
             runnerGroupId: self.runnerGroupId,
-            GitHubContracts1.Orgs.Actions.RunnerGroups.HostedRunners.Request.ListQuery(perPage: perPage, page: page)
+            GitHubContracts1.Orgs.Actions.RunnerGroups.Repositories.Request.ReplaceOrgRunnerGroupIdRequest(selectedRepositoryIds: selectedRepositoryIds)
         )
     }
 }

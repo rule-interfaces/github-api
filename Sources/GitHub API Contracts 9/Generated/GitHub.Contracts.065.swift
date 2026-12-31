@@ -40,7 +40,7 @@ extension GitHubContracts9.Markdown.Raw {
 }
 
 extension GitHubContracts9.Markdown.Raw.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xCommonMarkerVersion: Swift.String?
 
         public init(xCommonMarkerVersion: Swift.String? = nil) {

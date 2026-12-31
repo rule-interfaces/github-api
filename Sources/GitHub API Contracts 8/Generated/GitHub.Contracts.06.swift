@@ -112,7 +112,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Revisions {
 }
 
 extension GitHubContracts8.Agents.Repos.Automations.Revisions.Reply {
-    public struct GetOwnerRepoAutomationIdQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetOwnerRepoAutomationIdQueryHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -146,6 +146,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Revisions.Reply {
         public var restoredFromRevisionId: Swift.String?
         public var snapshot: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdRevisionId.Snapshot?
 
+        @inline(never)
         public init(
             id: Swift.String,
             automationId: Swift.String,
@@ -2150,6 +2151,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepo
         public var secretScanningAlert: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdQuery.Revisions.Snapshot.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdQuery.Revisions.Snapshot.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdQuery.Revisions.Snapshot.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdQuery.Revisions.Snapshot.Triggers.IssueOpened? = nil,
@@ -2295,6 +2297,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepo
         public var model: Swift.String?
         public var reasoningEffort: Swift.String?
 
+        @inline(never)
         public init(
             id: Swift.String,
             name: Swift.String,
@@ -2341,6 +2344,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepo
         public var restoredFromRevisionId: Swift.String?
         public var snapshot: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdQuery.Revisions.Snapshot?
 
+        @inline(never)
         public init(
             id: Swift.String,
             automationId: Swift.String,
@@ -4318,6 +4322,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepo
         public var secretScanningAlert: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdRevisionId.Snapshot.Triggers.SecretScanningAlert?
         public var dependabotAlert: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdRevisionId.Snapshot.Triggers.DependabotAlert?
 
+        @inline(never)
         public init(
             interval: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdRevisionId.Snapshot.Triggers.Interval? = nil,
             issueOpened: GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepoAutomationIdRevisionId.Snapshot.Triggers.IssueOpened? = nil,
@@ -4462,6 +4467,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Revisions.Reply.GetOwnerRepo
         public var model: Swift.String?
         public var reasoningEffort: Swift.String?
 
+        @inline(never)
         public init(
             id: Swift.String,
             name: Swift.String,

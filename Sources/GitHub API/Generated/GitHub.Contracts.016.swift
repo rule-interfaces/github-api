@@ -7,7 +7,7 @@ public import GitHub_Types
 public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item.Branch.Protection.Restrictions {
-    public struct Apps: Sendable {
+    public struct Users: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -16,38 +16,38 @@ extension GitHub.Path.Repos.Item.Branch.Protection.Restrictions {
 }
 
 extension GitHub.Path.Repos.Item.Branch.Protection.Restrictions {
-    public var apps: GitHub.Path.Repos.Item.Branch.Protection.Restrictions.Apps { .init(contract: contract, owner: owner, repo: repo, branch: branch) }
+    public var users: GitHub.Path.Repos.Item.Branch.Protection.Restrictions.Users { .init(contract: contract, owner: owner, repo: repo, branch: branch) }
 }
 
-extension GitHub.Path.Repos.Item.Branch.Protection.Restrictions.Apps {
-    public func list() async throws(GitHub.Failure) -> [GitHub.Integration?] {
-        try await self.contract.repos.branches.protection.restrictions.apps.list(owner: self.owner, repo: self.repo, branch: self.branch)
+extension GitHub.Path.Repos.Item.Branch.Protection.Restrictions.Users {
+    public func list() async throws(GitHub.Failure) -> [GitHub.SimpleUser] {
+        try await self.contract.repos.branches.protection.restrictions.users.list(owner: self.owner, repo: self.repo, branch: self.branch)
     }
 
-    public func create(apps: [Swift.String]) async throws(GitHub.Failure) -> [GitHub.Integration?] {
-        try await self.contract.repos.branches.protection.restrictions.apps.create(
+    public func create(users: [Swift.String]) async throws(GitHub.Failure) -> [GitHub.SimpleUser] {
+        try await self.contract.repos.branches.protection.restrictions.users.create(
             owner: self.owner,
             repo: self.repo,
             branch: self.branch,
-            GitHubContracts4.Repos.Branches.Protection.Restrictions.Apps.Request.Create(apps: apps)
+            GitHubContracts4.Repos.Branches.Protection.Restrictions.Users.Request.Create(users: users)
         )
     }
 
-    public func replace(apps: [Swift.String]) async throws(GitHub.Failure) -> [GitHub.Integration?] {
-        try await self.contract.repos.branches.protection.restrictions.apps.replace(
+    public func replace(users: [Swift.String]) async throws(GitHub.Failure) -> [GitHub.SimpleUser] {
+        try await self.contract.repos.branches.protection.restrictions.users.replace(
             owner: self.owner,
             repo: self.repo,
             branch: self.branch,
-            GitHubContracts4.Repos.Branches.Protection.Restrictions.Apps.Request.Replace(apps: apps)
+            GitHubContracts4.Repos.Branches.Protection.Restrictions.Users.Request.Replace(users: users)
         )
     }
 
-    public func delete(apps: [Swift.String]) async throws(GitHub.Failure) -> [GitHub.Integration?] {
-        try await self.contract.repos.branches.protection.restrictions.apps.delete(
+    public func delete(users: [Swift.String]) async throws(GitHub.Failure) -> [GitHub.SimpleUser] {
+        try await self.contract.repos.branches.protection.restrictions.users.delete(
             owner: self.owner,
             repo: self.repo,
             branch: self.branch,
-            GitHubContracts4.Repos.Branches.Protection.Restrictions.Apps.Request.Delete(apps: apps)
+            GitHubContracts4.Repos.Branches.Protection.Restrictions.Users.Request.Delete(users: users)
         )
     }
 }

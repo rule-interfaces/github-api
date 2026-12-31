@@ -4,18 +4,18 @@ import GitHub_API_Contracts_12
 public import GitHub_Types
 
 extension GitHub.Path.Orgs.Item.Actions.HostedRunners.Images {
-    public struct Custom: Sendable {
+    public struct GithubOwned: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.Actions.HostedRunners.Images {
-    public var custom: GitHub.Path.Orgs.Item.Actions.HostedRunners.Images.Custom { .init(contract: contract, org: org) }
+    public var githubOwned: GitHub.Path.Orgs.Item.Actions.HostedRunners.Images.GithubOwned { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.HostedRunners.Images.Custom {
-    public func list() async throws(GitHub.Failure) -> GitHubContracts1.Orgs.Actions.HostedRunners.Images.Custom.Reply.List {
-        try await self.contract.orgs.actions.hostedRunners.images.custom.list(org: self.org)
+extension GitHub.Path.Orgs.Item.Actions.HostedRunners.Images.GithubOwned {
+    public func list() async throws(GitHub.Failure) -> GitHubContracts1.Orgs.Actions.HostedRunners.Images.GithubOwned.Reply.List {
+        try await self.contract.orgs.actions.hostedRunners.images.githubOwned.list(org: self.org)
     }
 }

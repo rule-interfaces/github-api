@@ -2,22 +2,19 @@ public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_9
 public import GitHub_Types
+public import GitHub_Types_1
 
-extension GitHub.Path.Gist {
-    public struct Star: Sendable {
+extension GitHub.Path {
+    public struct License: Sendable {
         package let contract: GitHubContracts.API
-        package let gistId: Swift.String
+        package let license: Swift.String
     }
 }
 
-extension GitHub.Path.Gist {
-    public var star: GitHub.Path.Gist.Star { .init(contract: contract, gistId: gistId) }
+extension GitHub.Path {
+    public func license(_ license: Swift.String) -> GitHub.Path.License { .init(contract: contract, license: license) }
 }
 
-extension GitHub.Path.Gist.Star {
-    public func get() async throws(GitHub.Failure) { try await self.contract.gists.star.get(gistId: self.gistId) }
-
-    public func replace() async throws(GitHub.Failure) { try await self.contract.gists.star.replace(gistId: self.gistId) }
-
-    public func delete() async throws(GitHub.Failure) { try await self.contract.gists.star.delete(gistId: self.gistId) }
+extension GitHub.Path.License {
+    public func get() async throws(GitHub.Failure) -> GitHub.License { try await self.contract.licenses.get(license: self.license) }
 }

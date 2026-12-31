@@ -21,6 +21,7 @@ extension GitHub {
         public var inviter: GitHub.NullableSimpleUser?
         public var expired: Bool?
 
+        @inline(never)
         public init(
             id: Int64,
             repository: GitHub.MinimalRepository,

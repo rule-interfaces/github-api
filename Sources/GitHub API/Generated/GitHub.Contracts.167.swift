@@ -1,22 +1,32 @@
 public import GitHub
 public import GitHub_API_Calls_1
-import GitHub_API_Contracts_10
+public import GitHub_API_Contracts_10
 public import GitHub_Types
+public import GitHub_Types_1
 
-extension GitHub.Path.User.Installation {
-    public struct Repository: Sendable {
+extension GitHub.Path.User {
+    public struct IssueType: Sendable {
         package let contract: GitHubContracts.API
-        package let installationId: Int64
-        package let repositoryId: Int64
+        package let issueTypeId: Int64
     }
 }
 
-extension GitHub.Path.User.Installation {
-    public func repository(_ repositoryId: Int64) -> GitHub.Path.User.Installation.Repository { .init(contract: contract, installationId: installationId, repositoryId: repositoryId) }
+extension GitHub.Path.User {
+    public func issueType(_ issueTypeId: Int64) -> GitHub.Path.User.IssueType { .init(contract: contract, issueTypeId: issueTypeId) }
 }
 
-extension GitHub.Path.User.Installation.Repository {
-    public func replace() async throws(GitHub.Failure) { try await self.contract.user.installations.repositories.replace(installationId: self.installationId, repositoryId: self.repositoryId) }
+extension GitHub.Path.User.IssueType {
+    public func replace(
+        name: Swift.String,
+        isEnabled: Bool,
+        description: Swift.String? = nil,
+        color: GitHubContracts10.User.IssueTypes.Request.Replace.Color? = nil
+    ) async throws(GitHub.Failure) -> GitHub.IssueType? {
+        try await self.contract.user.issueTypes.replace(
+            issueTypeId: self.issueTypeId,
+            GitHubContracts10.User.IssueTypes.Request.Replace(name: name, isEnabled: isEnabled, description: description, color: color)
+        )
+    }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.user.installations.repositories.delete(installationId: self.installationId, repositoryId: self.repositoryId) }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.user.issueTypes.delete(issueTypeId: self.issueTypeId) }
 }

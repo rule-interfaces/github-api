@@ -6,7 +6,7 @@ public import GitHub_Types
 public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Traffic.Popular {
-    public struct Paths: Sendable {
+    public struct Referrers: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,9 +14,9 @@ extension GitHub.Path.Repos.Item.Traffic.Popular {
 }
 
 extension GitHub.Path.Repos.Item.Traffic.Popular {
-    public var paths: GitHub.Path.Repos.Item.Traffic.Popular.Paths { .init(contract: contract, owner: owner, repo: repo) }
+    public var referrers: GitHub.Path.Repos.Item.Traffic.Popular.Referrers { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Traffic.Popular.Paths {
-    public func list() async throws(GitHub.Failure) -> [GitHub.ContentTraffic] { try await self.contract.repos.traffic.popular.paths.list(owner: self.owner, repo: self.repo) }
+extension GitHub.Path.Repos.Item.Traffic.Popular.Referrers {
+    public func list() async throws(GitHub.Failure) -> [GitHub.ReferrerTraffic] { try await self.contract.repos.traffic.popular.referrers.list(owner: self.owner, repo: self.repo) }
 }

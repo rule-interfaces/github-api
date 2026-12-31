@@ -38,6 +38,7 @@ extension GitHub {
         public var user: GitHub.Discussion.User?
         public var labels: [GitHub.Label]?
 
+        @inline(never)
         public init(
             body: Swift.String,
             category: GitHub.Discussion.Category,

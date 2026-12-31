@@ -1,24 +1,27 @@
 public import GitHub
-import GitHub_API_Contracts_1
+public import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
 public import GitHub_Types
 public import GitHub_Types_1
 
 extension GitHub.Path.Orgs.Item.Actions.Permissions {
-    public struct ArtifactAndLogRetention: Sendable {
+    public struct ForkPrContributorApproval: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.Actions.Permissions {
-    public var artifactAndLogRetention: GitHub.Path.Orgs.Item.Actions.Permissions.ArtifactAndLogRetention { .init(contract: contract, org: org) }
+    public var forkPrContributorApproval: GitHub.Path.Orgs.Item.Actions.Permissions.ForkPrContributorApproval { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.Permissions.ArtifactAndLogRetention {
-    public func get() async throws(GitHub.Failure) -> GitHub.ActionsArtifactAndLogRetentionResponse { try await self.contract.orgs.actions.permissions.artifactAndLogRetention.get(org: self.org) }
+extension GitHub.Path.Orgs.Item.Actions.Permissions.ForkPrContributorApproval {
+    public func get() async throws(GitHub.Failure) -> GitHub.ActionsForkPrContributorApproval { try await self.contract.orgs.actions.permissions.forkPrContributorApproval.get(org: self.org) }
 
-    public func replace(days: Int64) async throws(GitHub.Failure) {
-        try await self.contract.orgs.actions.permissions.artifactAndLogRetention.replace(org: self.org, GitHubContracts1.Orgs.Actions.Permissions.ArtifactAndLogRetention.Request.Replace(days: days))
+    public func replace(approvalPolicy: GitHubContracts1.Orgs.Actions.Permissions.ForkPrContributorApproval.Request.Replace.ApprovalPolicy) async throws(GitHub.Failure) {
+        try await self.contract.orgs.actions.permissions.forkPrContributorApproval.replace(
+            org: self.org,
+            GitHubContracts1.Orgs.Actions.Permissions.ForkPrContributorApproval.Request.Replace(approvalPolicy: approvalPolicy)
+        )
     }
 }

@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Status: Hashable, Sendable, JSON.Coded {
         public var url: Swift.String
         public var id: Int64

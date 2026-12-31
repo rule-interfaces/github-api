@@ -63,7 +63,7 @@ extension GitHubContracts8.Agents.Repos.Automations.Configuration {
 }
 
 extension GitHubContracts8.Agents.Repos.Automations.Configuration.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var cacheControl: Swift.String?
 
         public init(cacheControl: Swift.String? = nil) {

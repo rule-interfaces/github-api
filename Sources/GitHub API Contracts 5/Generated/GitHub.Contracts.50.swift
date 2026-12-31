@@ -35,7 +35,7 @@ extension GitHubContracts5.Repos.Copilot.CloudAgent.Configuration {
 }
 
 extension GitHubContracts5.Repos.Copilot.CloudAgent.Configuration.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Get: Hashable, Sendable, JSON.Coded {
         public var enabledTools: GitHubContracts5.Repos.Copilot.CloudAgent.Configuration.Reply.Get.EnabledTools
         public var requireActionsWorkflowApproval: Bool

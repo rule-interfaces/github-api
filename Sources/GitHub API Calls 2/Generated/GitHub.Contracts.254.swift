@@ -3,42 +3,31 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_6
 public import GitHub_Types
+public import GitHub_Types_1
 public import GitHub_Types_2
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Repos.Item {
-    public struct Pages: Sendable {
+extension GitHub.Path.Repos.Item.Pages {
+    public struct Builds: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
     }
 }
 
-extension GitHub.Path.Repos.Item {
-    public var pages: GitHub.Path.Repos.Item.Pages { .init(contract: contract, owner: owner, repo: repo) }
+extension GitHub.Path.Repos.Item.Pages {
+    public var builds: GitHub.Path.Repos.Item.Pages.Builds { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Pages {
-    public func get() async throws(GitHub.Failure) -> GitHub.Page { try await self.contract.repos.pages.get(owner: self.owner, repo: self.repo) }
-
-    public func create(
-        buildType: GitHubContracts6.Repos.Pages.Request.Create.BuildType? = nil,
-        source: GitHubContracts6.Repos.Pages.Request.Create.Source? = nil
-    ) async throws(GitHub.Failure) -> GitHub.Page {
-        try await self.contract.repos.pages.create(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Pages.Request.Create(buildType: buildType, source: source))
+extension GitHub.Path.Repos.Item.Pages.Builds {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.PageBuild] {
+        try await self.contract.repos.pages.builds.list(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Pages.Builds.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func replace(
-        cname: Swift.String? = nil,
-        httpsEnforced: Bool? = nil,
-        buildType: GitHubContracts6.Repos.Pages.Request.Replace.BuildType? = nil,
-        source: GitHubContracts6.Repos.Pages.Request.Replace.Source? = nil
-    ) async throws(GitHub.Failure) {
-        try await self.contract.repos.pages.replace(
-            owner: self.owner,
-            repo: self.repo,
-            GitHubContracts6.Repos.Pages.Request.Replace(cname: cname, httpsEnforced: httpsEnforced, buildType: buildType, source: source)
-        )
-    }
+    public func create() async throws(GitHub.Failure) -> GitHub.PageBuildStatus { try await self.contract.repos.pages.builds.create(owner: self.owner, repo: self.repo) }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.pages.delete(owner: self.owner, repo: self.repo) }
+    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Pages.Builds.Reply.ListHeaders, [GitHub.PageBuild]> {
+        try await self.contract.repos.pages.builds.list(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Pages.Builds.Request.ListQuery(perPage: perPage, page: page))
+    }
 }

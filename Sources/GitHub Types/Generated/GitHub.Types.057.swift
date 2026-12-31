@@ -47,6 +47,7 @@ extension GitHub {
         public var closureRequestReviewer: GitHub.NullableSimpleUser?
         public var metadata: [GitHub.SecretScanningAlertWithMetadata.Metadata]?
 
+        @inline(never)
         public init(
             number: Int64? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

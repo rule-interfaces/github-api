@@ -49,7 +49,7 @@ extension GitHubContracts4.Repos.Actions.Jobs.Logs {
 }
 
 extension GitHubContracts4.Repos.Actions.Jobs.Logs.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

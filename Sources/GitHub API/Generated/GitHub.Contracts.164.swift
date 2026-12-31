@@ -1,22 +1,36 @@
 public import GitHub
 public import GitHub_API_Calls_1
-import GitHub_API_Contracts_10
+public import GitHub_API_Contracts_10
 public import GitHub_Types
-public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.User {
-    public struct GpgKey: Sendable {
+extension GitHub.Path.User.Installation {
+    public struct Repositories: Sendable {
         package let contract: GitHubContracts.API
-        package let gpgKeyId: Int64
+        package let installationId: Int64
     }
 }
 
-extension GitHub.Path.User {
-    public func gpgKey(_ gpgKeyId: Int64) -> GitHub.Path.User.GpgKey { .init(contract: contract, gpgKeyId: gpgKeyId) }
+extension GitHub.Path.User.Installation {
+    public var repositories: GitHub.Path.User.Installation.Repositories { .init(contract: contract, installationId: installationId) }
 }
 
-extension GitHub.Path.User.GpgKey {
-    public func get() async throws(GitHub.Failure) -> GitHub.GpgKey { try await self.contract.user.gpgKeys.get(gpgKeyId: self.gpgKeyId) }
+extension GitHub.Path.User.Installation.Repositories {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts10.User.Installations.Repositories.Reply.List {
+        try await self.contract.user.installations.repositories.list(
+            installationId: self.installationId,
+            GitHubContracts10.User.Installations.Repositories.Request.ListQuery(perPage: perPage, page: page)
+        ).body
+    }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.user.gpgKeys.delete(gpgKeyId: self.gpgKeyId) }
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts10.User.Installations.Repositories.Reply.ListHeaders, GitHubContracts10.User.Installations.Repositories.Reply.List> {
+        try await self.contract.user.installations.repositories.list(
+            installationId: self.installationId,
+            GitHubContracts10.User.Installations.Repositories.Request.ListQuery(perPage: perPage, page: page)
+        )
+    }
 }

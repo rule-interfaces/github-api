@@ -2,28 +2,58 @@ public import GitHub
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_3
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
 public import HTTP
 public import HTTP_Router_Reply
 
-extension GitHub.Path.Orgs.Item.Settings {
-    public struct NetworkSettingsStep: Sendable {
+extension GitHub.Path.Orgs.Item {
+    public struct Teams: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let networkSettingsId: Swift.String
     }
 }
 
-extension GitHub.Path.Orgs.Item.Settings {
-    public func networkSettings(_ networkSettingsId: Swift.String) -> GitHub.Path.Orgs.Item.Settings.NetworkSettingsStep { .init(contract: contract, org: org, networkSettingsId: networkSettingsId) }
+extension GitHub.Path.Orgs.Item {
+    public var teams: GitHub.Path.Orgs.Item.Teams { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Settings.NetworkSettingsStep {
-    public func get() async throws(GitHub.Failure) -> GitHub.NetworkSettings {
-        try await self.contract.orgs.settings.networkSettings.get(org: self.org, networkSettingsId: self.networkSettingsId).body
+extension GitHub.Path.Orgs.Item.Teams {
+    public func list(perPage: Int64? = nil, page: Int64? = nil, teamType: GitHubContracts3.Orgs.Teams.Request.ListQuery.TeamType? = nil) async throws(GitHub.Failure) -> [GitHub.Team] {
+        try await self.contract.orgs.teams.list(org: self.org, GitHubContracts3.Orgs.Teams.Request.ListQuery(perPage: perPage, page: page, teamType: teamType)).body
     }
 
-    public func getReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.Settings.NetworkSettings.Reply.GetHeaders, GitHub.NetworkSettings> {
-        try await self.contract.orgs.settings.networkSettings.get(org: self.org, networkSettingsId: self.networkSettingsId)
+    public func create(
+        name: Swift.String,
+        description: Swift.String? = nil,
+        maintainers: [Swift.String]? = nil,
+        repoNames: [Swift.String]? = nil,
+        privacy: GitHubContracts3.Orgs.Teams.Request.Create.Privacy? = nil,
+        notificationSetting: GitHubContracts3.Orgs.Teams.Request.Create.NotificationSetting? = nil,
+        permission: GitHubContracts3.Orgs.Teams.Request.Create.Permission? = nil,
+        parentTeamId: Int64? = nil,
+        parentTeamSlug: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> GitHub.TeamFull {
+        try await self.contract.orgs.teams.create(
+            org: self.org,
+            GitHubContracts3.Orgs.Teams.Request.Create(
+                name: name,
+                description: description,
+                maintainers: maintainers,
+                repoNames: repoNames,
+                privacy: privacy,
+                notificationSetting: notificationSetting,
+                permission: permission,
+                parentTeamId: parentTeamId,
+                parentTeamSlug: parentTeamSlug
+            )
+        )
+    }
+
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil,
+        teamType: GitHubContracts3.Orgs.Teams.Request.ListQuery.TeamType? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.Teams.Reply.ListHeaders, [GitHub.Team]> {
+        try await self.contract.orgs.teams.list(org: self.org, GitHubContracts3.Orgs.Teams.Request.ListQuery(perPage: perPage, page: page, teamType: teamType))
     }
 }

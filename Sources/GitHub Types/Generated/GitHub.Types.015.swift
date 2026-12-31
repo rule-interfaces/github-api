@@ -31,6 +31,7 @@ extension GitHub {
         public var archiveUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var exclude: [Swift.String]?
 
+        @inline(never)
         public init(
             id: Int64,
             guid: Swift.String,

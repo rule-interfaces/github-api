@@ -110,7 +110,7 @@ extension GitHubContracts4.Repos.Actions.ConcurrencyGroups {
 }
 
 extension GitHubContracts4.Repos.Actions.ConcurrencyGroups.Reply {
-    public struct ListOwnerRepoQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListOwnerRepoQueryHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

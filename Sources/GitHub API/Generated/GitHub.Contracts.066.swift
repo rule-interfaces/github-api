@@ -8,7 +8,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Issue {
-    public struct RelatesTo: Sendable {
+    public struct SubIssues: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -17,43 +17,46 @@ extension GitHub.Path.Repos.Item.Issue {
 }
 
 extension GitHub.Path.Repos.Item.Issue {
-    public var relatesTo: GitHub.Path.Repos.Item.Issue.RelatesTo { .init(contract: contract, owner: owner, repo: repo, issueNumber: issueNumber) }
+    public var subIssues: GitHub.Path.Repos.Item.Issue.SubIssues { .init(contract: contract, owner: owner, repo: repo, issueNumber: issueNumber) }
 }
 
-extension GitHub.Path.Repos.Item.Issue.RelatesTo {
+extension GitHub.Path.Repos.Item.Issue.SubIssues {
     public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.Issue] {
-        try await self.contract.repos.issues.relatesTo.list(
+        try await self.contract.repos.issues.subIssues.list(
             owner: self.owner,
             repo: self.repo,
             issueNumber: self.issueNumber,
-            GitHubContracts6.Repos.Issues.RelatesTo.Request.ListQuery(perPage: perPage, page: page)
+            GitHubContracts6.Repos.Issues.SubIssues.Request.ListQuery(perPage: perPage, page: page)
         ).body
     }
 
-    public func create(issueId: Int64) async throws(GitHub.Failure) -> GitHub.Issue {
-        try await self.contract.repos.issues.relatesTo.create(
+    public func create(subIssueId: Int64, replaceParent: Bool? = nil) async throws(GitHub.Failure) -> GitHub.Issue {
+        try await self.contract.repos.issues.subIssues.create(
             owner: self.owner,
             repo: self.repo,
             issueNumber: self.issueNumber,
-            GitHubContracts6.Repos.Issues.RelatesTo.Request.Create(issueId: issueId)
+            GitHubContracts6.Repos.Issues.SubIssues.Request.Create(subIssueId: subIssueId, replaceParent: replaceParent)
         ).body
     }
 
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Issues.RelatesTo.Reply.ListHeaders, [GitHub.Issue]> {
-        try await self.contract.repos.issues.relatesTo.list(
+    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Issues.SubIssues.Reply.ListHeaders, [GitHub.Issue]> {
+        try await self.contract.repos.issues.subIssues.list(
             owner: self.owner,
             repo: self.repo,
             issueNumber: self.issueNumber,
-            GitHubContracts6.Repos.Issues.RelatesTo.Request.ListQuery(perPage: perPage, page: page)
+            GitHubContracts6.Repos.Issues.SubIssues.Request.ListQuery(perPage: perPage, page: page)
         )
     }
 
-    public func createReply(issueId: Int64) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Issues.RelatesTo.Reply.CreateHeaders, GitHub.Issue> {
-        try await self.contract.repos.issues.relatesTo.create(
+    public func createReply(
+        subIssueId: Int64,
+        replaceParent: Bool? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Issues.SubIssues.Reply.CreateHeaders, GitHub.Issue> {
+        try await self.contract.repos.issues.subIssues.create(
             owner: self.owner,
             repo: self.repo,
             issueNumber: self.issueNumber,
-            GitHubContracts6.Repos.Issues.RelatesTo.Request.Create(issueId: issueId)
+            GitHubContracts6.Repos.Issues.SubIssues.Request.Create(subIssueId: subIssueId, replaceParent: replaceParent)
         )
     }
 }

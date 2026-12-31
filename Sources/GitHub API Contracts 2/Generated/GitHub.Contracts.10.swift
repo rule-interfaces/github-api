@@ -159,7 +159,7 @@ extension GitHubContracts2.Orgs.Codespaces.Secrets {
 }
 
 extension GitHubContracts2.Orgs.Codespaces.Secrets.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -182,7 +182,7 @@ extension GitHubContracts2.Orgs.Codespaces.Secrets.Reply {
 }
 
 extension GitHubContracts2.Orgs.Codespaces.Secrets.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

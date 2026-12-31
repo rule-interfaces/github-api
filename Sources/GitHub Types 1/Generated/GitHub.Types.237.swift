@@ -6,14 +6,14 @@ extension GitHub {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Dependency: Hashable, Sendable, JSON.Coded {
         public var packageUrl: Swift.String?
-        public var metadata: [Swift.String: GitHub.Dependency.Metadata]?
+        public var metadata: [Swift.String: GitHub.Dependency.Metadata?]?
         public var relationship: GitHub.Dependency.Relationship?
         public var scope: GitHub.Dependency.Scope?
         public var dependencies: [Swift.String]?
 
         public init(
             packageUrl: Swift.String? = nil,
-            metadata: [Swift.String: GitHub.Dependency.Metadata]? = nil,
+            metadata: [Swift.String: GitHub.Dependency.Metadata?]? = nil,
             relationship: GitHub.Dependency.Relationship? = nil,
             scope: GitHub.Dependency.Scope? = nil,
             dependencies: [Swift.String]? = nil

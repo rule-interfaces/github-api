@@ -53,6 +53,7 @@ extension GitHub {
         public var diskUsage: Int64?
         public var collaborators: Int64?
 
+        @inline(never)
         public init(
             login: Swift.String,
             id: Int64,

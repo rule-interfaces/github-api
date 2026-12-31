@@ -157,7 +157,7 @@ extension GitHubContracts8.Agents.Repos.Tasks {
 }
 
 extension GitHubContracts8.Agents.Repos.Tasks.Reply {
-    public struct GetOwnerRepoQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetOwnerRepoQueryHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

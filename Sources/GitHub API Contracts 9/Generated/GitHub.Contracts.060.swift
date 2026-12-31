@@ -82,7 +82,7 @@ extension GitHubContracts9.Installation.Repositories {
 }
 
 extension GitHubContracts9.Installation.Repositories.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -418,6 +418,7 @@ extension GitHubContracts9.Installation.Repositories.Reply.List {
         public var codeSearchIndexStatus: GitHubContracts9.Installation.Repositories.Reply.List.Repositories.CodeSearchIndexStatus?
         public var customProperties: JSON?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

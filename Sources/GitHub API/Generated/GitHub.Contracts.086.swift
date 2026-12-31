@@ -4,10 +4,11 @@ public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_7
 public import GitHub_Types
-public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Pull {
-    public struct Merge: Sendable {
+    public struct RequestedReviewers: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -16,23 +17,33 @@ extension GitHub.Path.Repos.Item.Pull {
 }
 
 extension GitHub.Path.Repos.Item.Pull {
-    public var merge: GitHub.Path.Repos.Item.Pull.Merge { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber) }
+    public var requestedReviewers: GitHub.Path.Repos.Item.Pull.RequestedReviewers { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber) }
 }
 
-extension GitHub.Path.Repos.Item.Pull.Merge {
-    public func get() async throws(GitHub.Failure) { try await self.contract.repos.pulls.merge.get(owner: self.owner, repo: self.repo, pullNumber: self.pullNumber) }
+extension GitHub.Path.Repos.Item.Pull.RequestedReviewers {
+    public func get() async throws(GitHub.Failure) -> GitHub.PullRequestReviewRequest {
+        try await self.contract.repos.pulls.requestedReviewers.get(owner: self.owner, repo: self.repo, pullNumber: self.pullNumber).body
+    }
 
-    public func replace(
-        commitTitle: Swift.String? = nil,
-        commitMessage: Swift.String? = nil,
-        sha: Swift.String? = nil,
-        mergeMethod: GitHubContracts7.Repos.Pulls.Merge.Request.Replace.MergeMethod? = nil
-    ) async throws(GitHub.Failure) -> GitHub.PullRequestMergeResult {
-        try await self.contract.repos.pulls.merge.replace(
+    public func create(reviewers: [Swift.String]? = nil, teamReviewers: [Swift.String]? = nil) async throws(GitHub.Failure) -> GitHub.PullRequestSimple {
+        try await self.contract.repos.pulls.requestedReviewers.create(
             owner: self.owner,
             repo: self.repo,
             pullNumber: self.pullNumber,
-            GitHubContracts7.Repos.Pulls.Merge.Request.Replace(commitTitle: commitTitle, commitMessage: commitMessage, sha: sha, mergeMethod: mergeMethod)
+            GitHubContracts7.Repos.Pulls.RequestedReviewers.Request.Create(reviewers: reviewers, teamReviewers: teamReviewers)
         )
+    }
+
+    public func delete(reviewers: [Swift.String], teamReviewers: [Swift.String]? = nil) async throws(GitHub.Failure) -> GitHub.PullRequestSimple {
+        try await self.contract.repos.pulls.requestedReviewers.delete(
+            owner: self.owner,
+            repo: self.repo,
+            pullNumber: self.pullNumber,
+            GitHubContracts7.Repos.Pulls.RequestedReviewers.Request.Delete(reviewers: reviewers, teamReviewers: teamReviewers)
+        )
+    }
+
+    public func getReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.RequestedReviewers.Reply.GetHeaders, GitHub.PullRequestReviewRequest> {
+        try await self.contract.repos.pulls.requestedReviewers.get(owner: self.owner, repo: self.repo, pullNumber: self.pullNumber)
     }
 }

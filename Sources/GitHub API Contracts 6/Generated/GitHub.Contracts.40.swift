@@ -74,7 +74,7 @@ extension GitHubContracts6.Repos.Issues.SubIssue {
 }
 
 extension GitHubContracts6.Repos.Issues.SubIssue.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

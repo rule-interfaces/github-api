@@ -81,7 +81,7 @@ extension GitHubContracts5.Repos.DependencyGraph.Compare {
 }
 
 extension GitHubContracts5.Repos.DependencyGraph.Compare.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -91,7 +91,7 @@ extension GitHubContracts5.Repos.DependencyGraph.Compare.Reply {
 }
 
 extension GitHubContracts5.Repos.DependencyGraph.Compare.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct List: Hashable, Sendable, JSON.Coded {
         public var changeType: GitHubContracts5.Repos.DependencyGraph.Compare.Reply.List.ChangeType
         public var manifest: Swift.String

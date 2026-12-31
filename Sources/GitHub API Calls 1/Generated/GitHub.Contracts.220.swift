@@ -9,22 +9,22 @@ public import HTTP_Router_Reply
 public import IETF_RFC_3339
 
 extension GitHub.Path.Orgs.Item.Copilot.Metrics.Reports {
-    public struct ReposOneDay: Sendable {
+    public struct UserTeamsOneDay: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.Copilot.Metrics.Reports {
-    public var reposOneDay: GitHub.Path.Orgs.Item.Copilot.Metrics.Reports.ReposOneDay { .init(contract: contract, org: org) }
+    public var userTeamsOneDay: GitHub.Path.Orgs.Item.Copilot.Metrics.Reports.UserTeamsOneDay { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Copilot.Metrics.Reports.ReposOneDay {
+extension GitHub.Path.Orgs.Item.Copilot.Metrics.Reports.UserTeamsOneDay {
     public func get(day: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>) async throws(GitHub.Failure) -> GitHub.CopilotUsageMetricsminusOneDayReport? {
-        try await self.contract.orgs.copilot.metrics.reports.reposOneDay.get(org: self.org, GitHubContracts2.Orgs.Copilot.Metrics.Reports.ReposOneDay.Request.GetQuery(day: day)).body
+        try await self.contract.orgs.copilot.metrics.reports.userTeamsOneDay.get(org: self.org, GitHubContracts2.Orgs.Copilot.Metrics.Reports.UserTeamsOneDay.Request.GetQuery(day: day)).body
     }
 
     public func getReply(day: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHub.CopilotUsageMetricsminusOneDayReport?> {
-        try await self.contract.orgs.copilot.metrics.reports.reposOneDay.get(org: self.org, GitHubContracts2.Orgs.Copilot.Metrics.Reports.ReposOneDay.Request.GetQuery(day: day))
+        try await self.contract.orgs.copilot.metrics.reports.userTeamsOneDay.get(org: self.org, GitHubContracts2.Orgs.Copilot.Metrics.Reports.UserTeamsOneDay.Request.GetQuery(day: day))
     }
 }

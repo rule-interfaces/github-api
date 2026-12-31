@@ -54,7 +54,7 @@ extension GitHub.RepositoryCopilotCodeReviewSettings.SeverityFilter {
 }
 
 extension GitHub.RepositoryCopilotCodeReviewSettings {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ReviewEffort: Hashable, Sendable, JSON.Coded {
         public var effective: Swift.String
         public var configured: Swift.String?

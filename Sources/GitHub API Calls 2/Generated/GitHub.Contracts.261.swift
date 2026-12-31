@@ -1,12 +1,11 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_7
+public import GitHub_API_Contracts_7
 public import GitHub_Types
-public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item {
-    public struct PlanningStatuses: Sendable {
+    public struct PrivateVulnerabilityReporting: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,9 +13,15 @@ extension GitHub.Path.Repos.Item {
 }
 
 extension GitHub.Path.Repos.Item {
-    public var planningStatuses: GitHub.Path.Repos.Item.PlanningStatuses { .init(contract: contract, owner: owner, repo: repo) }
+    public var privateVulnerabilityReporting: GitHub.Path.Repos.Item.PrivateVulnerabilityReporting { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.PlanningStatuses {
-    public func list() async throws(GitHub.Failure) -> [GitHub.PlanningStatus] { try await self.contract.repos.planningStatuses.list(owner: self.owner, repo: self.repo) }
+extension GitHub.Path.Repos.Item.PrivateVulnerabilityReporting {
+    public func get() async throws(GitHub.Failure) -> GitHubContracts7.Repos.PrivateVulnerabilityReporting.Reply.Get {
+        try await self.contract.repos.privateVulnerabilityReporting.get(owner: self.owner, repo: self.repo)
+    }
+
+    public func replace() async throws(GitHub.Failure) { try await self.contract.repos.privateVulnerabilityReporting.replace(owner: self.owner, repo: self.repo) }
+
+    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.privateVulnerabilityReporting.delete(owner: self.owner, repo: self.repo) }
 }

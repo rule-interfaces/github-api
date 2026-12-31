@@ -63,6 +63,7 @@ extension GitHub {
         public var starring: GitHub.AppPermissions.Starring?
         public var enterpriseCustomPropertiesForOrganizations: GitHub.AppPermissions.EnterpriseCustomPropertiesForOrganizations?
 
+        @inline(never)
         public init(
             actions: GitHub.AppPermissions.Actions? = nil,
             administration: GitHub.AppPermissions.Administration? = nil,

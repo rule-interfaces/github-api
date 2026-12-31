@@ -9,7 +9,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PullRequestStackPullRequest: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var number: Int64
@@ -24,6 +24,7 @@ extension GitHub {
         public var mergedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var user: GitHub.NullableSimpleUser?
 
+        @inline(never)
         public init(
             id: Int64,
             number: Int64,

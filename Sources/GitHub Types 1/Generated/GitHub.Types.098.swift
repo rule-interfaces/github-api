@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CodeScanningAutofix: Hashable, Sendable, JSON.Coded {
         public var status: GitHub.CodeScanningAutofix.Status
         public var startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>

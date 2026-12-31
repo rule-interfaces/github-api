@@ -114,7 +114,7 @@ extension GitHubContracts7.Repos.Stargazers {
 }
 
 extension GitHubContracts7.Repos.Stargazers.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -124,7 +124,7 @@ extension GitHubContracts7.Repos.Stargazers.Reply {
 }
 
 extension GitHubContracts7.Repos.Stargazers.Reply {
-    public struct TimedHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct TimedHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

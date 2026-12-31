@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SecretScanningCustomPatternToDryRun: Hashable, Sendable, JSON.Coded {
         public var patternId: Int64
         public var customPatternVersion: Swift.String?

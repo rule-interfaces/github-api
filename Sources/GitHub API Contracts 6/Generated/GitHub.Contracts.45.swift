@@ -271,7 +271,7 @@ extension GitHubContracts6.Repos.Issues {
 }
 
 extension GitHubContracts6.Repos.Issues.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -281,7 +281,7 @@ extension GitHubContracts6.Repos.Issues.Reply {
 }
 
 extension GitHubContracts6.Repos.Issues.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {
@@ -336,6 +336,7 @@ extension GitHubContracts6.Repos.Issues.Reply {
         public var issueFieldValues: [GitHub.IssueFieldValue]?
         public var suggestions: GitHubContracts6.Repos.Issues.Reply.Update.Suggestions?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

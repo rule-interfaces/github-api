@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct BlockedByRemovedIssueEvent: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
@@ -17,6 +17,7 @@ extension GitHub {
         public var performedViaGithubApp: GitHub.NullableIntegration?
         public var blockedBy: GitHub.NullableIssueReference?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

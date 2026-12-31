@@ -3,25 +3,24 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 import GitHub_API_Contracts_5
 public import GitHub_Types
-public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item.CodeScanning.Codeql {
-    public struct Language: Sendable {
+    public struct CodeqlVariantAnalysis: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let language: Swift.String
+        package let codeqlVariantAnalysisId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item.CodeScanning.Codeql {
-    public func language(_ language: Swift.String) -> GitHub.Path.Repos.Item.CodeScanning.Codeql.Language { .init(contract: contract, owner: owner, repo: repo, language: language) }
+    public func codeqlVariantAnalysis(_ codeqlVariantAnalysisId: Int64) -> GitHub.Path.Repos.Item.CodeScanning.Codeql.CodeqlVariantAnalysis {
+        .init(contract: contract, owner: owner, repo: repo, codeqlVariantAnalysisId: codeqlVariantAnalysisId)
+    }
 }
 
-extension GitHub.Path.Repos.Item.CodeScanning.Codeql.Language {
-    public func get() async throws(GitHub.Failure) -> GitHub.CodeScanningCodeqlDatabase {
-        try await self.contract.repos.codeScanning.codeql.databases.get(owner: self.owner, repo: self.repo, language: self.language)
+extension GitHub.Path.Repos.Item.CodeScanning.Codeql.CodeqlVariantAnalysis {
+    public func get() async throws(GitHub.Failure) -> GitHub.CodeScanningVariantAnalysis {
+        try await self.contract.repos.codeScanning.codeql.variantAnalyses.get(owner: self.owner, repo: self.repo, codeqlVariantAnalysisId: self.codeqlVariantAnalysisId)
     }
-
-    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.codeScanning.codeql.databases.delete(owner: self.owner, repo: self.repo, language: self.language) }
 }

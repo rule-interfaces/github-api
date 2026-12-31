@@ -1,12 +1,13 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_4
+public import GitHub_API_Contracts_4
 public import GitHub_Types
-public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item {
-    public struct AutomatedSecurityFixes: Sendable {
+    public struct Branches: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -14,13 +15,19 @@ extension GitHub.Path.Repos.Item {
 }
 
 extension GitHub.Path.Repos.Item {
-    public var automatedSecurityFixes: GitHub.Path.Repos.Item.AutomatedSecurityFixes { .init(contract: contract, owner: owner, repo: repo) }
+    public var branches: GitHub.Path.Repos.Item.Branches { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.AutomatedSecurityFixes {
-    public func get() async throws(GitHub.Failure) -> GitHub.CheckAutomatedSecurityFixes { try await self.contract.repos.automatedSecurityFixes.get(owner: self.owner, repo: self.repo) }
+extension GitHub.Path.Repos.Item.Branches {
+    public func list(protected: Bool? = nil, perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.ShortBranch] {
+        try await self.contract.repos.branches.list(owner: self.owner, repo: self.repo, GitHubContracts4.Repos.Branches.Request.ListQuery(protected: protected, perPage: perPage, page: page)).body
+    }
 
-    public func replace() async throws(GitHub.Failure) { try await self.contract.repos.automatedSecurityFixes.replace(owner: self.owner, repo: self.repo) }
-
-    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.automatedSecurityFixes.delete(owner: self.owner, repo: self.repo) }
+    public func listReply(
+        protected: Bool? = nil,
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Branches.Reply.ListHeaders, [GitHub.ShortBranch]> {
+        try await self.contract.repos.branches.list(owner: self.owner, repo: self.repo, GitHubContracts4.Repos.Branches.Request.ListQuery(protected: protected, perPage: perPage, page: page))
+    }
 }

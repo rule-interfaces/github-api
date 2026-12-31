@@ -30,6 +30,7 @@ extension GitHub {
         public var rerequestable: Bool?
         public var runsRerequestable: Bool?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

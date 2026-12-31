@@ -15,6 +15,7 @@ extension GitHub {
         public var email: Swift.String?
         public var marketplacePendingChange: GitHub.MarketplacePurchase.MarketplacePendingChange?
 
+        @inline(never)
         public init(
             url: Swift.String,
             type: Swift.String,

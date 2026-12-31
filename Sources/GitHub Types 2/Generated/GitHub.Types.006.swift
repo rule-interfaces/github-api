@@ -33,6 +33,7 @@ extension GitHub {
         public var suspendedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var contactEmail: Swift.String?
 
+        @inline(never)
         public init(
             id: Int64,
             repositorySelection: GitHub.Installation.RepositorySelection,

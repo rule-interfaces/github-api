@@ -2,26 +2,80 @@ public import GitHub
 public import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
 public import GitHub_Types
-public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
 
 extension GitHub.Path.Orgs.Item.CodeScanning {
-    public struct AiScan: Sendable {
+    public struct Alerts: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.CodeScanning {
-    public var aiScan: GitHub.Path.Orgs.Item.CodeScanning.AiScan { .init(contract: contract, org: org) }
+    public var alerts: GitHub.Path.Orgs.Item.CodeScanning.Alerts { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.CodeScanning.AiScan {
-    public func get() async throws(GitHub.Failure) -> GitHub.CodeScanningAiScanOrgSettings { try await self.contract.orgs.codeScanning.aiScan.get(org: self.org) }
+extension GitHub.Path.Orgs.Item.CodeScanning.Alerts {
+    public func list(
+        toolName: Swift.String? = nil,
+        toolGuid: Swift.String? = nil,
+        before: Swift.String? = nil,
+        after: Swift.String? = nil,
+        page: Int64? = nil,
+        perPage: Int64? = nil,
+        direction: GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery.Direction? = nil,
+        state: GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery.State? = nil,
+        sort: GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery.Sort? = nil,
+        severity: GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery.Severity? = nil,
+        assignees: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> [GitHub.CodeScanningOrganizationAlertItems] {
+        try await self.contract.orgs.codeScanning.alerts.list(
+            org: self.org,
+            GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery(
+                toolName: toolName,
+                toolGuid: toolGuid,
+                before: before,
+                after: after,
+                page: page,
+                perPage: perPage,
+                direction: direction,
+                state: state,
+                sort: sort,
+                severity: severity,
+                assignees: assignees
+            )
+        ).body
+    }
 
-    public func update(
-        prScan: GitHubContracts1.Orgs.CodeScanning.AiScan.Request.Update.PrScan? = nil,
-        repositoryScan: GitHubContracts1.Orgs.CodeScanning.AiScan.Request.Update.RepositoryScan? = nil
-    ) async throws(GitHub.Failure) -> GitHub.CodeScanningAiScanOrgSettings {
-        try await self.contract.orgs.codeScanning.aiScan.update(org: self.org, GitHubContracts1.Orgs.CodeScanning.AiScan.Request.Update(prScan: prScan, repositoryScan: repositoryScan))
+    public func listReply(
+        toolName: Swift.String? = nil,
+        toolGuid: Swift.String? = nil,
+        before: Swift.String? = nil,
+        after: Swift.String? = nil,
+        page: Int64? = nil,
+        perPage: Int64? = nil,
+        direction: GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery.Direction? = nil,
+        state: GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery.State? = nil,
+        sort: GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery.Sort? = nil,
+        severity: GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery.Severity? = nil,
+        assignees: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts1.Orgs.CodeScanning.Alerts.Reply.ListHeaders, [GitHub.CodeScanningOrganizationAlertItems]> {
+        try await self.contract.orgs.codeScanning.alerts.list(
+            org: self.org,
+            GitHubContracts1.Orgs.CodeScanning.Alerts.Request.ListQuery(
+                toolName: toolName,
+                toolGuid: toolGuid,
+                before: before,
+                after: after,
+                page: page,
+                perPage: perPage,
+                direction: direction,
+                state: state,
+                sort: sort,
+                severity: severity,
+                assignees: assignees
+            )
+        )
     }
 }

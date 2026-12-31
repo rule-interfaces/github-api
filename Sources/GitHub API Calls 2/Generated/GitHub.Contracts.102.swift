@@ -3,11 +3,9 @@ public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_4
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Actions.Run {
-    public struct Logs: Sendable {
+    public struct PendingDeployments: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -16,15 +14,24 @@ extension GitHub.Path.Repos.Item.Actions.Run {
 }
 
 extension GitHub.Path.Repos.Item.Actions.Run {
-    public var logs: GitHub.Path.Repos.Item.Actions.Run.Logs { .init(contract: contract, owner: owner, repo: repo, runId: runId) }
+    public var pendingDeployments: GitHub.Path.Repos.Item.Actions.Run.PendingDeployments { .init(contract: contract, owner: owner, repo: repo, runId: runId) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Run.Logs {
-    public func get() async throws(GitHub.Failure) { _ = try await self.contract.repos.actions.runs.logs.get(owner: self.owner, repo: self.repo, runId: self.runId) }
+extension GitHub.Path.Repos.Item.Actions.Run.PendingDeployments {
+    public func list() async throws(GitHub.Failure) -> [GitHub.PendingDeployment] {
+        try await self.contract.repos.actions.runs.pendingDeployments.list(owner: self.owner, repo: self.repo, runId: self.runId)
+    }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.actions.runs.logs.delete(owner: self.owner, repo: self.repo, runId: self.runId) }
-
-    public func getReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.Runs.Logs.Reply.GetHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.repos.actions.runs.logs.get(owner: self.owner, repo: self.repo, runId: self.runId)
+    public func create(
+        environmentIds: [Int64],
+        state: GitHubContracts4.Repos.Actions.Runs.PendingDeployments.Request.Create.State,
+        comment: Swift.String
+    ) async throws(GitHub.Failure) -> [GitHub.Deployment] {
+        try await self.contract.repos.actions.runs.pendingDeployments.create(
+            owner: self.owner,
+            repo: self.repo,
+            runId: self.runId,
+            GitHubContracts4.Repos.Actions.Runs.PendingDeployments.Request.Create(environmentIds: environmentIds, state: state, comment: comment)
+        )
     }
 }

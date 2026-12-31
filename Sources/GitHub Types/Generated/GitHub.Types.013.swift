@@ -21,6 +21,7 @@ extension GitHub {
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var planType: GitHub.CopilotSeatDetails.PlanType?
 
+        @inline(never)
         public init(
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             assignee: GitHub.NullableSimpleUser? = nil,

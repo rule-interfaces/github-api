@@ -1,24 +1,31 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_6
+import GitHub_API_Contracts_6
 public import GitHub_Types
 public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Import {
-    public struct Lfs: Sendable {
+    public struct Author: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
+        package let authorId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item.Import {
-    public var lfs: GitHub.Path.Repos.Item.Import.Lfs { .init(contract: contract, owner: owner, repo: repo) }
+    public func author(_ authorId: Int64) -> GitHub.Path.Repos.Item.Import.Author { .init(contract: contract, owner: owner, repo: repo, authorId: authorId) }
 }
 
-extension GitHub.Path.Repos.Item.Import.Lfs {
-    public func update(useLfs: GitHubContracts6.Repos.Import.Lfs.Request.Update.UseLfs) async throws(GitHub.Failure) -> GitHub.Import {
-        try await self.contract.repos.`import`.lfs.update(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Import.Lfs.Request.Update(useLfs: useLfs))
+extension GitHub.Path.Repos.Item.Import.Author {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func update(email: Swift.String? = nil, name: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.PorterAuthor {
+        try await self.contract.repos.`import`.authors.update(
+            owner: self.owner,
+            repo: self.repo,
+            authorId: self.authorId,
+            GitHubContracts6.Repos.Import.Authors.Request.Update(email: email, name: name)
+        )
     }
 }

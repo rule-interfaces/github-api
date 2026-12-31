@@ -1,22 +1,25 @@
 public import GitHub
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_2
+public import GitHub_API_Contracts_2
 public import GitHub_Types
 
-extension GitHub.Path.Orgs.Item.Copilot.CodingAgent.Permissions {
-    public struct Repository: Sendable {
+extension GitHub.Path.Orgs.Item.Copilot {
+    public struct ContentExclusion: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let repositoryId: Int64
     }
 }
 
-extension GitHub.Path.Orgs.Item.Copilot.CodingAgent.Permissions {
-    public func repository(_ repositoryId: Int64) -> GitHub.Path.Orgs.Item.Copilot.CodingAgent.Permissions.Repository { .init(contract: contract, org: org, repositoryId: repositoryId) }
+extension GitHub.Path.Orgs.Item.Copilot {
+    public var contentExclusion: GitHub.Path.Orgs.Item.Copilot.ContentExclusion { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Copilot.CodingAgent.Permissions.Repository {
-    public func replace() async throws(GitHub.Failure) { try await self.contract.orgs.copilot.codingAgent.permissions.repositories.replace(org: self.org, repositoryId: self.repositoryId) }
+extension GitHub.Path.Orgs.Item.Copilot.ContentExclusion {
+    public func get() async throws(GitHub.Failure) -> [Swift.String: [Swift.String]] { try await self.contract.orgs.copilot.contentExclusion.get(org: self.org) }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.copilot.codingAgent.permissions.repositories.delete(org: self.org, repositoryId: self.repositoryId) }
+    public func replace(
+        _ request: [Swift.String: [GitHubContracts2.Orgs.Copilot.ContentExclusion.Request.ReplaceBody]]
+    ) async throws(GitHub.Failure) -> GitHubContracts2.Orgs.Copilot.ContentExclusion.Reply.Replace {
+        try await self.contract.orgs.copilot.contentExclusion.replace(org: self.org, request)
+    }
 }

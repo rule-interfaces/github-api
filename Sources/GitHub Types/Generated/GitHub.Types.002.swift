@@ -9,6 +9,7 @@ extension GitHub {
         public var status: GitHub.CodeSecurityConfigurationRepositories.Status?
         public var repository: GitHub.SimpleRepository?
 
+        @inline(never)
         public init(status: GitHub.CodeSecurityConfigurationRepositories.Status? = nil, repository: GitHub.SimpleRepository? = nil) {
             self.status = status
             self.repository = repository

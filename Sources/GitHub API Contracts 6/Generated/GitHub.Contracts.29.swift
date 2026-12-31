@@ -263,7 +263,7 @@ extension GitHubContracts6.Repos.Issues.Artifacts.Reply.Get.Artifact.Versions {
 }
 
 extension GitHubContracts6.Repos.Issues.Artifacts.Reply.Get.Artifact {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Versions: Hashable, Sendable, JSON.Coded {
         public var version: Int64
         public var name: Swift.String

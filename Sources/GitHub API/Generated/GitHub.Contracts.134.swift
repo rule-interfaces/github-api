@@ -1,27 +1,23 @@
 public import GitHub
 public import GitHub_API_Calls_1
-public import GitHub_API_Contracts_10
+import GitHub_API_Contracts_10
 public import GitHub_Types
-public import GitHub_Types_2
-public import HTTP
-public import HTTP_Router_Reply
 
-extension GitHub.Path.User {
-    public struct Followers: Sendable {
+extension GitHub.Path.User.Following {
+    public struct Item: Sendable {
         package let contract: GitHubContracts.API
+        package let username: Swift.String
     }
 }
 
-extension GitHub.Path.User {
-    public var followers: GitHub.Path.User.Followers { .init(contract: contract) }
+extension GitHub.Path.User.Following {
+    public func callAsFunction(_ username: Swift.String) -> GitHub.Path.User.Following.Item { .init(contract: contract, username: username) }
 }
 
-extension GitHub.Path.User.Followers {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.SimpleUser] {
-        try await self.contract.user.followers.list(GitHubContracts10.User.Followers.Request.ListQuery(perPage: perPage, page: page)).body
-    }
+extension GitHub.Path.User.Following.Item {
+    public func get() async throws(GitHub.Failure) { try await self.contract.user.following.get(username: self.username) }
 
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts10.User.Followers.Reply.ListHeaders, [GitHub.SimpleUser]> {
-        try await self.contract.user.followers.list(GitHubContracts10.User.Followers.Request.ListQuery(perPage: perPage, page: page))
-    }
+    public func replace() async throws(GitHub.Failure) { try await self.contract.user.following.replace(username: self.username) }
+
+    public func delete() async throws(GitHub.Failure) { try await self.contract.user.following.delete(username: self.username) }
 }

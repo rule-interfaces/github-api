@@ -2,35 +2,31 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Contracts_10
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_2
 
-extension GitHub.Path.User.Installation {
-    public struct Repositories: Sendable {
+extension GitHub.Path.User {
+    public struct IssueField: Sendable {
         package let contract: GitHubContracts.API
-        package let installationId: Int64
+        package let issueFieldId: Int64
     }
 }
 
-extension GitHub.Path.User.Installation {
-    public var repositories: GitHub.Path.User.Installation.Repositories { .init(contract: contract, installationId: installationId) }
+extension GitHub.Path.User {
+    public func issueField(_ issueFieldId: Int64) -> GitHub.Path.User.IssueField { .init(contract: contract, issueFieldId: issueFieldId) }
 }
 
-extension GitHub.Path.User.Installation.Repositories {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts10.User.Installations.Repositories.Reply.List {
-        try await self.contract.user.installations.repositories.list(
-            installationId: self.installationId,
-            GitHubContracts10.User.Installations.Repositories.Request.ListQuery(perPage: perPage, page: page)
-        ).body
-    }
-
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts10.User.Installations.Repositories.Reply.ListHeaders, GitHubContracts10.User.Installations.Repositories.Reply.List> {
-        try await self.contract.user.installations.repositories.list(
-            installationId: self.installationId,
-            GitHubContracts10.User.Installations.Repositories.Request.ListQuery(perPage: perPage, page: page)
+extension GitHub.Path.User.IssueField {
+    public func update(
+        name: Swift.String? = nil,
+        description: Swift.String? = nil,
+        visibility: GitHubContracts10.User.IssueFields.Request.Update.Visibility? = nil,
+        options: [GitHubContracts10.User.IssueFields.Request.Update.Options]? = nil
+    ) async throws(GitHub.Failure) -> GitHub.UserIssueField? {
+        try await self.contract.user.issueFields.update(
+            issueFieldId: self.issueFieldId,
+            GitHubContracts10.User.IssueFields.Request.Update(name: name, description: description, visibility: visibility, options: options)
         )
     }
+
+    public func delete() async throws(GitHub.Failure) { try await self.contract.user.issueFields.delete(issueFieldId: self.issueFieldId) }
 }

@@ -322,7 +322,7 @@ extension GitHubContracts7.Repos.Pulls.Comments {
 }
 
 extension GitHubContracts7.Repos.Pulls.Comments.Reply {
-    public struct ListOwnerRepoQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListOwnerRepoQueryHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -332,7 +332,7 @@ extension GitHubContracts7.Repos.Pulls.Comments.Reply {
 }
 
 extension GitHubContracts7.Repos.Pulls.Comments.Reply {
-    public struct ListOwnerRepoPullNumberHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListOwnerRepoPullNumberHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -342,7 +342,7 @@ extension GitHubContracts7.Repos.Pulls.Comments.Reply {
 }
 
 extension GitHubContracts7.Repos.Pulls.Comments.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {
@@ -352,7 +352,7 @@ extension GitHubContracts7.Repos.Pulls.Comments.Reply {
 }
 
 extension GitHubContracts7.Repos.Pulls.Comments.Reply {
-    public struct RepliesHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RepliesHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

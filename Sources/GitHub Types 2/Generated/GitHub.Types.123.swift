@@ -18,6 +18,7 @@ extension GitHub {
         public var pullRequest: GitHub.PullRequestMinimal
         public var comment: GitHub.PullRequestReviewCommentEvent.Comment
 
+        @inline(never)
         public init(action: Swift.String, pullRequest: GitHub.PullRequestMinimal, comment: GitHub.PullRequestReviewCommentEvent.Comment) {
             self.action = action
             self.pullRequest = pullRequest
@@ -253,6 +254,7 @@ extension GitHub.PullRequestReviewCommentEvent {
         public var user: GitHub.PullRequestReviewCommentEvent.Comment.User?
         public var inReplyToId: Int64?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

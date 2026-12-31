@@ -8,7 +8,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CodeScanningAlertLinkedIssue: Hashable, Sendable, JSON.Coded {
         public var number: Int64
         public var title: Swift.String
@@ -18,6 +18,7 @@ extension GitHub {
         public var repository: GitHub.SimpleRepository
         public var issueType: GitHub.IssueType?
 
+        @inline(never)
         public init(
             number: Int64,
             title: Swift.String,

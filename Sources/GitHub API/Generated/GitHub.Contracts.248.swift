@@ -1,18 +1,19 @@
 public import GitHub
 public import GitHub_API_Calls_1
-import GitHub_API_Contracts_11
+public import GitHub_API_Contracts_8
 public import GitHub_Types
 
 extension GitHub.Path {
-    public struct Zen: Sendable {
+    public struct Code: Sendable {
         package let contract: GitHubContracts.API
+        package let code: Swift.String
     }
 }
 
 extension GitHub.Path {
-    public var zen: GitHub.Path.Zen { .init(contract: contract) }
+    public func code(_ code: Swift.String) -> GitHub.Path.Code { .init(contract: contract, code: code) }
 }
 
-extension GitHub.Path.Zen {
-    public func get() async throws(GitHub.Failure) -> Swift.String { try await self.contract.zen.get() }
+extension GitHub.Path.Code {
+    public func conversions() async throws(GitHub.Failure) -> GitHubContracts8.AppManifests.Reply.Conversions { try await self.contract.appManifests.conversions(code: self.code) }
 }

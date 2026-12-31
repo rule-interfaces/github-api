@@ -38,6 +38,7 @@ extension GitHub {
         public var discussionUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var reactions: GitHub.ReactionRollup?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

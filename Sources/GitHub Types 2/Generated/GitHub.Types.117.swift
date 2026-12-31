@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SimpleRepository: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
@@ -55,6 +55,7 @@ extension GitHub {
         public var hooksUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var description: Swift.String?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

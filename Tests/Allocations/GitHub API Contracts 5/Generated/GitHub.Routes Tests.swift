@@ -35,6 +35,7 @@
             Self.record("GitHubContracts5.Repos.CodeScanning.Analyses.List.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.CodeScanning.Analyses.List.route) }
             Self.record("GitHubContracts5.Repos.CodeScanning.Analyses.Get.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.CodeScanning.Analyses.Get.route) }
             Self.record("GitHubContracts5.Repos.CodeScanning.Analyses.Delete.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.CodeScanning.Analyses.Delete.route) }
+            Self.record("GitHubContracts5.Repos.CodeScanning.Analyses.GetSarif.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.CodeScanning.Analyses.GetSarif.route) }
             Self.record("GitHubContracts5.Repos.CodeScanning.Codeql.Databases.List.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.CodeScanning.Codeql.Databases.List.route) }
             Self.record("GitHubContracts5.Repos.CodeScanning.Codeql.Databases.Get.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.CodeScanning.Codeql.Databases.Get.route) }
             Self.record("GitHubContracts5.Repos.CodeScanning.Codeql.Databases.Delete.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.CodeScanning.Codeql.Databases.Delete.route) }
@@ -63,11 +64,11 @@
             Self.record("GitHubContracts5.Repos.Codespaces.Secrets.Replace.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.Codespaces.Secrets.Replace.route) }
             Self.record("GitHubContracts5.Repos.Codespaces.Secrets.Delete.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.Codespaces.Secrets.Delete.route) }
             Self.record("GitHubContracts5.Repos.Codespaces.List.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.Codespaces.List.route) }
-            Self.record("GitHubContracts5.Repos.Codespaces.Create.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.Codespaces.Create.route) }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("GitHubContracts5.Repos.Codespaces.Create.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.Codespaces.Create.route) }
             Self.record("GitHubContracts5.Repos.Collaborators.Permission.Get.route", expected: 4) { Benchmark.consume(GitHubContracts5.Repos.Collaborators.Permission.Get.route) }
             Self.record("GitHubContracts5.Repos.Collaborators.List.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.Collaborators.List.route) }
             Self.record("GitHubContracts5.Repos.Collaborators.Get.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.Collaborators.Get.route) }
@@ -121,11 +122,11 @@
             }
             Self.record("GitHubContracts5.Repos.DependencyGraph.Sbom.Get.route", expected: 4) { Benchmark.consume(GitHubContracts5.Repos.DependencyGraph.Sbom.Get.route) }
             Self.record("GitHubContracts5.Repos.DependencyGraph.Snapshots.Create.route", expected: 4) { Benchmark.consume(GitHubContracts5.Repos.DependencyGraph.Snapshots.Create.route) }
-            Self.record("GitHubContracts5.Repos.Deployments.Statuses.List.route", expected: 4) { Benchmark.consume(GitHubContracts5.Repos.Deployments.Statuses.List.route) }
         }
 
         @Test
         func `Routes 3`() {
+            Self.record("GitHubContracts5.Repos.Deployments.Statuses.List.route", expected: 4) { Benchmark.consume(GitHubContracts5.Repos.Deployments.Statuses.List.route) }
             Self.record("GitHubContracts5.Repos.Deployments.Statuses.Create.route", expected: 4) { Benchmark.consume(GitHubContracts5.Repos.Deployments.Statuses.Create.route) }
             Self.record("GitHubContracts5.Repos.Deployments.Statuses.Get.route", expected: 4) { Benchmark.consume(GitHubContracts5.Repos.Deployments.Statuses.Get.route) }
             Self.record("GitHubContracts5.Repos.Deployments.List.route", expected: 3) { Benchmark.consume(GitHubContracts5.Repos.Deployments.List.route) }

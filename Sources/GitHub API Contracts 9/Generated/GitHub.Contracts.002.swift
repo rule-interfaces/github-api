@@ -46,6 +46,7 @@ extension GitHubContracts9.Applications.Token.Scoped.Request {
         public var repositoryIds: [Int64]?
         public var permissions: GitHub.AppPermissions?
 
+        @inline(never)
         public init(
             accessToken: Swift.String,
             target: Swift.String? = nil,

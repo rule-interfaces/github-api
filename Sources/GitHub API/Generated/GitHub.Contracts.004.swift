@@ -1,30 +1,35 @@
-public import Byte
 public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_7
+public import GitHub_API_Contracts_4
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
 
-extension GitHub.Path.Repos.Item.Zipball {
-    public struct Item: Sendable {
+extension GitHub.Path.Repos.Item {
+    public struct SubjectDigest: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let ref: Swift.String
+        package let subjectDigest: Swift.String
     }
 }
 
-extension GitHub.Path.Repos.Item.Zipball {
-    public func callAsFunction(_ ref: Swift.String) -> GitHub.Path.Repos.Item.Zipball.Item { .init(contract: contract, owner: owner, repo: repo, ref: ref) }
+extension GitHub.Path.Repos.Item {
+    public func subjectDigest(_ subjectDigest: Swift.String) -> GitHub.Path.Repos.Item.SubjectDigest { .init(contract: contract, owner: owner, repo: repo, subjectDigest: subjectDigest) }
 }
 
-extension GitHub.Path.Repos.Item.Zipball.Item {
-    public func get() async throws(GitHub.Failure) -> [Byte]? { try await self.contract.repos.zipball.get(owner: self.owner, repo: self.repo, ref: self.ref).body }
-
-    public func getReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Zipball.Reply.GetHeaders, [Byte]?> {
-        try await self.contract.repos.zipball.get(owner: self.owner, repo: self.repo, ref: self.ref)
+extension GitHub.Path.Repos.Item.SubjectDigest {
+    public func get(
+        perPage: Int64? = nil,
+        before: Swift.String? = nil,
+        after: Swift.String? = nil,
+        predicateType: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> GitHubContracts4.Repos.Attestations.Reply.Get {
+        try await self.contract.repos.attestations.get(
+            owner: self.owner,
+            repo: self.repo,
+            subjectDigest: self.subjectDigest,
+            GitHubContracts4.Repos.Attestations.Request.GetQuery(perPage: perPage, before: before, after: after, predicateType: predicateType)
+        )
     }
 }

@@ -1,41 +1,43 @@
-public import Coder
 public import GitHub
-public import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
+public import GitHub_API_Contracts_2
 public import GitHub_Types
-public import IETF_RFC_3339
-public import IETF_RFC_3986
+public import GitHub_Types_2
 
 extension GitHub.Path.Orgs.Item {
-    public struct Campaign: Sendable {
+    public struct Space: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let campaignNumber: Int64
+        package let spaceNumber: Int64
     }
 }
 
 extension GitHub.Path.Orgs.Item {
-    public func campaign(_ campaignNumber: Int64) -> GitHub.Path.Orgs.Item.Campaign { .init(contract: contract, org: org, campaignNumber: campaignNumber) }
+    public func space(_ spaceNumber: Int64) -> GitHub.Path.Orgs.Item.Space { .init(contract: contract, org: org, spaceNumber: spaceNumber) }
 }
 
-extension GitHub.Path.Orgs.Item.Campaign {
-    public func get() async throws(GitHub.Failure) -> GitHub.CampaignSummary { try await self.contract.orgs.campaigns.get(org: self.org, campaignNumber: self.campaignNumber) }
+extension GitHub.Path.Orgs.Item.Space {
+    public func get() async throws(GitHub.Failure) -> GitHub.CopilotSpace { try await self.contract.orgs.copilotSpaces.get(org: self.org, spaceNumber: self.spaceNumber) }
 
-    public func update(
+    public func replace(
         name: Swift.String? = nil,
         description: Swift.String? = nil,
-        managers: [Swift.String]? = nil,
-        teamManagers: [Swift.String]? = nil,
-        endsAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        contactLink: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-        state: GitHubContracts1.Orgs.Campaigns.Request.Update.State? = nil
-    ) async throws(GitHub.Failure) -> GitHub.CampaignSummary {
-        try await self.contract.orgs.campaigns.update(
+        generalInstructions: Swift.String? = nil,
+        baseRole: GitHubContracts2.Orgs.CopilotSpaces.Request.Replace.BaseRole? = nil,
+        resourcesAttributes: [GitHubContracts2.Orgs.CopilotSpaces.Request.Replace.ResourcesAttributes]? = nil
+    ) async throws(GitHub.Failure) -> GitHub.CopilotSpace {
+        try await self.contract.orgs.copilotSpaces.replace(
             org: self.org,
-            campaignNumber: self.campaignNumber,
-            GitHubContracts1.Orgs.Campaigns.Request.Update(name: name, description: description, managers: managers, teamManagers: teamManagers, endsAt: endsAt, contactLink: contactLink, state: state)
+            spaceNumber: self.spaceNumber,
+            GitHubContracts2.Orgs.CopilotSpaces.Request.Replace(
+                name: name,
+                description: description,
+                generalInstructions: generalInstructions,
+                baseRole: baseRole,
+                resourcesAttributes: resourcesAttributes
+            )
         )
     }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.campaigns.delete(org: self.org, campaignNumber: self.campaignNumber) }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.copilotSpaces.delete(org: self.org, spaceNumber: self.spaceNumber) }
 }

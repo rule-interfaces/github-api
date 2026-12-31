@@ -6,18 +6,18 @@ public import GitHub_Types
 public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Git {
-    public struct File: Sendable {
+    public struct Commit: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let fileSha: Swift.String
+        package let commitSha: Swift.String
     }
 }
 
 extension GitHub.Path.Repos.Item.Git {
-    public func file(_ fileSha: Swift.String) -> GitHub.Path.Repos.Item.Git.File { .init(contract: contract, owner: owner, repo: repo, fileSha: fileSha) }
+    public func commit(_ commitSha: Swift.String) -> GitHub.Path.Repos.Item.Git.Commit { .init(contract: contract, owner: owner, repo: repo, commitSha: commitSha) }
 }
 
-extension GitHub.Path.Repos.Item.Git.File {
-    public func get() async throws(GitHub.Failure) -> GitHub.Blob { try await self.contract.repos.git.blobs.get(owner: self.owner, repo: self.repo, fileSha: self.fileSha) }
+extension GitHub.Path.Repos.Item.Git.Commit {
+    public func get() async throws(GitHub.Failure) -> GitHub.GitCommit { try await self.contract.repos.git.commits.get(owner: self.owner, repo: self.repo, commitSha: self.commitSha) }
 }

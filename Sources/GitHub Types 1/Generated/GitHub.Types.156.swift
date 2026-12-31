@@ -8,7 +8,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct RepositorySubscription: Hashable, Sendable, JSON.Coded {
         public var subscribed: Bool
         public var ignored: Bool

@@ -2,18 +2,26 @@ public import GitHub
 import GitHub_API_Contracts_9
 public import GitHub_Types
 
-extension GitHub.Path.Gists {
-    public struct Item: Sendable {
+extension GitHub.Path {
+    public struct Gitignore: Sendable {
         package let contract: GitHubContracts.API
-        package let gistId: Swift.String
-        package let sha: Swift.String
     }
 }
 
-extension GitHub.Path.Gists {
-    public func callAsFunction(_ gistId: Swift.String, _ sha: Swift.String) -> GitHub.Path.Gists.Item { .init(contract: contract, gistId: gistId, sha: sha) }
+extension GitHub.Path {
+    public var gitignore: GitHub.Path.Gitignore { .init(contract: contract) }
 }
 
-extension GitHub.Path.Gists.Item {
-    public func get() async throws(GitHub.Failure) -> GitHub.GistSimple { try await self.contract.gists.get(gistId: self.gistId, sha: self.sha) }
+extension GitHub.Path.Gitignore {
+    public struct Templates: Sendable {
+        package let contract: GitHubContracts.API
+    }
+}
+
+extension GitHub.Path.Gitignore {
+    public var templates: GitHub.Path.Gitignore.Templates { .init(contract: contract) }
+}
+
+extension GitHub.Path.Gitignore.Templates {
+    public func list() async throws(GitHub.Failure) -> [Swift.String] { try await self.contract.gitignore.templates.list() }
 }

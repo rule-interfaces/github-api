@@ -21,7 +21,7 @@ extension GitHub {
 }
 
 extension GitHub.ConcurrencyGroupList {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ConcurrencyGroups: Hashable, Sendable, JSON.Coded {
         public var groupName: Swift.String
         public var groupUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>

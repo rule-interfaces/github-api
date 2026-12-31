@@ -1,31 +1,28 @@
 public import GitHub
 import GitHub_API_Contracts_12
-import GitHub_API_Contracts_2
+public import GitHub_API_Contracts_2
 public import GitHub_Types
-public import GitHub_Types_1
 
-extension GitHub.Path.Orgs.Item.Insights.Api.SummaryStats {
-    public struct Item: Sendable {
+extension GitHub.Path.Orgs.Item.Insights.Api {
+    public struct TimeStats: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let actorType: Swift.String
-        package let actorId: Int64
     }
 }
 
-extension GitHub.Path.Orgs.Item.Insights.Api.SummaryStats {
-    public func callAsFunction(_ actorType: Swift.String, _ actorId: Int64) -> GitHub.Path.Orgs.Item.Insights.Api.SummaryStats.Item {
-        .init(contract: contract, org: org, actorType: actorType, actorId: actorId)
-    }
+extension GitHub.Path.Orgs.Item.Insights.Api {
+    public var timeStats: GitHub.Path.Orgs.Item.Insights.Api.TimeStats { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Insights.Api.SummaryStats.Item {
-    public func get(minTimestamp: Swift.String, maxTimestamp: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.ApiInsightsSummaryStats {
-        try await self.contract.orgs.insights.api.summaryStats.get(
+extension GitHub.Path.Orgs.Item.Insights.Api.TimeStats {
+    public func list(
+        minTimestamp: Swift.String,
+        timestampIncrement: Swift.String,
+        maxTimestamp: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> [GitHubContracts2.Orgs.Insights.Api.TimeStats.Reply.ListOrgQuery] {
+        try await self.contract.orgs.insights.api.timeStats.list(
             org: self.org,
-            actorType: self.actorType,
-            actorId: self.actorId,
-            GitHubContracts2.Orgs.Insights.Api.SummaryStats.Request.GetOrgActorTypeQuery(minTimestamp: minTimestamp, maxTimestamp: maxTimestamp)
+            GitHubContracts2.Orgs.Insights.Api.TimeStats.Request.ListOrgQuery(minTimestamp: minTimestamp, timestampIncrement: timestampIncrement, maxTimestamp: maxTimestamp)
         )
     }
 }

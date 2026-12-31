@@ -2,30 +2,24 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_5
+import GitHub_API_Contracts_5
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item {
-    public struct CompareStep: Sendable {
+    public struct Deployment: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let basehead: Swift.String
+        package let deploymentId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item {
-    public func compare(_ basehead: Swift.String) -> GitHub.Path.Repos.Item.CompareStep { .init(contract: contract, owner: owner, repo: repo, basehead: basehead) }
+    public func deployment(_ deploymentId: Int64) -> GitHub.Path.Repos.Item.Deployment { .init(contract: contract, owner: owner, repo: repo, deploymentId: deploymentId) }
 }
 
-extension GitHub.Path.Repos.Item.CompareStep {
-    public func get(page: Int64? = nil, perPage: Int64? = nil) async throws(GitHub.Failure) -> GitHub.CommitComparison {
-        try await self.contract.repos.compare.get(owner: self.owner, repo: self.repo, basehead: self.basehead, GitHubContracts5.Repos.Compare.Request.GetQuery(page: page, perPage: perPage)).body
-    }
+extension GitHub.Path.Repos.Item.Deployment {
+    public func get() async throws(GitHub.Failure) -> GitHub.Deployment { try await self.contract.repos.deployments.get(owner: self.owner, repo: self.repo, deploymentId: self.deploymentId) }
 
-    public func getReply(page: Int64? = nil, perPage: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts5.Repos.Compare.Reply.GetHeaders, GitHub.CommitComparison> {
-        try await self.contract.repos.compare.get(owner: self.owner, repo: self.repo, basehead: self.basehead, GitHubContracts5.Repos.Compare.Request.GetQuery(page: page, perPage: perPage))
-    }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.deployments.delete(owner: self.owner, repo: self.repo, deploymentId: self.deploymentId) }
 }

@@ -3,56 +3,56 @@ public import GitHub_API_Calls_1
 public import GitHub_API_Contracts_9
 public import GitHub_Types
 public import GitHub_Types_1
+public import JSON
 
 extension GitHub.Path.Enterprise.CodeSecurity {
-    public struct Configurations: Sendable {
+    public struct Configuration: Sendable {
         package let contract: GitHubContracts.API
         package let enterprise: Swift.String
+        package let configurationId: Int64
     }
 }
 
 extension GitHub.Path.Enterprise.CodeSecurity {
-    public var configurations: GitHub.Path.Enterprise.CodeSecurity.Configurations { .init(contract: contract, enterprise: enterprise) }
+    public func configuration(_ configurationId: Int64) -> GitHub.Path.Enterprise.CodeSecurity.Configuration { .init(contract: contract, enterprise: enterprise, configurationId: configurationId) }
 }
 
-extension GitHub.Path.Enterprise.CodeSecurity.Configurations {
-    public func list(perPage: Int64? = nil, before: Swift.String? = nil, after: Swift.String? = nil) async throws(GitHub.Failure) -> [GitHub.CodeSecurityConfiguration] {
-        try await self.contract.enterprises.codeSecurity.configurations.list(
-            enterprise: self.enterprise,
-            GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.ListQuery(perPage: perPage, before: before, after: after)
-        )
+extension GitHub.Path.Enterprise.CodeSecurity.Configuration {
+    public func get() async throws(GitHub.Failure) -> GitHub.CodeSecurityConfiguration {
+        try await self.contract.enterprises.codeSecurity.configurations.get(enterprise: self.enterprise, configurationId: self.configurationId)
     }
 
-    public func create(
-        name: Swift.String,
+    public func update(
+        name: Swift.String? = nil,
         description: Swift.String? = nil,
-        advancedSecurity: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.AdvancedSecurity? = nil,
-        codeSecurity: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.CodeSecurity? = nil,
-        dependencyGraph: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.DependencyGraph? = nil,
-        dependencyGraphAutosubmitAction: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.DependencyGraphAutosubmitAction? = nil,
-        dependencyGraphAutosubmitActionOptions: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.DependencyGraphAutosubmitActionOptions? = nil,
-        dependabotAlerts: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.DependabotAlerts? = nil,
-        dependabotReachability: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.DependabotReachability? = nil,
-        dependabotSecurityUpdates: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.DependabotSecurityUpdates? = nil,
-        codeScanningOptions: GitHub.CodeScanningOptions? = nil,
-        codeScanningDefaultSetup: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.CodeScanningDefaultSetup? = nil,
+        advancedSecurity: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.AdvancedSecurity? = nil,
+        codeSecurity: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.CodeSecurity? = nil,
+        dependencyGraph: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.DependencyGraph? = nil,
+        dependencyGraphAutosubmitAction: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.DependencyGraphAutosubmitAction? = nil,
+        dependencyGraphAutosubmitActionOptions: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.DependencyGraphAutosubmitActionOptions? = nil,
+        dependabotAlerts: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.DependabotAlerts? = nil,
+        dependabotReachability: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.DependabotReachability? = nil,
+        dependabotSecurityUpdates: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.DependabotSecurityUpdates? = nil,
+        codeScanningDefaultSetup: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.CodeScanningDefaultSetup? = nil,
         codeScanningDefaultSetupOptions: GitHub.CodeScanningDefaultSetupOptions? = nil,
-        codeScanningDelegatedAlertDismissal: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.CodeScanningDelegatedAlertDismissal? = nil,
-        secretProtection: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretProtection? = nil,
-        secretScanning: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretScanning? = nil,
-        secretScanningPushProtection: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretScanningPushProtection? = nil,
-        secretScanningValidityChecks: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretScanningValidityChecks? = nil,
-        secretScanningNonProviderPatterns: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretScanningNonProviderPatterns? = nil,
-        secretScanningGenericSecrets: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretScanningGenericSecrets? = nil,
-        secretScanningGenericSecretsPushProtection: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretScanningGenericSecretsPushProtection? = nil,
-        secretScanningDelegatedAlertDismissal: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretScanningDelegatedAlertDismissal? = nil,
-        secretScanningExtendedMetadata: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.SecretScanningExtendedMetadata? = nil,
-        privateVulnerabilityReporting: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.PrivateVulnerabilityReporting? = nil,
-        enforcement: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create.Enforcement? = nil
+        codeScanningOptions: GitHub.CodeScanningOptions? = nil,
+        codeScanningDelegatedAlertDismissal: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.CodeScanningDelegatedAlertDismissal? = nil,
+        secretProtection: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretProtection? = nil,
+        secretScanning: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretScanning? = nil,
+        secretScanningPushProtection: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretScanningPushProtection? = nil,
+        secretScanningValidityChecks: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretScanningValidityChecks? = nil,
+        secretScanningNonProviderPatterns: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretScanningNonProviderPatterns? = nil,
+        secretScanningGenericSecrets: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretScanningGenericSecrets? = nil,
+        secretScanningGenericSecretsPushProtection: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretScanningGenericSecretsPushProtection? = nil,
+        secretScanningDelegatedAlertDismissal: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretScanningDelegatedAlertDismissal? = nil,
+        secretScanningExtendedMetadata: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.SecretScanningExtendedMetadata? = nil,
+        privateVulnerabilityReporting: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.PrivateVulnerabilityReporting? = nil,
+        enforcement: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update.Enforcement? = nil
     ) async throws(GitHub.Failure) -> GitHub.CodeSecurityConfiguration {
-        try await self.contract.enterprises.codeSecurity.configurations.create(
+        try await self.contract.enterprises.codeSecurity.configurations.update(
             enterprise: self.enterprise,
-            GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Create(
+            configurationId: self.configurationId,
+            GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Update(
                 name: name,
                 description: description,
                 advancedSecurity: advancedSecurity,
@@ -63,9 +63,9 @@ extension GitHub.Path.Enterprise.CodeSecurity.Configurations {
                 dependabotAlerts: dependabotAlerts,
                 dependabotReachability: dependabotReachability,
                 dependabotSecurityUpdates: dependabotSecurityUpdates,
-                codeScanningOptions: codeScanningOptions,
                 codeScanningDefaultSetup: codeScanningDefaultSetup,
                 codeScanningDefaultSetupOptions: codeScanningDefaultSetupOptions,
+                codeScanningOptions: codeScanningOptions,
                 codeScanningDelegatedAlertDismissal: codeScanningDelegatedAlertDismissal,
                 secretProtection: secretProtection,
                 secretScanning: secretScanning,
@@ -79,6 +79,16 @@ extension GitHub.Path.Enterprise.CodeSecurity.Configurations {
                 privateVulnerabilityReporting: privateVulnerabilityReporting,
                 enforcement: enforcement
             )
+        )
+    }
+
+    public func delete() async throws(GitHub.Failure) { try await self.contract.enterprises.codeSecurity.configurations.delete(enterprise: self.enterprise, configurationId: self.configurationId) }
+
+    public func attach(scope: GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Attach.Scope) async throws(GitHub.Failure) -> JSON {
+        try await self.contract.enterprises.codeSecurity.configurations.attach(
+            enterprise: self.enterprise,
+            configurationId: self.configurationId,
+            GitHubContracts9.Enterprises.CodeSecurity.Configurations.Request.Attach(scope: scope)
         )
     }
 }

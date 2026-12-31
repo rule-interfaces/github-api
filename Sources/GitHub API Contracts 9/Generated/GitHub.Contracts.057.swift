@@ -149,9 +149,9 @@ extension GitHubContracts9.Gists.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var description: Swift.String?
-        public var files: [Swift.String: GitHubContracts9.Gists.Request.Update.Files]?
+        public var files: [Swift.String: GitHubContracts9.Gists.Request.Update.Files?]?
 
-        public init(description: Swift.String? = nil, files: [Swift.String: GitHubContracts9.Gists.Request.Update.Files]? = nil) {
+        public init(description: Swift.String? = nil, files: [Swift.String: GitHubContracts9.Gists.Request.Update.Files?]? = nil) {
             self.description = description
             self.files = files
         }
@@ -163,7 +163,7 @@ extension GitHubContracts9.Gists {
 }
 
 extension GitHubContracts9.Gists.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -173,7 +173,7 @@ extension GitHubContracts9.Gists.Reply {
 }
 
 extension GitHubContracts9.Gists.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

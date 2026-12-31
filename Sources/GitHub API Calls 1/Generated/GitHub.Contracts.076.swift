@@ -1,29 +1,23 @@
 public import GitHub
-public import GitHub_API_Contracts_9
-public import GitHub_Types
-public import GitHub_Types_1
-public import HTTP
-public import HTTP_Router_Reply
 
-extension GitHub.Path {
-    public struct Organizations: Sendable {
+extension GitHub.Path.Organizations {
+    public struct Item: Sendable {
         package let contract: GitHubContracts.API
+        package let org: Swift.String
     }
-}
-
-extension GitHub.Path {
-    public var organizations: GitHub.Path.Organizations { .init(contract: contract) }
 }
 
 extension GitHub.Path.Organizations {
-    public func list(since: Int64? = nil, perPage: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.OrganizationSimple] {
-        try await self.contract.organizations.list(GitHubContracts9.Organizations.Request.ListQuery(since: since, perPage: perPage)).body
-    }
+    public func callAsFunction(_ org: Swift.String) -> GitHub.Path.Organizations.Item { .init(contract: contract, org: org) }
+}
 
-    public func listReply(
-        since: Int64? = nil,
-        perPage: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Organizations.Reply.ListHeaders, [GitHub.OrganizationSimple]> {
-        try await self.contract.organizations.list(GitHubContracts9.Organizations.Request.ListQuery(since: since, perPage: perPage))
+extension GitHub.Path.Organizations.Item {
+    public struct Actions: Sendable {
+        package let contract: GitHubContracts.API
+        package let org: Swift.String
     }
+}
+
+extension GitHub.Path.Organizations.Item {
+    public var actions: GitHub.Path.Organizations.Item.Actions { .init(contract: contract, org: org) }
 }

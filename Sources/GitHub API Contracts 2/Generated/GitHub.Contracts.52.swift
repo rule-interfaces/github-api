@@ -180,7 +180,7 @@ extension GitHubContracts2.Orgs.Hooks {
 }
 
 extension GitHubContracts2.Orgs.Hooks.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -190,7 +190,7 @@ extension GitHubContracts2.Orgs.Hooks.Reply {
 }
 
 extension GitHubContracts2.Orgs.Hooks.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

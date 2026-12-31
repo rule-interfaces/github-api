@@ -7,7 +7,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Actions.Run {
-    public struct Jobs: Sendable {
+    public struct Logs: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -16,33 +16,15 @@ extension GitHub.Path.Repos.Item.Actions.Run {
 }
 
 extension GitHub.Path.Repos.Item.Actions.Run {
-    public var jobs: GitHub.Path.Repos.Item.Actions.Run.Jobs { .init(contract: contract, owner: owner, repo: repo, runId: runId) }
+    public var logs: GitHub.Path.Repos.Item.Actions.Run.Logs { .init(contract: contract, owner: owner, repo: repo, runId: runId) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Run.Jobs {
-    public func list(
-        filter: GitHubContracts4.Repos.Actions.Runs.Jobs.Request.ListQuery.Filter? = nil,
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> GitHubContracts4.Repos.Actions.Runs.Jobs.Reply.List {
-        try await self.contract.repos.actions.runs.jobs.list(
-            owner: self.owner,
-            repo: self.repo,
-            runId: self.runId,
-            GitHubContracts4.Repos.Actions.Runs.Jobs.Request.ListQuery(filter: filter, perPage: perPage, page: page)
-        ).body
-    }
+extension GitHub.Path.Repos.Item.Actions.Run.Logs {
+    public func get() async throws(GitHub.Failure) { _ = try await self.contract.repos.actions.runs.logs.get(owner: self.owner, repo: self.repo, runId: self.runId) }
 
-    public func listReply(
-        filter: GitHubContracts4.Repos.Actions.Runs.Jobs.Request.ListQuery.Filter? = nil,
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.Runs.Jobs.Reply.ListHeaders, GitHubContracts4.Repos.Actions.Runs.Jobs.Reply.List> {
-        try await self.contract.repos.actions.runs.jobs.list(
-            owner: self.owner,
-            repo: self.repo,
-            runId: self.runId,
-            GitHubContracts4.Repos.Actions.Runs.Jobs.Request.ListQuery(filter: filter, perPage: perPage, page: page)
-        )
+    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.actions.runs.logs.delete(owner: self.owner, repo: self.repo, runId: self.runId) }
+
+    public func getReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.Runs.Logs.Reply.GetHeaders, HTTP.Reply.Nothing> {
+        try await self.contract.repos.actions.runs.logs.get(owner: self.owner, repo: self.repo, runId: self.runId)
     }
 }

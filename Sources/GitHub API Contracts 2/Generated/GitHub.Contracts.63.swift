@@ -74,7 +74,7 @@ extension GitHubContracts2.Orgs.Installations {
 }
 
 extension GitHubContracts2.Orgs.Installations.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

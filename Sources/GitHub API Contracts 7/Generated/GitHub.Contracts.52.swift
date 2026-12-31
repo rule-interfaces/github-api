@@ -76,7 +76,7 @@ extension GitHubContracts7.Repos.Statuses {
 }
 
 extension GitHubContracts7.Repos.Statuses.Reply {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

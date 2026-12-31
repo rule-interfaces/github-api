@@ -28,6 +28,7 @@ extension GitHub {
         public var logUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var performedViaGithubApp: GitHub.NullableIntegration?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             id: Int64,

@@ -55,6 +55,7 @@ extension GitHub {
         public var pinnedComment: GitHub.NullableIssueComment?
         public var reactions: GitHub.ReactionRollup?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             repositoryUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

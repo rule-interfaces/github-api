@@ -7,45 +7,24 @@ public import GitHub_Types_2
 public import HTTP
 public import HTTP_Router_Reply
 
-extension GitHub.Path.Repos.Item.Statuses {
-    public struct Item: Sendable {
+extension GitHub.Path.Repos.Item {
+    public struct Subscribers: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let sha: Swift.String
     }
 }
 
-extension GitHub.Path.Repos.Item.Statuses {
-    public func callAsFunction(_ sha: Swift.String) -> GitHub.Path.Repos.Item.Statuses.Item { .init(contract: contract, owner: owner, repo: repo, sha: sha) }
+extension GitHub.Path.Repos.Item {
+    public var subscribers: GitHub.Path.Repos.Item.Subscribers { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Statuses.Item {
-    public func update(
-        state: GitHubContracts7.Repos.Statuses.Request.Update.State,
-        targetUrl: Swift.String? = nil,
-        description: Swift.String? = nil,
-        context: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> GitHub.Status {
-        try await self.contract.repos.statuses.update(
-            owner: self.owner,
-            repo: self.repo,
-            sha: self.sha,
-            GitHubContracts7.Repos.Statuses.Request.Update(state: state, targetUrl: targetUrl, description: description, context: context)
-        ).body
+extension GitHub.Path.Repos.Item.Subscribers {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.SimpleUser] {
+        try await self.contract.repos.subscribers.list(owner: self.owner, repo: self.repo, GitHubContracts7.Repos.Subscribers.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func updateReply(
-        state: GitHubContracts7.Repos.Statuses.Request.Update.State,
-        targetUrl: Swift.String? = nil,
-        description: Swift.String? = nil,
-        context: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Statuses.Reply.UpdateHeaders, GitHub.Status> {
-        try await self.contract.repos.statuses.update(
-            owner: self.owner,
-            repo: self.repo,
-            sha: self.sha,
-            GitHubContracts7.Repos.Statuses.Request.Update(state: state, targetUrl: targetUrl, description: description, context: context)
-        )
+    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Subscribers.Reply.ListHeaders, [GitHub.SimpleUser]> {
+        try await self.contract.repos.subscribers.list(owner: self.owner, repo: self.repo, GitHubContracts7.Repos.Subscribers.Request.ListQuery(perPage: perPage, page: page))
     }
 }

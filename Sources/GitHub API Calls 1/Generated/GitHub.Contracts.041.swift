@@ -1,30 +1,27 @@
 public import GitHub
 import GitHub_API_Contracts_9
 public import GitHub_Types
-public import JSON
 
 extension GitHub.Path {
-    public struct Credentials: Sendable {
+    public struct Emojis: Sendable {
         package let contract: GitHubContracts.API
     }
 }
 
 extension GitHub.Path {
-    public var credentials: GitHub.Path.Credentials { .init(contract: contract) }
+    public var emojis: GitHub.Path.Emojis { .init(contract: contract) }
 }
 
-extension GitHub.Path.Credentials {
-    public struct Revoke: Sendable {
+extension GitHub.Path.Emojis {
+    public func get() async throws(GitHub.Failure) -> [Swift.String: Swift.String] { try await self.contract.emojis.get() }
+}
+
+extension GitHub.Path {
+    public struct Enterprises: Sendable {
         package let contract: GitHubContracts.API
     }
 }
 
-extension GitHub.Path.Credentials {
-    public var revoke: GitHub.Path.Credentials.Revoke { .init(contract: contract) }
-}
-
-extension GitHub.Path.Credentials.Revoke {
-    public func create(credentials: [Swift.String]) async throws(GitHub.Failure) -> JSON {
-        try await self.contract.credentials.revoke.create(GitHubContracts9.Credentials.Revoke.Request.Create(credentials: credentials))
-    }
+extension GitHub.Path {
+    public var enterprises: GitHub.Path.Enterprises { .init(contract: contract) }
 }

@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct RepositoryAdvisoryVulnerability: Hashable, Sendable, JSON.Coded {
         public var package: GitHub.RepositoryAdvisoryVulnerability.Package?
         public var vulnerableVersionRange: Swift.String?
@@ -87,7 +87,7 @@ extension GitHub.RepositoryAdvisoryVulnerability.Package {
 }
 
 extension GitHub.RepositoryAdvisoryVulnerability {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Package: Hashable, Sendable, JSON.Coded {
         public var ecosystem: GitHub.RepositoryAdvisoryVulnerability.Package.Ecosystem
         public var name: Swift.String?

@@ -3,9 +3,12 @@ import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_2
 public import GitHub_Types
 public import GitHub_Types_1
+public import HTTP
+public import HTTP_Router_Reply
+public import JSON
 
 extension GitHub.Path.Orgs.Item.Space {
-    public struct Collaborators: Sendable {
+    public struct Resources: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
         package let spaceNumber: Int64
@@ -13,23 +16,30 @@ extension GitHub.Path.Orgs.Item.Space {
 }
 
 extension GitHub.Path.Orgs.Item.Space {
-    public var collaborators: GitHub.Path.Orgs.Item.Space.Collaborators { .init(contract: contract, org: org, spaceNumber: spaceNumber) }
+    public var resources: GitHub.Path.Orgs.Item.Space.Resources { .init(contract: contract, org: org, spaceNumber: spaceNumber) }
 }
 
-extension GitHub.Path.Orgs.Item.Space.Collaborators {
-    public func get() async throws(GitHub.Failure) -> GitHubContracts2.Orgs.CopilotSpaces.Collaborators.Reply.Get {
-        try await self.contract.orgs.copilotSpaces.collaborators.get(org: self.org, spaceNumber: self.spaceNumber)
+extension GitHub.Path.Orgs.Item.Space.Resources {
+    public func get() async throws(GitHub.Failure) -> GitHubContracts2.Orgs.CopilotSpaces.Resources.Reply.GetOrgSpaceNumber {
+        try await self.contract.orgs.copilotSpaces.resources.get(org: self.org, spaceNumber: self.spaceNumber)
     }
 
-    public func create(
-        actorType: GitHubContracts2.Orgs.CopilotSpaces.Collaborators.Request.Create.ActorType,
-        actorIdentifier: Swift.String,
-        role: GitHubContracts2.Orgs.CopilotSpaces.Collaborators.Request.Create.Role
-    ) async throws(GitHub.Failure) -> GitHub.CopilotSpaceCollaborator {
-        try await self.contract.orgs.copilotSpaces.collaborators.create(
+    public func create(resourceType: GitHubContracts2.Orgs.CopilotSpaces.Resources.Request.Create.ResourceType, metadata: JSON) async throws(GitHub.Failure) -> GitHub.CopilotSpaceResource {
+        try await self.contract.orgs.copilotSpaces.resources.create(
             org: self.org,
             spaceNumber: self.spaceNumber,
-            GitHubContracts2.Orgs.CopilotSpaces.Collaborators.Request.Create(actorType: actorType, actorIdentifier: actorIdentifier, role: role)
+            GitHubContracts2.Orgs.CopilotSpaces.Resources.Request.Create(resourceType: resourceType, metadata: metadata)
+        ).body
+    }
+
+    public func createReply(
+        resourceType: GitHubContracts2.Orgs.CopilotSpaces.Resources.Request.Create.ResourceType,
+        metadata: JSON
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHub.CopilotSpaceResource> {
+        try await self.contract.orgs.copilotSpaces.resources.create(
+            org: self.org,
+            spaceNumber: self.spaceNumber,
+            GitHubContracts2.Orgs.CopilotSpaces.Resources.Request.Create(resourceType: resourceType, metadata: metadata)
         )
     }
 }

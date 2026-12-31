@@ -1,27 +1,31 @@
 public import GitHub
 public import GitHub_API_Calls_1
-import GitHub_API_Contracts_10
+public import GitHub_API_Contracts_10
 public import GitHub_Types
+public import GitHub_Types_2
 public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.User.Migration {
-    public struct Archive: Sendable {
+    public struct Repositories: Sendable {
         package let contract: GitHubContracts.API
         package let migrationId: Int64
     }
 }
 
 extension GitHub.Path.User.Migration {
-    public var archive: GitHub.Path.User.Migration.Archive { .init(contract: contract, migrationId: migrationId) }
+    public var repositories: GitHub.Path.User.Migration.Repositories { .init(contract: contract, migrationId: migrationId) }
 }
 
-extension GitHub.Path.User.Migration.Archive {
-    public func get() async throws(GitHub.Failure) { _ = try await self.contract.user.migrations.archive.get(migrationId: self.migrationId) }
+extension GitHub.Path.User.Migration.Repositories {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.MinimalRepository] {
+        try await self.contract.user.migrations.repositories.list(migrationId: self.migrationId, GitHubContracts10.User.Migrations.Repositories.Request.ListQuery(perPage: perPage, page: page)).body
+    }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.user.migrations.archive.delete(migrationId: self.migrationId) }
-
-    public func getReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, HTTP.Reply.Nothing> {
-        try await self.contract.user.migrations.archive.get(migrationId: self.migrationId)
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts10.User.Migrations.Repositories.Reply.ListHeaders, [GitHub.MinimalRepository]> {
+        try await self.contract.user.migrations.repositories.list(migrationId: self.migrationId, GitHubContracts10.User.Migrations.Repositories.Request.ListQuery(perPage: perPage, page: page))
     }
 }

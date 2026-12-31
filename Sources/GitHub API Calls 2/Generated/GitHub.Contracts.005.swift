@@ -6,30 +6,30 @@ public import GitHub_Types
 public import GitHub_Types_1
 
 extension GitHub.Path.Orgs.Item {
-    public struct IssueField: Sendable {
+    public struct IssueType: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let issueFieldId: Int64
+        package let issueTypeId: Int64
     }
 }
 
 extension GitHub.Path.Orgs.Item {
-    public func issueField(_ issueFieldId: Int64) -> GitHub.Path.Orgs.Item.IssueField { .init(contract: contract, org: org, issueFieldId: issueFieldId) }
+    public func issueType(_ issueTypeId: Int64) -> GitHub.Path.Orgs.Item.IssueType { .init(contract: contract, org: org, issueTypeId: issueTypeId) }
 }
 
-extension GitHub.Path.Orgs.Item.IssueField {
-    public func update(
-        name: Swift.String? = nil,
+extension GitHub.Path.Orgs.Item.IssueType {
+    public func replace(
+        name: Swift.String,
+        isEnabled: Bool,
         description: Swift.String? = nil,
-        visibility: GitHubContracts2.Orgs.IssueFields.Request.Update.Visibility? = nil,
-        options: [GitHubContracts2.Orgs.IssueFields.Request.Update.Options]? = nil
-    ) async throws(GitHub.Failure) -> GitHub.IssueField? {
-        try await self.contract.orgs.issueFields.update(
+        color: GitHubContracts2.Orgs.IssueTypes.Request.Replace.Color? = nil
+    ) async throws(GitHub.Failure) -> GitHub.IssueType? {
+        try await self.contract.orgs.issueTypes.replace(
             org: self.org,
-            issueFieldId: self.issueFieldId,
-            GitHubContracts2.Orgs.IssueFields.Request.Update(name: name, description: description, visibility: visibility, options: options)
+            issueTypeId: self.issueTypeId,
+            GitHubContracts2.Orgs.IssueTypes.Request.Replace(name: name, isEnabled: isEnabled, description: description, color: color)
         )
     }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.issueFields.delete(org: self.org, issueFieldId: self.issueFieldId) }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.issueTypes.delete(org: self.org, issueTypeId: self.issueTypeId) }
 }

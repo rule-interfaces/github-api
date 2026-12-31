@@ -47,6 +47,7 @@ extension GitHub {
         public var closureRequestReviewerComment: Swift.String?
         public var closureRequestReviewer: GitHub.NullableSimpleUser?
 
+        @inline(never)
         public init(
             number: Int64? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

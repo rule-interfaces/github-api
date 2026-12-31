@@ -2,33 +2,21 @@ public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_10
 public import GitHub_Types
-public import GitHub_Types_1
+public import GitHub_Types_2
 
-extension GitHub.Path.User.Package {
-    public struct PackageVersion: Sendable {
+extension GitHub.Path.User {
+    public struct SshSigningKey: Sendable {
         package let contract: GitHubContracts.API
-        package let packageType: Swift.String
-        package let packageName: Swift.String
-        package let packageVersionId: Int64
+        package let sshSigningKeyId: Int64
     }
 }
 
-extension GitHub.Path.User.Package {
-    public func packageVersion(_ packageVersionId: Int64) -> GitHub.Path.User.Package.PackageVersion {
-        .init(contract: contract, packageType: packageType, packageName: packageName, packageVersionId: packageVersionId)
-    }
+extension GitHub.Path.User {
+    public func sshSigningKey(_ sshSigningKeyId: Int64) -> GitHub.Path.User.SshSigningKey { .init(contract: contract, sshSigningKeyId: sshSigningKeyId) }
 }
 
-extension GitHub.Path.User.Package.PackageVersion {
-    public func get() async throws(GitHub.Failure) -> GitHub.PackageVersion {
-        try await self.contract.user.packages.versions.get(packageType: self.packageType, packageName: self.packageName, packageVersionId: self.packageVersionId)
-    }
+extension GitHub.Path.User.SshSigningKey {
+    public func get() async throws(GitHub.Failure) -> GitHub.SshSigningKey { try await self.contract.user.sshSigningKeys.get(sshSigningKeyId: self.sshSigningKeyId) }
 
-    public func delete() async throws(GitHub.Failure) {
-        try await self.contract.user.packages.versions.delete(packageType: self.packageType, packageName: self.packageName, packageVersionId: self.packageVersionId)
-    }
-
-    public func restore() async throws(GitHub.Failure) {
-        try await self.contract.user.packages.versions.restore(packageType: self.packageType, packageName: self.packageName, packageVersionId: self.packageVersionId)
-    }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.user.sshSigningKeys.delete(sshSigningKeyId: self.sshSigningKeyId) }
 }

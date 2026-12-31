@@ -50,7 +50,7 @@ extension GitHubContracts7.Repos.Zipball {
 }
 
 extension GitHubContracts7.Repos.Zipball.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

@@ -106,7 +106,7 @@ extension GitHub.GitCommit {
 }
 
 extension GitHub.GitCommit {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Verification: Hashable, Sendable, JSON.Coded {
         public var verified: Bool
         public var reason: Swift.String

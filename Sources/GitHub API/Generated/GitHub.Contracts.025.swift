@@ -4,23 +4,23 @@ public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 import GitHub_API_Contracts_5
 public import GitHub_Types
+public import GitHub_Types_1
 
-extension GitHub.Path.Repos.Item.Comment {
-    public struct Reaction: Sendable {
+extension GitHub.Path.Repos.Item.Commit {
+    public struct BranchesWhereHead: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let commentId: Int64
-        package let reactionId: Int64
+        package let commitSha: Swift.String
     }
 }
 
-extension GitHub.Path.Repos.Item.Comment {
-    public func reaction(_ reactionId: Int64) -> GitHub.Path.Repos.Item.Comment.Reaction { .init(contract: contract, owner: owner, repo: repo, commentId: commentId, reactionId: reactionId) }
+extension GitHub.Path.Repos.Item.Commit {
+    public var branchesWhereHead: GitHub.Path.Repos.Item.Commit.BranchesWhereHead { .init(contract: contract, owner: owner, repo: repo, commitSha: commitSha) }
 }
 
-extension GitHub.Path.Repos.Item.Comment.Reaction {
-    public func delete() async throws(GitHub.Failure) {
-        try await self.contract.repos.comments.reactions.delete(owner: self.owner, repo: self.repo, commentId: self.commentId, reactionId: self.reactionId)
+extension GitHub.Path.Repos.Item.Commit.BranchesWhereHead {
+    public func list() async throws(GitHub.Failure) -> [GitHub.BranchShort] {
+        try await self.contract.repos.commits.branchesWhereHead.list(owner: self.owner, repo: self.repo, commitSha: self.commitSha)
     }
 }

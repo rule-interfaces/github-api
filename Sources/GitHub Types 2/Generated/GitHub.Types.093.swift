@@ -46,6 +46,7 @@ extension GitHub {
         public var originalStartLine: Int64?
         public var subjectType: GitHub.ReviewComment.SubjectType?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             id: Int64,

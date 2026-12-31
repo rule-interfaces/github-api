@@ -7,22 +7,32 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Team {
-    public struct Repos: Sendable {
+    public struct Repo: Sendable {
         package let contract: GitHubContracts.API
         package let teamId: Int64
+        package let owner: Swift.String
+        package let repo: Swift.String
     }
 }
 
 extension GitHub.Path.Team {
-    public var repos: GitHub.Path.Team.Repos { .init(contract: contract, teamId: teamId) }
+    public func repo(_ owner: Swift.String, _ repo: Swift.String) -> GitHub.Path.Team.Repo { .init(contract: contract, teamId: teamId, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Team.Repos {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.MinimalRepository] {
-        try await self.contract.teams.repos.list(teamId: self.teamId, GitHubContracts9.Teams.Repos.Request.ListQuery(perPage: perPage, page: page)).body
+extension GitHub.Path.Team.Repo {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get() async throws(GitHub.Failure) -> GitHub.TeamRepository? { try await self.contract.teams.repos.get(teamId: self.teamId, owner: self.owner, repo: self.repo).body }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func replace(permission: GitHubContracts9.Teams.Repos.Request.Replace.Permission? = nil) async throws(GitHub.Failure) {
+        try await self.contract.teams.repos.replace(teamId: self.teamId, owner: self.owner, repo: self.repo, GitHubContracts9.Teams.Repos.Request.Replace(permission: permission))
     }
 
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Teams.Repos.Reply.ListHeaders, [GitHub.MinimalRepository]> {
-        try await self.contract.teams.repos.list(teamId: self.teamId, GitHubContracts9.Teams.Repos.Request.ListQuery(perPage: perPage, page: page))
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func delete() async throws(GitHub.Failure) { try await self.contract.teams.repos.delete(teamId: self.teamId, owner: self.owner, repo: self.repo) }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func getReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHub.TeamRepository?> {
+        try await self.contract.teams.repos.get(teamId: self.teamId, owner: self.owner, repo: self.repo)
     }
 }

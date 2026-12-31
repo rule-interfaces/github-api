@@ -26,6 +26,7 @@ extension GitHub {
         public var user: GitHub.NullableSimpleUser?
         public var reactions: GitHub.ReactionRollup?
 
+        @inline(never)
         public init(
             htmlUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

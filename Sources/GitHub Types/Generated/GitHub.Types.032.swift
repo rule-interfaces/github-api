@@ -9,6 +9,7 @@ extension GitHub {
         public var preferences: GitHub.CheckSuitePreference.Preferences
         public var repository: GitHub.MinimalRepository
 
+        @inline(never)
         public init(preferences: GitHub.CheckSuitePreference.Preferences, repository: GitHub.MinimalRepository) {
             self.preferences = preferences
             self.repository = repository

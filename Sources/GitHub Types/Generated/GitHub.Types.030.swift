@@ -20,6 +20,7 @@ extension GitHub {
         public var pattern: Swift.String?
         public var requiredApprovingReviewCount: Int64?
 
+        @inline(never)
         public init(
             name: Swift.String,
             commit: GitHub.Commit,

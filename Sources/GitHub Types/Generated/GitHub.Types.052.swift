@@ -64,6 +64,7 @@ extension GitHub {
         public var rebaseable: Bool?
         public var mergedBy: GitHub.NullableSimpleUser?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             id: Int64,
@@ -307,7 +308,7 @@ extension GitHub.PullRequest {
 }
 
 extension GitHub.PullRequest {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Labels: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String
@@ -349,6 +350,7 @@ extension GitHub.PullRequest {
         public var sha: Swift.String
         public var user: GitHub.SimpleUser
 
+        @inline(never)
         public init(label: Swift.String, ref: Swift.String, repo: GitHub.Repository, sha: Swift.String, user: GitHub.SimpleUser) {
             self.label = label
             self.ref = ref
@@ -368,6 +370,7 @@ extension GitHub.PullRequest {
         public var sha: Swift.String
         public var user: GitHub.SimpleUser
 
+        @inline(never)
         public init(label: Swift.String, ref: Swift.String, repo: GitHub.Repository, sha: Swift.String, user: GitHub.SimpleUser) {
             self.label = label
             self.ref = ref

@@ -4,24 +4,17 @@ public import GitHub_API_Contracts_9
 public import GitHub_Types
 
 extension GitHub.Path.Search {
-    public struct Labels: Sendable {
+    public struct Topics: Sendable {
         package let contract: GitHubContracts.API
     }
 }
 
 extension GitHub.Path.Search {
-    public var labels: GitHub.Path.Search.Labels { .init(contract: contract) }
+    public var topics: GitHub.Path.Search.Topics { .init(contract: contract) }
 }
 
-extension GitHub.Path.Search.Labels {
-    public func list(
-        repositoryId: Int64,
-        q: Swift.String,
-        sort: GitHubContracts9.Search.Labels.Request.ListQuery.Sort? = nil,
-        order: GitHubContracts9.Search.Labels.Request.ListQuery.Order? = nil,
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> GitHubContracts9.Search.Labels.Reply.List {
-        try await self.contract.search.labels.list(GitHubContracts9.Search.Labels.Request.ListQuery(repositoryId: repositoryId, q: q, sort: sort, order: order, perPage: perPage, page: page))
+extension GitHub.Path.Search.Topics {
+    public func list(q: Swift.String, perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts9.Search.Topics.Reply.List {
+        try await self.contract.search.topics.list(GitHubContracts9.Search.Topics.Request.ListQuery(q: q, perPage: perPage, page: page))
     }
 }

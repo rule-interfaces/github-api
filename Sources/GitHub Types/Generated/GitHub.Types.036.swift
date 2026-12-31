@@ -15,6 +15,7 @@ extension GitHub {
         public var sourceLocationPrefix: Swift.String?
         public var artifactUrl: Swift.String?
 
+        @inline(never)
         public init(
             repository: GitHub.SimpleRepository,
             analysisStatus: GitHub.CodeScanningVariantAnalysisRepoTask.AnalysisStatus,

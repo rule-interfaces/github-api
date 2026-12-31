@@ -14,6 +14,7 @@ extension GitHub {
         public var review: GitHub.PullRequestReviewEvent.Review
         public var pullRequest: GitHub.PullRequestMinimal
 
+        @inline(never)
         public init(action: Swift.String, review: GitHub.PullRequestReviewEvent.Review, pullRequest: GitHub.PullRequestMinimal) {
             self.action = action
             self.review = review

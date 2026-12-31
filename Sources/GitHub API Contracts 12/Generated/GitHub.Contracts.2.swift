@@ -355,10 +355,15 @@ extension GitHubContracts12.Repos.Request {
     public struct Transfer: Hashable, Sendable, JSON.Coded {
         public var newOwner: Swift.String
         public var newName: Swift.String?
-        public var customProperties: [Swift.String: GitHubContracts12.Repos.Request.Transfer.CustomProperties]?
+        public var customProperties: [Swift.String: GitHubContracts12.Repos.Request.Transfer.CustomProperties?]?
         public var teamIds: [Int64]?
 
-        public init(newOwner: Swift.String, newName: Swift.String? = nil, customProperties: [Swift.String: GitHubContracts12.Repos.Request.Transfer.CustomProperties]? = nil, teamIds: [Int64]? = nil) {
+        public init(
+            newOwner: Swift.String,
+            newName: Swift.String? = nil,
+            customProperties: [Swift.String: GitHubContracts12.Repos.Request.Transfer.CustomProperties?]? = nil,
+            teamIds: [Int64]? = nil
+        ) {
             self.newOwner = newOwner
             self.newName = newName
             self.customProperties = customProperties
@@ -393,7 +398,7 @@ extension GitHubContracts12.Repos {
 }
 
 extension GitHubContracts12.Repos.Reply {
-    public struct GenerateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GenerateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

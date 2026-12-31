@@ -12,6 +12,7 @@ extension GitHub {
         public var starredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var repo: GitHub.Repository
 
+        @inline(never)
         public init(starredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, repo: GitHub.Repository) {
             self.starredAt = starredAt
             self.repo = repo

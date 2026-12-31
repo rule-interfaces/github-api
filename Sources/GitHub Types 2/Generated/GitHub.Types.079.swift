@@ -35,7 +35,7 @@ extension GitHub {
 }
 
 extension GitHub.CommunityProfile {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Files: Hashable, Sendable, JSON.Coded {
         public var codeOfConduct: GitHub.NullableCodeOfConductSimple?
         public var codeOfConductFile: GitHub.NullableCommunityHealthFile?

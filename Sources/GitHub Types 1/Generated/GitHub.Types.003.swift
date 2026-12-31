@@ -61,7 +61,7 @@ extension GitHub {
 }
 
 extension GitHub.HookDelivery {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Request: Hashable, Sendable, JSON.Coded {
         public var headers: JSON?
         public var payload: JSON?
@@ -74,7 +74,7 @@ extension GitHub.HookDelivery {
 }
 
 extension GitHub.HookDelivery {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Response: Hashable, Sendable, JSON.Coded {
         public var headers: JSON?
         public var payload: Swift.String?

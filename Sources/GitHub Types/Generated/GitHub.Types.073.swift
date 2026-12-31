@@ -13,6 +13,7 @@ extension GitHub {
         public var stateReason: Swift.String?
         public var issueType: GitHub.NullableIssueReference.IssueType?
 
+        @inline(never)
         public init(
             number: Int64,
             title: Swift.String,

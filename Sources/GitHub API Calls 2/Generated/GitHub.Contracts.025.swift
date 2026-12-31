@@ -8,7 +8,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Orgs.Item.Project {
-    public struct Fields: Sendable {
+    public struct Items: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
         package let projectNumber: Int64
@@ -16,31 +16,49 @@ extension GitHub.Path.Orgs.Item.Project {
 }
 
 extension GitHub.Path.Orgs.Item.Project {
-    public var fields: GitHub.Path.Orgs.Item.Project.Fields { .init(contract: contract, org: org, projectNumber: projectNumber) }
+    public var items: GitHub.Path.Orgs.Item.Project.Items { .init(contract: contract, org: org, projectNumber: projectNumber) }
 }
 
-extension GitHub.Path.Orgs.Item.Project.Fields {
-    public func list(perPage: Int64? = nil, before: Swift.String? = nil, after: Swift.String? = nil) async throws(GitHub.Failure) -> [GitHub.ProjectsV2Field] {
-        try await self.contract.orgs.projectsV2.fields.list(
+extension GitHub.Path.Orgs.Item.Project.Items {
+    public func list(
+        q: Swift.String? = nil,
+        fields: GitHubContracts3.Orgs.ProjectsV2.Items.Request.ListQuery.FieldsValue? = nil,
+        before: Swift.String? = nil,
+        after: Swift.String? = nil,
+        perPage: Int64? = nil
+    ) async throws(GitHub.Failure) -> [GitHub.ProjectsV2ItemWithContent] {
+        try await self.contract.orgs.projectsV2.items.list(
             org: self.org,
             projectNumber: self.projectNumber,
-            GitHubContracts3.Orgs.ProjectsV2.Fields.Request.ListQuery(perPage: perPage, before: before, after: after)
+            GitHubContracts3.Orgs.ProjectsV2.Items.Request.ListQuery(q: q, fields: fields, before: before, after: after, perPage: perPage)
         ).body
     }
 
-    public func create(_ request: GitHubContracts3.Orgs.ProjectsV2.Fields.Request.CreateBody) async throws(GitHub.Failure) -> GitHub.ProjectsV2Field {
-        try await self.contract.orgs.projectsV2.fields.create(org: self.org, projectNumber: self.projectNumber, request)
+    public func create(
+        type: GitHubContracts3.Orgs.ProjectsV2.Items.Request.Create.TypeValue,
+        id: Int64? = nil,
+        owner: Swift.String? = nil,
+        repo: Swift.String? = nil,
+        number: Int64? = nil
+    ) async throws(GitHub.Failure) -> GitHub.ProjectsV2ItemSimple {
+        try await self.contract.orgs.projectsV2.items.create(
+            org: self.org,
+            projectNumber: self.projectNumber,
+            GitHubContracts3.Orgs.ProjectsV2.Items.Request.Create(type: type, id: id, owner: owner, repo: repo, number: number)
+        )
     }
 
     public func listReply(
-        perPage: Int64? = nil,
+        q: Swift.String? = nil,
+        fields: GitHubContracts3.Orgs.ProjectsV2.Items.Request.ListQuery.FieldsValue? = nil,
         before: Swift.String? = nil,
-        after: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.ProjectsV2.Fields.Reply.ListHeaders, [GitHub.ProjectsV2Field]> {
-        try await self.contract.orgs.projectsV2.fields.list(
+        after: Swift.String? = nil,
+        perPage: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.ProjectsV2.Items.Reply.ListHeaders, [GitHub.ProjectsV2ItemWithContent]> {
+        try await self.contract.orgs.projectsV2.items.list(
             org: self.org,
             projectNumber: self.projectNumber,
-            GitHubContracts3.Orgs.ProjectsV2.Fields.Request.ListQuery(perPage: perPage, before: before, after: after)
+            GitHubContracts3.Orgs.ProjectsV2.Items.Request.ListQuery(q: q, fields: fields, before: before, after: after, perPage: perPage)
         )
     }
 }

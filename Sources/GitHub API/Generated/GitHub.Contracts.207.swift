@@ -2,27 +2,28 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Contracts_10
 public import GitHub_Types
-public import GitHub_Types_1
-public import HTTP
-public import HTTP_Router_Reply
 
 extension GitHub.Path.Users.Item {
-    public struct Keys: Sendable {
+    public struct Packages: Sendable {
         package let contract: GitHubContracts.API
         package let username: Swift.String
     }
 }
 
 extension GitHub.Path.Users.Item {
-    public var keys: GitHub.Path.Users.Item.Keys { .init(contract: contract, username: username) }
+    public var packages: GitHub.Path.Users.Item.Packages { .init(contract: contract, username: username) }
 }
 
-extension GitHub.Path.Users.Item.Keys {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.KeySimple] {
-        try await self.contract.users.keys.list(username: self.username, GitHubContracts10.Users.Keys.Request.ListQuery(perPage: perPage, page: page)).body
-    }
-
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts10.Users.Keys.Reply.ListHeaders, [GitHub.KeySimple]> {
-        try await self.contract.users.keys.list(username: self.username, GitHubContracts10.Users.Keys.Request.ListQuery(perPage: perPage, page: page))
+extension GitHub.Path.Users.Item.Packages {
+    public func list(
+        packageType: GitHubContracts10.Users.Packages.Request.ListQuery.PackageType,
+        visibility: GitHubContracts10.Users.Packages.Request.ListQuery.Visibility? = nil,
+        page: Int64? = nil,
+        perPage: Int64? = nil
+    ) async throws(GitHub.Failure) -> [GitHub.Package] {
+        try await self.contract.users.packages.list(
+            username: self.username,
+            GitHubContracts10.Users.Packages.Request.ListQuery(packageType: packageType, visibility: visibility, page: page, perPage: perPage)
+        )
     }
 }

@@ -2,45 +2,34 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Contracts_10
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_1
 
-extension GitHub.Path.Users.Item {
-    public struct SubjectDigest: Sendable {
+extension GitHub.Path.Users.Item.Space {
+    public struct Collaborators: Sendable {
         package let contract: GitHubContracts.API
         package let username: Swift.String
-        package let subjectDigest: Swift.String
+        package let spaceNumber: Int64
     }
 }
 
-extension GitHub.Path.Users.Item {
-    public func subjectDigest(_ subjectDigest: Swift.String) -> GitHub.Path.Users.Item.SubjectDigest { .init(contract: contract, username: username, subjectDigest: subjectDigest) }
+extension GitHub.Path.Users.Item.Space {
+    public var collaborators: GitHub.Path.Users.Item.Space.Collaborators { .init(contract: contract, username: username, spaceNumber: spaceNumber) }
 }
 
-extension GitHub.Path.Users.Item.SubjectDigest {
-    public func get(
-        perPage: Int64? = nil,
-        before: Swift.String? = nil,
-        after: Swift.String? = nil,
-        predicateType: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> GitHubContracts10.Users.Attestations.Reply.GetReply {
-        try await self.contract.users.attestations.get(
-            username: self.username,
-            subjectDigest: self.subjectDigest,
-            GitHubContracts10.Users.Attestations.Request.GetQuery(perPage: perPage, before: before, after: after, predicateType: predicateType)
-        ).body
+extension GitHub.Path.Users.Item.Space.Collaborators {
+    public func get() async throws(GitHub.Failure) -> GitHubContracts10.Users.CopilotSpaces.Collaborators.Reply.Get {
+        try await self.contract.users.copilotSpaces.collaborators.get(username: self.username, spaceNumber: self.spaceNumber)
     }
 
-    public func getReply(
-        perPage: Int64? = nil,
-        before: Swift.String? = nil,
-        after: Swift.String? = nil,
-        predicateType: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, GitHubContracts10.Users.Attestations.Reply.GetReply> {
-        try await self.contract.users.attestations.get(
+    public func create(
+        actorType: GitHubContracts10.Users.CopilotSpaces.Collaborators.Request.Create.ActorType,
+        actorIdentifier: Swift.String,
+        role: GitHubContracts10.Users.CopilotSpaces.Collaborators.Request.Create.Role
+    ) async throws(GitHub.Failure) -> GitHub.CopilotSpaceCollaborator {
+        try await self.contract.users.copilotSpaces.collaborators.create(
             username: self.username,
-            subjectDigest: self.subjectDigest,
-            GitHubContracts10.Users.Attestations.Request.GetQuery(perPage: perPage, before: before, after: after, predicateType: predicateType)
+            spaceNumber: self.spaceNumber,
+            GitHubContracts10.Users.CopilotSpaces.Collaborators.Request.Create(actorType: actorType, actorIdentifier: actorIdentifier, role: role)
         )
     }
 }

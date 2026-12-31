@@ -8,6 +8,7 @@ extension GitHub {
         public var domain: GitHub.PagesHealthCheck.Domain?
         public var altDomain: GitHub.PagesHealthCheck.AltDomain?
 
+        @inline(never)
         public init(domain: GitHub.PagesHealthCheck.Domain? = nil, altDomain: GitHub.PagesHealthCheck.AltDomain? = nil) {
             self.domain = domain
             self.altDomain = altDomain

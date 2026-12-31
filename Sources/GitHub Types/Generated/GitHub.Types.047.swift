@@ -42,6 +42,7 @@ extension GitHub {
         public var lockReason: Swift.String?
         public var performedViaGithubApp: GitHub.NullableIntegration?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

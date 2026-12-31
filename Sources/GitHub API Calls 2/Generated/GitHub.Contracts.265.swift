@@ -1,87 +1,52 @@
+public import Coder
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_7
 public import GitHub_Types
+public import GitHub_Types_2
 public import HTTP
 public import HTTP_Router_Reply
+public import IETF_RFC_3339
 
-extension GitHub.Path.Repos.Item {
-    public struct Pulls: Sendable {
+extension GitHub.Path.Repos.Item.Pulls {
+    public struct Comments: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
     }
 }
 
-extension GitHub.Path.Repos.Item {
-    public var pulls: GitHub.Path.Repos.Item.Pulls { .init(contract: contract, owner: owner, repo: repo) }
+extension GitHub.Path.Repos.Item.Pulls {
+    public var comments: GitHub.Path.Repos.Item.Pulls.Comments { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Pulls {
+extension GitHub.Path.Repos.Item.Pulls.Comments {
     public func list(
-        state: GitHubContracts7.Repos.Pulls.Request.ListQuery.State? = nil,
-        head: Swift.String? = nil,
-        base: Swift.String? = nil,
-        sort: GitHubContracts7.Repos.Pulls.Request.ListQuery.Sort? = nil,
-        direction: GitHubContracts7.Repos.Pulls.Request.ListQuery.Direction? = nil,
+        sort: GitHubContracts7.Repos.Pulls.Comments.Request.ListOwnerRepoQuery.Sort? = nil,
+        direction: GitHubContracts7.Repos.Pulls.Comments.Request.ListOwnerRepoQuery.Direction? = nil,
+        since: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         perPage: Int64? = nil,
         page: Int64? = nil
-    ) async throws(GitHub.Failure) -> [GitHub.PullRequestSimple] {
-        try await self.contract.repos.pulls.list(
+    ) async throws(GitHub.Failure) -> [GitHub.PullRequestReviewComment] {
+        try await self.contract.repos.pulls.comments.list(
             owner: self.owner,
             repo: self.repo,
-            GitHubContracts7.Repos.Pulls.Request.ListQuery(state: state, head: head, base: base, sort: sort, direction: direction, perPage: perPage, page: page)
-        ).body
-    }
-
-    public func create(
-        head: Swift.String,
-        base: Swift.String,
-        title: Swift.String? = nil,
-        headRepo: Swift.String? = nil,
-        body: Swift.String? = nil,
-        maintainerCanModify: Bool? = nil,
-        draft: Bool? = nil,
-        issue: Int64? = nil
-    ) async throws(GitHub.Failure) -> GitHub.PullRequest {
-        try await self.contract.repos.pulls.create(
-            owner: self.owner,
-            repo: self.repo,
-            GitHubContracts7.Repos.Pulls.Request.Create(head: head, base: base, title: title, headRepo: headRepo, body: body, maintainerCanModify: maintainerCanModify, draft: draft, issue: issue)
+            GitHubContracts7.Repos.Pulls.Comments.Request.ListOwnerRepoQuery(sort: sort, direction: direction, since: since, perPage: perPage, page: page)
         ).body
     }
 
     public func listReply(
-        state: GitHubContracts7.Repos.Pulls.Request.ListQuery.State? = nil,
-        head: Swift.String? = nil,
-        base: Swift.String? = nil,
-        sort: GitHubContracts7.Repos.Pulls.Request.ListQuery.Sort? = nil,
-        direction: GitHubContracts7.Repos.Pulls.Request.ListQuery.Direction? = nil,
+        sort: GitHubContracts7.Repos.Pulls.Comments.Request.ListOwnerRepoQuery.Sort? = nil,
+        direction: GitHubContracts7.Repos.Pulls.Comments.Request.ListOwnerRepoQuery.Direction? = nil,
+        since: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         perPage: Int64? = nil,
         page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.Reply.ListHeaders, [GitHub.PullRequestSimple]> {
-        try await self.contract.repos.pulls.list(
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.Comments.Reply.ListOwnerRepoQueryHeaders, [GitHub.PullRequestReviewComment]> {
+        try await self.contract.repos.pulls.comments.list(
             owner: self.owner,
             repo: self.repo,
-            GitHubContracts7.Repos.Pulls.Request.ListQuery(state: state, head: head, base: base, sort: sort, direction: direction, perPage: perPage, page: page)
-        )
-    }
-
-    public func createReply(
-        head: Swift.String,
-        base: Swift.String,
-        title: Swift.String? = nil,
-        headRepo: Swift.String? = nil,
-        body: Swift.String? = nil,
-        maintainerCanModify: Bool? = nil,
-        draft: Bool? = nil,
-        issue: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.Reply.CreateHeaders, GitHub.PullRequest> {
-        try await self.contract.repos.pulls.create(
-            owner: self.owner,
-            repo: self.repo,
-            GitHubContracts7.Repos.Pulls.Request.Create(head: head, base: base, title: title, headRepo: headRepo, body: body, maintainerCanModify: maintainerCanModify, draft: draft, issue: issue)
+            GitHubContracts7.Repos.Pulls.Comments.Request.ListOwnerRepoQuery(sort: sort, direction: direction, since: since, perPage: perPage, page: page)
         )
     }
 }

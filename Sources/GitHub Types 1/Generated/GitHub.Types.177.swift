@@ -16,7 +16,7 @@ extension GitHub {
 }
 
 extension GitHub.CvssSeverities {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CvssV3: Hashable, Sendable, JSON.Coded {
         public var vectorString: Swift.String?
         public var score: Double?
@@ -29,7 +29,7 @@ extension GitHub.CvssSeverities {
 }
 
 extension GitHub.CvssSeverities {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CvssV4: Hashable, Sendable, JSON.Coded {
         public var vectorString: Swift.String?
         public var score: Double?

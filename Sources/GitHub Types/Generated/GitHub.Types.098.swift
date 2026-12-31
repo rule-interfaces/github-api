@@ -31,6 +31,7 @@ extension GitHub {
         public var pin: GitHub.NullablePinnedIssueComment?
         public var minimized: GitHub.NullableIssueCommentMinimized?
 
+        @inline(never)
         public init(
             event: Swift.String,
             actor: GitHub.SimpleUser,

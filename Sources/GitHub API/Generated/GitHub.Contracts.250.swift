@@ -1,19 +1,21 @@
 public import GitHub
 public import GitHub_API_Calls_1
-public import GitHub_API_Contracts_8
+import GitHub_API_Contracts_9
 public import GitHub_Types
 
-extension GitHub.Path {
-    public struct Code: Sendable {
+extension GitHub.Path.Client {
+    public struct Grant: Sendable {
         package let contract: GitHubContracts.API
-        package let code: Swift.String
+        package let clientId: Swift.String
     }
 }
 
-extension GitHub.Path {
-    public func code(_ code: Swift.String) -> GitHub.Path.Code { .init(contract: contract, code: code) }
+extension GitHub.Path.Client {
+    public var grant: GitHub.Path.Client.Grant { .init(contract: contract, clientId: clientId) }
 }
 
-extension GitHub.Path.Code {
-    public func conversions() async throws(GitHub.Failure) -> GitHubContracts8.AppManifests.Reply.Conversions { try await self.contract.appManifests.conversions(code: self.code) }
+extension GitHub.Path.Client.Grant {
+    public func delete(accessToken: Swift.String) async throws(GitHub.Failure) {
+        try await self.contract.applications.grant.delete(clientId: self.clientId, GitHubContracts9.Applications.Grant.Request.Delete(accessToken: accessToken))
+    }
 }

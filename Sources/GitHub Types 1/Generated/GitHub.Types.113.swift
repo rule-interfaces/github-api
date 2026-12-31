@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct FileCommit: Hashable, Sendable, JSON.Coded {
         public var commit: GitHub.FileCommit.Commit
         public var content: GitHub.FileCommit.Content?

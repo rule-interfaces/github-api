@@ -20,6 +20,7 @@ extension GitHub {
         public var prevIssueType: GitHub.IssueTypeWebhook?
         public var intent: GitHub.NullableIssueEventIntent?
 
+        @inline(never)
         public init(
             id: Int64,
             nodeId: Swift.String,

@@ -1,29 +1,26 @@
 public import GitHub
-public import GitHub_API_Contracts_1
+import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
 public import GitHub_Types
+public import HTTP
+public import HTTP_Router_Reply
 
 extension GitHub.Path.Orgs.Item.Attestations {
-    public struct Repositories: Sendable {
+    public struct SubjectDigest: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
+        package let subjectDigest: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.Attestations {
-    public var repositories: GitHub.Path.Orgs.Item.Attestations.Repositories { .init(contract: contract, org: org) }
+    public func subjectDigest(_ subjectDigest: Swift.String) -> GitHub.Path.Orgs.Item.Attestations.SubjectDigest { .init(contract: contract, org: org, subjectDigest: subjectDigest) }
 }
 
-extension GitHub.Path.Orgs.Item.Attestations.Repositories {
-    public func list(
-        perPage: Int64? = nil,
-        before: Swift.String? = nil,
-        after: Swift.String? = nil,
-        predicateType: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> [GitHubContracts1.Orgs.Attestations.Repositories.Reply.List] {
-        try await self.contract.orgs.attestations.repositories.list(
-            org: self.org,
-            GitHubContracts1.Orgs.Attestations.Repositories.Request.ListQuery(perPage: perPage, before: before, after: after, predicateType: predicateType)
-        )
+extension GitHub.Path.Orgs.Item.Attestations.SubjectDigest {
+    public func delete() async throws(GitHub.Failure) { _ = try await self.contract.orgs.attestations.digest.delete(org: self.org, subjectDigest: self.subjectDigest) }
+
+    public func deleteReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, HTTP.Reply.Nothing> {
+        try await self.contract.orgs.attestations.digest.delete(org: self.org, subjectDigest: self.subjectDigest)
     }
 }

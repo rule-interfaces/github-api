@@ -46,6 +46,7 @@ extension GitHub {
         public var bodyHtml: Swift.String?
         public var bodyText: Swift.String?
 
+        @inline(never)
         public init(
             url: Swift.String,
             id: Int64,

@@ -4,42 +4,22 @@ import GitHub_API_Contracts_12
 import GitHub_API_Contracts_5
 public import GitHub_Types
 public import GitHub_Types_1
-public import HTTP
-public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Dependabot {
-    public struct Secret: Sendable {
+    public struct UpdateJob: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let secretName: Swift.String
+        package let updateJobId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item.Dependabot {
-    public func secret(_ secretName: Swift.String) -> GitHub.Path.Repos.Item.Dependabot.Secret { .init(contract: contract, owner: owner, repo: repo, secretName: secretName) }
+    public func updateJob(_ updateJobId: Int64) -> GitHub.Path.Repos.Item.Dependabot.UpdateJob { .init(contract: contract, owner: owner, repo: repo, updateJobId: updateJobId) }
 }
 
-extension GitHub.Path.Repos.Item.Dependabot.Secret {
-    public func get() async throws(GitHub.Failure) -> GitHub.DependabotSecret { try await self.contract.repos.dependabot.secrets.get(owner: self.owner, repo: self.repo, secretName: self.secretName) }
-
-    public func replace(encryptedValue: Swift.String? = nil, keyId: Swift.String? = nil) async throws(GitHub.Failure) {
-        _ = try await self.contract.repos.dependabot.secrets.replace(
-            owner: self.owner,
-            repo: self.repo,
-            secretName: self.secretName,
-            GitHubContracts5.Repos.Dependabot.Secrets.Request.Replace(encryptedValue: encryptedValue, keyId: keyId)
-        )
-    }
-
-    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.dependabot.secrets.delete(owner: self.owner, repo: self.repo, secretName: self.secretName) }
-
-    public func replaceReply(encryptedValue: Swift.String? = nil, keyId: Swift.String? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, HTTP.Reply.Nothing> {
-        try await self.contract.repos.dependabot.secrets.replace(
-            owner: self.owner,
-            repo: self.repo,
-            secretName: self.secretName,
-            GitHubContracts5.Repos.Dependabot.Secrets.Request.Replace(encryptedValue: encryptedValue, keyId: keyId)
-        )
+extension GitHub.Path.Repos.Item.Dependabot.UpdateJob {
+    public func get() async throws(GitHub.Failure) -> GitHub.DependabotUpdateJob {
+        try await self.contract.repos.dependabot.updates.get(owner: self.owner, repo: self.repo, updateJobId: self.updateJobId)
     }
 }

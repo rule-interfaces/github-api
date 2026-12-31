@@ -130,7 +130,7 @@ extension GitHubContracts6.Repos.Issues.Events {
 }
 
 extension GitHubContracts6.Repos.Issues.Events.Reply {
-    public struct ListOwnerRepoQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListOwnerRepoQueryHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -140,7 +140,7 @@ extension GitHubContracts6.Repos.Issues.Events.Reply {
 }
 
 extension GitHubContracts6.Repos.Issues.Events.Reply {
-    public struct ListOwnerRepoIssueNumberHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListOwnerRepoIssueNumberHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

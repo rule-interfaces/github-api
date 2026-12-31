@@ -28,6 +28,7 @@ extension GitHub {
         public var bodyHtml: Swift.String?
         public var bodyText: Swift.String?
 
+        @inline(never)
         public init(
             event: Swift.String,
             id: Int64,

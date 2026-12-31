@@ -10,6 +10,7 @@ extension GitHub {
         public var issue: GitHub.Indirect<GitHub.Issue>
         public var comment: GitHub.IssueComment
 
+        @inline(never)
         public init(action: Swift.String, issue: GitHub.Indirect<GitHub.Issue>, comment: GitHub.IssueComment) {
             self.action = action
             self.issue = issue

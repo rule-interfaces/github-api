@@ -7,7 +7,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Activity: Hashable, Sendable, JSON.Coded {
         public var id: Int64
         public var nodeId: Swift.String

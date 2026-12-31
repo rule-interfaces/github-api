@@ -115,7 +115,7 @@ extension GitHubContracts6.Repos.Invitations {
 }
 
 extension GitHubContracts6.Repos.Invitations.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {

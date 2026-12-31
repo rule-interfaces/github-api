@@ -7,7 +7,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Actions.Run.Attempt {
-    public struct Jobs: Sendable {
+    public struct Logs: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -17,30 +17,15 @@ extension GitHub.Path.Repos.Item.Actions.Run.Attempt {
 }
 
 extension GitHub.Path.Repos.Item.Actions.Run.Attempt {
-    public var jobs: GitHub.Path.Repos.Item.Actions.Run.Attempt.Jobs { .init(contract: contract, owner: owner, repo: repo, runId: runId, attemptNumber: attemptNumber) }
+    public var logs: GitHub.Path.Repos.Item.Actions.Run.Attempt.Logs { .init(contract: contract, owner: owner, repo: repo, runId: runId, attemptNumber: attemptNumber) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Run.Attempt.Jobs {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts4.Repos.Actions.Runs.Attempts.Jobs.Reply.List {
-        try await self.contract.repos.actions.runs.attempts.jobs.list(
-            owner: self.owner,
-            repo: self.repo,
-            runId: self.runId,
-            attemptNumber: self.attemptNumber,
-            GitHubContracts4.Repos.Actions.Runs.Attempts.Jobs.Request.ListQuery(perPage: perPage, page: page)
-        ).body
+extension GitHub.Path.Repos.Item.Actions.Run.Attempt.Logs {
+    public func get() async throws(GitHub.Failure) {
+        _ = try await self.contract.repos.actions.runs.attempts.logs.get(owner: self.owner, repo: self.repo, runId: self.runId, attemptNumber: self.attemptNumber)
     }
 
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.Runs.Attempts.Jobs.Reply.ListHeaders, GitHubContracts4.Repos.Actions.Runs.Attempts.Jobs.Reply.List> {
-        try await self.contract.repos.actions.runs.attempts.jobs.list(
-            owner: self.owner,
-            repo: self.repo,
-            runId: self.runId,
-            attemptNumber: self.attemptNumber,
-            GitHubContracts4.Repos.Actions.Runs.Attempts.Jobs.Request.ListQuery(perPage: perPage, page: page)
-        )
+    public func getReply() async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.Runs.Attempts.Logs.Reply.GetHeaders, HTTP.Reply.Nothing> {
+        try await self.contract.repos.actions.runs.attempts.logs.get(owner: self.owner, repo: self.repo, runId: self.runId, attemptNumber: self.attemptNumber)
     }
 }

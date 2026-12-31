@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct OrganizationCopilotCodeReviewRunner: Hashable, Sendable, JSON.Coded {
         public var runnerType: GitHub.OrganizationCopilotCodeReviewRunner.RunnerType
         public var runnerLabels: [Swift.String]

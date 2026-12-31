@@ -2,44 +2,23 @@ public import GitHub
 public import GitHub_API_Calls_1
 public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_6
+import GitHub_API_Contracts_6
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Issue {
-    public struct Timeline: Sendable {
+    public struct Assignee: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
         package let issueNumber: Int64
+        package let assignee: Swift.String
     }
 }
 
 extension GitHub.Path.Repos.Item.Issue {
-    public var timeline: GitHub.Path.Repos.Item.Issue.Timeline { .init(contract: contract, owner: owner, repo: repo, issueNumber: issueNumber) }
+    public func assignee(_ assignee: Swift.String) -> GitHub.Path.Repos.Item.Issue.Assignee { .init(contract: contract, owner: owner, repo: repo, issueNumber: issueNumber, assignee: assignee) }
 }
 
-extension GitHub.Path.Repos.Item.Issue.Timeline {
-    public func list(perPage: Int64? = nil, page: Int64? = nil, exclude: Swift.String? = nil) async throws(GitHub.Failure) -> [GitHub.TimelineIssueEvents] {
-        try await self.contract.repos.issues.timeline.list(
-            owner: self.owner,
-            repo: self.repo,
-            issueNumber: self.issueNumber,
-            GitHubContracts6.Repos.Issues.Timeline.Request.ListQuery(perPage: perPage, page: page, exclude: exclude)
-        ).body
-    }
-
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil,
-        exclude: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Issues.Timeline.Reply.ListHeaders, [GitHub.TimelineIssueEvents]> {
-        try await self.contract.repos.issues.timeline.list(
-            owner: self.owner,
-            repo: self.repo,
-            issueNumber: self.issueNumber,
-            GitHubContracts6.Repos.Issues.Timeline.Request.ListQuery(perPage: perPage, page: page, exclude: exclude)
-        )
-    }
+extension GitHub.Path.Repos.Item.Issue.Assignee {
+    public func get() async throws(GitHub.Failure) { try await self.contract.repos.issues.assignees.get(owner: self.owner, repo: self.repo, issueNumber: self.issueNumber, assignee: self.assignee) }
 }

@@ -2,29 +2,24 @@ public import GitHub
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_2
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
 
 extension GitHub.Path.Orgs.Item.Copilot.Billing {
-    public struct Seats: Sendable {
+    public struct SelectedTeams: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.Copilot.Billing {
-    public var seats: GitHub.Path.Orgs.Item.Copilot.Billing.Seats { .init(contract: contract, org: org) }
+    public var selectedTeams: GitHub.Path.Orgs.Item.Copilot.Billing.SelectedTeams { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Copilot.Billing.Seats {
-    public func get(page: Int64? = nil, perPage: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts2.Orgs.Copilot.Billing.Seats.Reply.Get {
-        try await self.contract.orgs.copilot.billing.seats.get(org: self.org, GitHubContracts2.Orgs.Copilot.Billing.Seats.Request.GetQuery(page: page, perPage: perPage)).body
+extension GitHub.Path.Orgs.Item.Copilot.Billing.SelectedTeams {
+    public func create(selectedTeams: [Swift.String]) async throws(GitHub.Failure) -> GitHubContracts2.Orgs.Copilot.Billing.SelectedTeams.Reply.Create {
+        try await self.contract.orgs.copilot.billing.selectedTeams.create(org: self.org, GitHubContracts2.Orgs.Copilot.Billing.SelectedTeams.Request.Create(selectedTeams: selectedTeams))
     }
 
-    public func getReply(
-        page: Int64? = nil,
-        perPage: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts2.Orgs.Copilot.Billing.Seats.Reply.GetHeaders, GitHubContracts2.Orgs.Copilot.Billing.Seats.Reply.Get> {
-        try await self.contract.orgs.copilot.billing.seats.get(org: self.org, GitHubContracts2.Orgs.Copilot.Billing.Seats.Request.GetQuery(page: page, perPage: perPage))
+    public func delete(selectedTeams: [Swift.String]) async throws(GitHub.Failure) -> GitHubContracts2.Orgs.Copilot.Billing.SelectedTeams.Reply.Delete {
+        try await self.contract.orgs.copilot.billing.selectedTeams.delete(org: self.org, GitHubContracts2.Orgs.Copilot.Billing.SelectedTeams.Request.Delete(selectedTeams: selectedTeams))
     }
 }

@@ -33,6 +33,7 @@ extension GitHub {
         public var forks: [JSON]?
         public var history: [JSON]?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             forksUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

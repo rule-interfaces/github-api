@@ -8,7 +8,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Repos.Item.Actions {
-    public struct Caches: Sendable {
+    public struct ConcurrencyGroups: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -16,41 +16,26 @@ extension GitHub.Path.Repos.Item.Actions {
 }
 
 extension GitHub.Path.Repos.Item.Actions {
-    public var caches: GitHub.Path.Repos.Item.Actions.Caches { .init(contract: contract, owner: owner, repo: repo) }
+    public var concurrencyGroups: GitHub.Path.Repos.Item.Actions.ConcurrencyGroups { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Caches {
-    public func list(
-        perPage: Int64? = nil,
-        page: Int64? = nil,
-        ref: Swift.String? = nil,
-        key: Swift.String? = nil,
-        sort: GitHubContracts4.Repos.Actions.Caches.Request.ListQuery.Sort? = nil,
-        direction: GitHubContracts4.Repos.Actions.Caches.Request.ListQuery.Direction? = nil
-    ) async throws(GitHub.Failure) -> GitHub.ActionsCacheList {
-        try await self.contract.repos.actions.caches.list(
+extension GitHub.Path.Repos.Item.Actions.ConcurrencyGroups {
+    public func list(perPage: Int64? = nil, after: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.ConcurrencyGroupList {
+        try await self.contract.repos.actions.concurrencyGroups.list(
             owner: self.owner,
             repo: self.repo,
-            GitHubContracts4.Repos.Actions.Caches.Request.ListQuery(perPage: perPage, page: page, ref: ref, key: key, sort: sort, direction: direction)
+            GitHubContracts4.Repos.Actions.ConcurrencyGroups.Request.ListOwnerRepoQuery(perPage: perPage, after: after)
         ).body
-    }
-
-    public func delete(key: Swift.String, ref: Swift.String? = nil) async throws(GitHub.Failure) -> GitHub.ActionsCacheList {
-        try await self.contract.repos.actions.caches.delete(owner: self.owner, repo: self.repo, GitHubContracts4.Repos.Actions.Caches.Request.DeleteOwnerRepoQuery(key: key, ref: ref))
     }
 
     public func listReply(
         perPage: Int64? = nil,
-        page: Int64? = nil,
-        ref: Swift.String? = nil,
-        key: Swift.String? = nil,
-        sort: GitHubContracts4.Repos.Actions.Caches.Request.ListQuery.Sort? = nil,
-        direction: GitHubContracts4.Repos.Actions.Caches.Request.ListQuery.Direction? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.Caches.Reply.ListHeaders, GitHub.ActionsCacheList> {
-        try await self.contract.repos.actions.caches.list(
+        after: Swift.String? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.ConcurrencyGroups.Reply.ListOwnerRepoQueryHeaders, GitHub.ConcurrencyGroupList> {
+        try await self.contract.repos.actions.concurrencyGroups.list(
             owner: self.owner,
             repo: self.repo,
-            GitHubContracts4.Repos.Actions.Caches.Request.ListQuery(perPage: perPage, page: page, ref: ref, key: key, sort: sort, direction: direction)
+            GitHubContracts4.Repos.Actions.ConcurrencyGroups.Request.ListOwnerRepoQuery(perPage: perPage, after: after)
         )
     }
 }

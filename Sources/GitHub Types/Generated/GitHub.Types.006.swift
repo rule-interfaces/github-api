@@ -23,7 +23,7 @@ extension GitHub {
         public var gitPullUrl: Swift.String?
         public var gitPushUrl: Swift.String?
         public var htmlUrl: Swift.String?
-        public var files: [Swift.String: GitHub.GistSimple.Files]?
+        public var files: [Swift.String: GitHub.GistSimple.Files?]?
         public var `public`: Bool?
         public var createdAt: Swift.String?
         public var updatedAt: Swift.String?
@@ -35,6 +35,7 @@ extension GitHub {
         public var owner: GitHub.SimpleUser?
         public var truncated: Bool?
 
+        @inline(never)
         public init(
             forks: [GitHub.GistSimple.Forks]? = nil,
             history: [GitHub.GistHistory]? = nil,
@@ -47,7 +48,7 @@ extension GitHub {
             gitPullUrl: Swift.String? = nil,
             gitPushUrl: Swift.String? = nil,
             htmlUrl: Swift.String? = nil,
-            files: [Swift.String: GitHub.GistSimple.Files]? = nil,
+            files: [Swift.String: GitHub.GistSimple.Files?]? = nil,
             public: Bool? = nil,
             createdAt: Swift.String? = nil,
             updatedAt: Swift.String? = nil,
@@ -113,6 +114,7 @@ extension GitHub.GistSimple {
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             id: Swift.String? = nil,
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
@@ -154,6 +156,7 @@ extension GitHub.GistSimple {
         public var forks: [JSON]?
         public var history: [JSON]?
 
+        @inline(never)
         public init(
             url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             forksUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,

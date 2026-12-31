@@ -1,21 +1,27 @@
 public import GitHub
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_2
+import GitHub_API_Contracts_2
 public import GitHub_Types
 
-extension GitHub.Path.Orgs.Item.Codespaces {
-    public struct Access: Sendable {
+extension GitHub.Path.Orgs.Item.Codespaces.Access {
+    public struct SelectedUsers: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
-extension GitHub.Path.Orgs.Item.Codespaces {
-    public var access: GitHub.Path.Orgs.Item.Codespaces.Access { .init(contract: contract, org: org) }
+extension GitHub.Path.Orgs.Item.Codespaces.Access {
+    public var selectedUsers: GitHub.Path.Orgs.Item.Codespaces.Access.SelectedUsers { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Codespaces.Access {
-    public func replace(visibility: GitHubContracts2.Orgs.Codespaces.Access.Request.Replace.Visibility, selectedUsernames: [Swift.String]? = nil) async throws(GitHub.Failure) {
-        try await self.contract.orgs.codespaces.access.replace(org: self.org, GitHubContracts2.Orgs.Codespaces.Access.Request.Replace(visibility: visibility, selectedUsernames: selectedUsernames))
+extension GitHub.Path.Orgs.Item.Codespaces.Access.SelectedUsers {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func create(selectedUsernames: [Swift.String]) async throws(GitHub.Failure) {
+        try await self.contract.orgs.codespaces.access.selectedUsers.create(org: self.org, GitHubContracts2.Orgs.Codespaces.Access.SelectedUsers.Request.Create(selectedUsernames: selectedUsernames))
+    }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func delete(selectedUsernames: [Swift.String]) async throws(GitHub.Failure) {
+        try await self.contract.orgs.codespaces.access.selectedUsers.delete(org: self.org, GitHubContracts2.Orgs.Codespaces.Access.SelectedUsers.Request.Delete(selectedUsernames: selectedUsernames))
     }
 }

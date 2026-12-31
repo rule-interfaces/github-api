@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Thread: Hashable, Sendable, JSON.Coded {
         public var id: Swift.String
         public var repository: GitHub.MinimalRepository
@@ -16,6 +16,7 @@ extension GitHub {
         public var subscriptionUrl: Swift.String
         public var lastReadAt: Swift.String?
 
+        @inline(never)
         public init(
             id: Swift.String,
             repository: GitHub.MinimalRepository,

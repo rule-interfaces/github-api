@@ -1,13 +1,12 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_6
+import GitHub_API_Contracts_6
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item {
-    public struct Hooks: Sendable {
+    public struct ImmutableReleases: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -15,33 +14,13 @@ extension GitHub.Path.Repos.Item {
 }
 
 extension GitHub.Path.Repos.Item {
-    public var hooks: GitHub.Path.Repos.Item.Hooks { .init(contract: contract, owner: owner, repo: repo) }
+    public var immutableReleases: GitHub.Path.Repos.Item.ImmutableReleases { .init(contract: contract, owner: owner, repo: repo) }
 }
 
-extension GitHub.Path.Repos.Item.Hooks {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.Hook] {
-        try await self.contract.repos.hooks.list(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Hooks.Request.ListQuery(perPage: perPage, page: page)).body
-    }
+extension GitHub.Path.Repos.Item.ImmutableReleases {
+    public func get() async throws(GitHub.Failure) -> GitHub.CheckImmutableReleases { try await self.contract.repos.immutableReleases.get(owner: self.owner, repo: self.repo) }
 
-    public func create(
-        name: Swift.String? = nil,
-        config: GitHubContracts6.Repos.Hooks.Request.Create.Config? = nil,
-        events: [Swift.String]? = nil,
-        active: Bool? = nil
-    ) async throws(GitHub.Failure) -> GitHub.Hook {
-        try await self.contract.repos.hooks.create(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Hooks.Request.Create(name: name, config: config, events: events, active: active)).body
-    }
+    public func replace() async throws(GitHub.Failure) { try await self.contract.repos.immutableReleases.replace(owner: self.owner, repo: self.repo) }
 
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Hooks.Reply.ListHeaders, [GitHub.Hook]> {
-        try await self.contract.repos.hooks.list(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Hooks.Request.ListQuery(perPage: perPage, page: page))
-    }
-
-    public func createReply(
-        name: Swift.String? = nil,
-        config: GitHubContracts6.Repos.Hooks.Request.Create.Config? = nil,
-        events: [Swift.String]? = nil,
-        active: Bool? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts6.Repos.Hooks.Reply.CreateHeaders, GitHub.Hook> {
-        try await self.contract.repos.hooks.create(owner: self.owner, repo: self.repo, GitHubContracts6.Repos.Hooks.Request.Create(name: name, config: config, events: events, active: active))
-    }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.immutableReleases.delete(owner: self.owner, repo: self.repo) }
 }

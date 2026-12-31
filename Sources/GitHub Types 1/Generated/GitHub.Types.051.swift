@@ -45,7 +45,7 @@ extension GitHub.OrganizationCopilotCodeReviewSettings.DefaultReviewEffort {
 }
 
 extension GitHub.OrganizationCopilotCodeReviewSettings {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DefaultReviewEffort: Hashable, Sendable, JSON.Coded {
         public var effective: Swift.String
         public var githubDefault: Swift.String

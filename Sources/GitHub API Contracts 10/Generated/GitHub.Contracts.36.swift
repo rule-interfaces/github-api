@@ -194,7 +194,7 @@ extension GitHubContracts10.User.Repos {
 }
 
 extension GitHubContracts10.User.Repos.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: Swift.String?
 
         public init(link: Swift.String? = nil) {
@@ -204,7 +204,7 @@ extension GitHubContracts10.User.Repos.Reply {
 }
 
 extension GitHubContracts10.User.Repos.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: Swift.String?
 
         public init(location: Swift.String? = nil) {

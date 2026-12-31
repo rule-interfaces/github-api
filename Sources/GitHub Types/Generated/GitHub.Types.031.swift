@@ -30,6 +30,7 @@ extension GitHub {
         public var app: GitHub.NullableIntegration?
         public var deployment: GitHub.DeploymentSimple?
 
+        @inline(never)
         public init(
             id: Int64,
             headSha: Swift.String,
@@ -159,7 +160,7 @@ extension GitHub.CheckRun {
 }
 
 extension GitHub.CheckRun {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Output: Hashable, Sendable, JSON.Coded {
         public var annotationsCount: Int64
         public var annotationsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>

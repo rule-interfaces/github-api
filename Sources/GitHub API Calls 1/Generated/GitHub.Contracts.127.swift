@@ -1,29 +1,20 @@
 public import GitHub
-public import GitHub_API_Contracts_1
+import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
 public import GitHub_Types
+public import GitHub_Types_2
 
 extension GitHub.Path.Orgs.Item.Actions.Runners {
-    public struct GenerateJitconfig: Sendable {
+    public struct RegistrationToken: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.Actions.Runners {
-    public var generateJitconfig: GitHub.Path.Orgs.Item.Actions.Runners.GenerateJitconfig { .init(contract: contract, org: org) }
+    public var registrationToken: GitHub.Path.Orgs.Item.Actions.Runners.RegistrationToken { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.Runners.GenerateJitconfig {
-    public func create(
-        name: Swift.String,
-        runnerGroupId: Int64,
-        labels: [Swift.String],
-        workFolder: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> GitHubContracts1.Orgs.Actions.Runners.GenerateJitconfig.Reply.Create {
-        try await self.contract.orgs.actions.runners.generateJitconfig.create(
-            org: self.org,
-            GitHubContracts1.Orgs.Actions.Runners.GenerateJitconfig.Request.Create(name: name, runnerGroupId: runnerGroupId, labels: labels, workFolder: workFolder)
-        )
-    }
+extension GitHub.Path.Orgs.Item.Actions.Runners.RegistrationToken {
+    public func create() async throws(GitHub.Failure) -> GitHub.AuthenticationToken { try await self.contract.orgs.actions.runners.registrationToken.create(org: self.org) }
 }

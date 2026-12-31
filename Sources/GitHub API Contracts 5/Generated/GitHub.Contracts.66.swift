@@ -52,7 +52,7 @@ extension GitHubContracts5.Repos.DependencyGraph.Snapshots.Request {
         public var ref: Swift.String
         public var detector: GitHubContracts5.Repos.DependencyGraph.Snapshots.Request.Create.Detector
         public var scanned: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var metadata: [Swift.String: GitHubContracts5.Repos.DependencyGraph.Snapshots.Request.Create.Metadata]?
+        public var metadata: [Swift.String: GitHubContracts5.Repos.DependencyGraph.Snapshots.Request.Create.Metadata?]?
         public var manifests: [Swift.String: GitHub.Manifest]?
 
         public init(
@@ -62,7 +62,7 @@ extension GitHubContracts5.Repos.DependencyGraph.Snapshots.Request {
             ref: Swift.String,
             detector: GitHubContracts5.Repos.DependencyGraph.Snapshots.Request.Create.Detector,
             scanned: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            metadata: [Swift.String: GitHubContracts5.Repos.DependencyGraph.Snapshots.Request.Create.Metadata]? = nil,
+            metadata: [Swift.String: GitHubContracts5.Repos.DependencyGraph.Snapshots.Request.Create.Metadata?]? = nil,
             manifests: [Swift.String: GitHub.Manifest]? = nil
         ) {
             self.version = version

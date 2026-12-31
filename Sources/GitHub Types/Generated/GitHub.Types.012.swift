@@ -45,6 +45,7 @@ extension GitHub {
         public var retentionExpiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var lastKnownStopNotice: Swift.String?
 
+        @inline(never)
         public init(
             id: Int64,
             name: Swift.String,

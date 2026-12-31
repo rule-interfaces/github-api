@@ -1,25 +1,12 @@
 public import GitHub
-import GitHub_API_Contracts_1
-import GitHub_API_Contracts_12
-public import GitHub_Types
 
-extension GitHub.Path.Orgs.Item.Agents.Secret {
-    public struct Repository: Sendable {
+extension GitHub.Path.Orgs.Item {
+    public struct Artifacts: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
-        package let secretName: Swift.String
-        package let repositoryId: Int64
     }
 }
 
-extension GitHub.Path.Orgs.Item.Agents.Secret {
-    public func repository(_ repositoryId: Int64) -> GitHub.Path.Orgs.Item.Agents.Secret.Repository { .init(contract: contract, org: org, secretName: secretName, repositoryId: repositoryId) }
-}
-
-extension GitHub.Path.Orgs.Item.Agents.Secret.Repository {
-    public func replace() async throws(GitHub.Failure) {
-        try await self.contract.orgs.agents.secrets.repositories.replace(org: self.org, secretName: self.secretName, repositoryId: self.repositoryId)
-    }
-
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.agents.secrets.repositories.delete(org: self.org, secretName: self.secretName, repositoryId: self.repositoryId) }
+extension GitHub.Path.Orgs.Item {
+    public var artifacts: GitHub.Path.Orgs.Item.Artifacts { .init(contract: contract, org: org) }
 }

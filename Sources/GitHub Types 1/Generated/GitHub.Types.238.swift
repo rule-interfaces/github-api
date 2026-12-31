@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct HookResponse: Hashable, Sendable, JSON.Coded {
         public var code: Int64?
         public var status: Swift.String?

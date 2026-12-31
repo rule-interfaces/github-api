@@ -4,22 +4,27 @@ public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 import GitHub_API_Contracts_5
 public import GitHub_Types
+public import GitHub_Types_2
 
 extension GitHub.Path.Repos.Item {
-    public struct CheckSuite: Sendable {
+    public struct Comment: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
-        package let checkSuiteId: Int64
+        package let commentId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item {
-    public func checkSuite(_ checkSuiteId: Int64) -> GitHub.Path.Repos.Item.CheckSuite { .init(contract: contract, owner: owner, repo: repo, checkSuiteId: checkSuiteId) }
+    public func comment(_ commentId: Int64) -> GitHub.Path.Repos.Item.Comment { .init(contract: contract, owner: owner, repo: repo, commentId: commentId) }
 }
 
-extension GitHub.Path.Repos.Item.CheckSuite {
-    public func get() async throws(GitHub.Failure) -> GitHub.CheckSuite { try await self.contract.repos.checkSuites.get(owner: self.owner, repo: self.repo, checkSuiteId: self.checkSuiteId) }
+extension GitHub.Path.Repos.Item.Comment {
+    public func get() async throws(GitHub.Failure) -> GitHub.CommitComment { try await self.contract.repos.comments.get(owner: self.owner, repo: self.repo, commentId: self.commentId) }
 
-    public func rerequest() async throws(GitHub.Failure) { try await self.contract.repos.checkSuites.rerequest(owner: self.owner, repo: self.repo, checkSuiteId: self.checkSuiteId) }
+    public func update(body: Swift.String) async throws(GitHub.Failure) -> GitHub.CommitComment {
+        try await self.contract.repos.comments.update(owner: self.owner, repo: self.repo, commentId: self.commentId, GitHubContracts5.Repos.Comments.Request.Update(body: body))
+    }
+
+    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.comments.delete(owner: self.owner, repo: self.repo, commentId: self.commentId) }
 }

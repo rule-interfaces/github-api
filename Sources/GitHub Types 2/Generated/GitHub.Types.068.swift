@@ -219,6 +219,7 @@ extension GitHub.BranchRestrictionPolicy {
         public var permissions: GitHub.BranchRestrictionPolicy.Apps.Permissions?
         public var events: [Swift.String]?
 
+        @inline(never)
         public init(
             id: Int64? = nil,
             slug: Swift.String? = nil,

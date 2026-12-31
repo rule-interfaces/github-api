@@ -7,25 +7,25 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Users.Item {
-    public struct SshSigningKeys: Sendable {
+    public struct Subscriptions: Sendable {
         package let contract: GitHubContracts.API
         package let username: Swift.String
     }
 }
 
 extension GitHub.Path.Users.Item {
-    public var sshSigningKeys: GitHub.Path.Users.Item.SshSigningKeys { .init(contract: contract, username: username) }
+    public var subscriptions: GitHub.Path.Users.Item.Subscriptions { .init(contract: contract, username: username) }
 }
 
-extension GitHub.Path.Users.Item.SshSigningKeys {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.SshSigningKey] {
-        try await self.contract.users.sshSigningKeys.list(username: self.username, GitHubContracts10.Users.SshSigningKeys.Request.ListQuery(perPage: perPage, page: page)).body
+extension GitHub.Path.Users.Item.Subscriptions {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.MinimalRepository] {
+        try await self.contract.users.subscriptions.list(username: self.username, GitHubContracts10.Users.Subscriptions.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
     public func listReply(
         perPage: Int64? = nil,
         page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts10.Users.SshSigningKeys.Reply.ListHeaders, [GitHub.SshSigningKey]> {
-        try await self.contract.users.sshSigningKeys.list(username: self.username, GitHubContracts10.Users.SshSigningKeys.Request.ListQuery(perPage: perPage, page: page))
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts10.Users.Subscriptions.Reply.ListHeaders, [GitHub.MinimalRepository]> {
+        try await self.contract.users.subscriptions.list(username: self.username, GitHubContracts10.Users.Subscriptions.Request.ListQuery(perPage: perPage, page: page))
     }
 }

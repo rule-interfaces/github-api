@@ -4,26 +4,30 @@ import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_3
 public import GitHub_Types
 public import GitHub_Types_2
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path.Orgs.Item.Team.Memberships {
-    public struct Item: Sendable {
+extension GitHub.Path.Orgs.Item.Team {
+    public struct Repos: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
         package let teamSlug: Swift.String
-        package let username: Swift.String
     }
 }
 
-extension GitHub.Path.Orgs.Item.Team.Memberships {
-    public func callAsFunction(_ username: Swift.String) -> GitHub.Path.Orgs.Item.Team.Memberships.Item { .init(contract: contract, org: org, teamSlug: teamSlug, username: username) }
+extension GitHub.Path.Orgs.Item.Team {
+    public var repos: GitHub.Path.Orgs.Item.Team.Repos { .init(contract: contract, org: org, teamSlug: teamSlug) }
 }
 
-extension GitHub.Path.Orgs.Item.Team.Memberships.Item {
-    public func get() async throws(GitHub.Failure) -> GitHub.TeamMembership { try await self.contract.orgs.teams.memberships.get(org: self.org, teamSlug: self.teamSlug, username: self.username) }
-
-    public func replace(role: GitHubContracts3.Orgs.Teams.Memberships.Request.Replace.Role? = nil) async throws(GitHub.Failure) -> GitHub.TeamMembership {
-        try await self.contract.orgs.teams.memberships.replace(org: self.org, teamSlug: self.teamSlug, username: self.username, GitHubContracts3.Orgs.Teams.Memberships.Request.Replace(role: role))
+extension GitHub.Path.Orgs.Item.Team.Repos {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.MinimalRepository] {
+        try await self.contract.orgs.teams.repos.list(org: self.org, teamSlug: self.teamSlug, GitHubContracts3.Orgs.Teams.Repos.Request.ListQuery(perPage: perPage, page: page)).body
     }
 
-    public func delete() async throws(GitHub.Failure) { try await self.contract.orgs.teams.memberships.delete(org: self.org, teamSlug: self.teamSlug, username: self.username) }
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.Teams.Repos.Reply.ListHeaders, [GitHub.MinimalRepository]> {
+        try await self.contract.orgs.teams.repos.list(org: self.org, teamSlug: self.teamSlug, GitHubContracts3.Orgs.Teams.Repos.Request.ListQuery(perPage: perPage, page: page))
+    }
 }

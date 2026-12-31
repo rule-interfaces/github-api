@@ -1,19 +1,33 @@
 public import GitHub
 public import GitHub_API_Calls_1
-import GitHub_API_Contracts_9
+public import GitHub_API_Contracts_9
 public import GitHub_Types
+public import GitHub_Types_2
+public import HTTP
+public import HTTP_Router_Reply
 
-extension GitHub.Path {
-    public struct Repository: Sendable {
+extension GitHub.Path.Team {
+    public struct Invitations: Sendable {
         package let contract: GitHubContracts.API
-        package let repositoryId: Int64
+        package let teamId: Int64
     }
 }
 
-extension GitHub.Path {
-    public func repository(_ repositoryId: Int64) -> GitHub.Path.Repository { .init(contract: contract, repositoryId: repositoryId) }
+extension GitHub.Path.Team {
+    public var invitations: GitHub.Path.Team.Invitations { .init(contract: contract, teamId: teamId) }
 }
 
-extension GitHub.Path.Repository {
-    public func get() async throws(GitHub.Failure) -> GitHub.FullRepository { try await self.contract.repositories.get(repositoryId: self.repositoryId) }
+extension GitHub.Path.Team.Invitations {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.OrganizationInvitation] {
+        try await self.contract.teams.invitations.list(teamId: self.teamId, GitHubContracts9.Teams.Invitations.Request.ListQuery(perPage: perPage, page: page)).body
+    }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func listReply(
+        perPage: Int64? = nil,
+        page: Int64? = nil
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts9.Teams.Invitations.Reply.ListHeaders, [GitHub.OrganizationInvitation]> {
+        try await self.contract.teams.invitations.list(teamId: self.teamId, GitHubContracts9.Teams.Invitations.Request.ListQuery(perPage: perPage, page: page))
+    }
 }

@@ -1,28 +1,27 @@
 public import GitHub
-public import GitHub_API_Contracts_1
+import GitHub_API_Contracts_1
 import GitHub_API_Contracts_12
 public import GitHub_Types
+public import GitHub_Types_2
 
 extension GitHub.Path.Orgs.Item.Actions.Permissions {
-    public struct Repositories: Sendable {
+    public struct SelectedActions: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
     }
 }
 
 extension GitHub.Path.Orgs.Item.Actions.Permissions {
-    public var repositories: GitHub.Path.Orgs.Item.Actions.Permissions.Repositories { .init(contract: contract, org: org) }
+    public var selectedActions: GitHub.Path.Orgs.Item.Actions.Permissions.SelectedActions { .init(contract: contract, org: org) }
 }
 
-extension GitHub.Path.Orgs.Item.Actions.Permissions.Repositories {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts1.Orgs.Actions.Permissions.Repositories.Reply.List {
-        try await self.contract.orgs.actions.permissions.repositories.list(org: self.org, GitHubContracts1.Orgs.Actions.Permissions.Repositories.Request.ListQuery(perPage: perPage, page: page))
-    }
+extension GitHub.Path.Orgs.Item.Actions.Permissions.SelectedActions {
+    public func get() async throws(GitHub.Failure) -> GitHub.SelectedActions { try await self.contract.orgs.actions.permissions.selectedActions.get(org: self.org) }
 
-    public func replace(selectedRepositoryIds: [Int64]) async throws(GitHub.Failure) {
-        try await self.contract.orgs.actions.permissions.repositories.replace(
+    public func replace(githubOwnedAllowed: Bool? = nil, verifiedAllowed: Bool? = nil, patternsAllowed: [Swift.String]? = nil) async throws(GitHub.Failure) {
+        try await self.contract.orgs.actions.permissions.selectedActions.replace(
             org: self.org,
-            GitHubContracts1.Orgs.Actions.Permissions.Repositories.Request.ReplaceOrgRequest(selectedRepositoryIds: selectedRepositoryIds)
+            GitHubContracts1.Orgs.Actions.Permissions.SelectedActions.Request.Replace(githubOwnedAllowed: githubOwnedAllowed, verifiedAllowed: verifiedAllowed, patternsAllowed: patternsAllowed)
         )
     }
 }

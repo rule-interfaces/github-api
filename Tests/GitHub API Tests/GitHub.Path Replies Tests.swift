@@ -213,7 +213,7 @@ struct `GitHub.Path Replies Tests` {
     @Test
     func `an installation's token has its end as a time and shows in no text`() async throws {
         let github = Wire.path(.created, #"{"token":"ghs_secret","expires_at":"2026-12-22T20:00:00Z"}"#)
-        let token = try await github.app.installation(7).accessTokens(.init(), .init())
+        let token = try await github.app.installation(7).accessTokens()
         #expect(token.token == "ghs_secret")
         #expect(token.expiresAt.value == (try IETF.RFC.`3339`.DateTime("2026-12-22T20:00:00Z")))
         var shown = String(describing: token) + String(reflecting: token)

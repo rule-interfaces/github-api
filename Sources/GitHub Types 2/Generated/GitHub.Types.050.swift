@@ -125,7 +125,7 @@ extension GitHub.SecretScanningCustomPatternWithDryRun {
 }
 
 extension GitHub.SecretScanningCustomPatternWithDryRun {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DryRun: Hashable, Sendable, JSON.Coded {
         public var status: GitHub.SecretScanningCustomPatternWithDryRun.DryRun.Status
         public var matchCount: Int64

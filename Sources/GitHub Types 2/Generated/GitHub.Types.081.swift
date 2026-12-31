@@ -8,10 +8,10 @@ extension GitHub {
     public struct Manifest: Hashable, Sendable, JSON.Coded {
         public var name: Swift.String
         public var file: GitHub.Manifest.File?
-        public var metadata: [Swift.String: GitHub.Manifest.Metadata]?
+        public var metadata: [Swift.String: GitHub.Manifest.Metadata?]?
         public var resolved: [Swift.String: GitHub.Dependency]?
 
-        public init(name: Swift.String, file: GitHub.Manifest.File? = nil, metadata: [Swift.String: GitHub.Manifest.Metadata]? = nil, resolved: [Swift.String: GitHub.Dependency]? = nil) {
+        public init(name: Swift.String, file: GitHub.Manifest.File? = nil, metadata: [Swift.String: GitHub.Manifest.Metadata?]? = nil, resolved: [Swift.String: GitHub.Dependency]? = nil) {
             self.name = name
             self.file = file
             self.metadata = metadata

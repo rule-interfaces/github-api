@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension GitHub {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct RepositoryCollaboratorPermission: Hashable, Sendable, JSON.Coded {
         public var permission: Swift.String
         public var roleName: Swift.String

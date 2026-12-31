@@ -17,6 +17,7 @@ extension GitHub {
         public var commitUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
 
+        @inline(never)
         public init(
             state: Swift.String,
             statuses: [GitHub.SimpleCommitStatus],

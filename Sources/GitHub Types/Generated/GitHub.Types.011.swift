@@ -31,6 +31,7 @@ extension GitHub {
         public var dismissalApprovedBy: GitHub.NullableSimpleUser?
         public var assignees: [GitHub.SimpleUser]?
 
+        @inline(never)
         public init(
             number: Int64,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,

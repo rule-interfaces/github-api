@@ -1,32 +1,25 @@
 public import GitHub
 public import GitHub_API_Calls_1
 import GitHub_API_Contracts_12
-public import GitHub_API_Contracts_4
+import GitHub_API_Contracts_4
 public import GitHub_Types
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Actions {
-    public struct Workflows: Sendable {
+    public struct Artifact: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
+        package let artifactId: Int64
     }
 }
 
 extension GitHub.Path.Repos.Item.Actions {
-    public var workflows: GitHub.Path.Repos.Item.Actions.Workflows { .init(contract: contract, owner: owner, repo: repo) }
+    public func artifact(_ artifactId: Int64) -> GitHub.Path.Repos.Item.Actions.Artifact { .init(contract: contract, owner: owner, repo: repo, artifactId: artifactId) }
 }
 
-extension GitHub.Path.Repos.Item.Actions.Workflows {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> GitHubContracts4.Repos.Actions.Workflows.Reply.List {
-        try await self.contract.repos.actions.workflows.list(owner: self.owner, repo: self.repo, GitHubContracts4.Repos.Actions.Workflows.Request.ListQuery(perPage: perPage, page: page)).body
-    }
+extension GitHub.Path.Repos.Item.Actions.Artifact {
+    public func get() async throws(GitHub.Failure) -> GitHub.Artifact { try await self.contract.repos.actions.artifacts.get(owner: self.owner, repo: self.repo, artifactId: self.artifactId) }
 
-    public func listReply(
-        perPage: Int64? = nil,
-        page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts4.Repos.Actions.Workflows.Reply.ListHeaders, GitHubContracts4.Repos.Actions.Workflows.Reply.List> {
-        try await self.contract.repos.actions.workflows.list(owner: self.owner, repo: self.repo, GitHubContracts4.Repos.Actions.Workflows.Request.ListQuery(perPage: perPage, page: page))
-    }
+    public func delete() async throws(GitHub.Failure) { try await self.contract.repos.actions.artifacts.delete(owner: self.owner, repo: self.repo, artifactId: self.artifactId) }
 }

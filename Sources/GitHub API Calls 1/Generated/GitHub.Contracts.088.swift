@@ -1,31 +1,41 @@
 public import GitHub
-import GitHub_API_Contracts_9
+public import GitHub_API_Contracts_9
 public import GitHub_Types
 public import GitHub_Types_1
+public import GitHub_Types_2
 
-extension GitHub.Path.Organizations.Item.Settings.Billing.Usage {
-    public struct Summary: Sendable {
+extension GitHub.Path.Organizations.Item.Settings.Billing {
+    public struct Budget: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
+        package let budgetId: Swift.String
     }
 }
 
-extension GitHub.Path.Organizations.Item.Settings.Billing.Usage {
-    public var summary: GitHub.Path.Organizations.Item.Settings.Billing.Usage.Summary { .init(contract: contract, org: org) }
+extension GitHub.Path.Organizations.Item.Settings.Billing {
+    public func budget(_ budgetId: Swift.String) -> GitHub.Path.Organizations.Item.Settings.Billing.Budget { .init(contract: contract, org: org, budgetId: budgetId) }
 }
 
-extension GitHub.Path.Organizations.Item.Settings.Billing.Usage.Summary {
-    public func get(
-        year: Int64? = nil,
-        month: Int64? = nil,
-        day: Int64? = nil,
-        repository: Swift.String? = nil,
-        product: Swift.String? = nil,
-        sku: Swift.String? = nil
-    ) async throws(GitHub.Failure) -> GitHub.BillingUsageSummaryReportOrg {
-        try await self.contract.organizations.settings.billing.usage.summary.get(
+extension GitHub.Path.Organizations.Item.Settings.Billing.Budget {
+    public func get() async throws(GitHub.Failure) -> GitHub.GetBudget { try await self.contract.organizations.settings.billing.budgets.get(org: self.org, budgetId: self.budgetId) }
+
+    public func update(
+        budgetAmount: Int64? = nil,
+        preventFurtherUsage: Bool? = nil,
+        budgetAlerting: GitHubContracts9.Organizations.Settings.Billing.Budgets.Request.Update.BudgetAlerting? = nil,
+        expiresAt: GitHubContracts9.Organizations.Settings.Billing.Budgets.Request.Update.ExpiresAt? = nil
+    ) async throws(GitHub.Failure) -> GitHub.UpdateBudget {
+        try await self.contract.organizations.settings.billing.budgets.update(
             org: self.org,
-            GitHubContracts9.Organizations.Settings.Billing.Usage.Summary.Request.GetQuery(year: year, month: month, day: day, repository: repository, product: product, sku: sku)
+            budgetId: self.budgetId,
+            GitHubContracts9.Organizations.Settings.Billing.Budgets.Request.Update(
+                budgetAmount: budgetAmount,
+                preventFurtherUsage: preventFurtherUsage,
+                budgetAlerting: budgetAlerting,
+                expiresAt: expiresAt
+            )
         )
     }
+
+    public func delete() async throws(GitHub.Failure) -> GitHub.DeleteBudget { try await self.contract.organizations.settings.billing.budgets.delete(org: self.org, budgetId: self.budgetId) }
 }

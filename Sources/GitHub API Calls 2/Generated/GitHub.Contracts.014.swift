@@ -8,7 +8,7 @@ public import HTTP
 public import HTTP_Router_Reply
 
 extension GitHub.Path.Orgs.Item.Role {
-    public struct Teams: Sendable {
+    public struct Users: Sendable {
         package let contract: GitHubContracts.API
         package let org: Swift.String
         package let roleId: Int64
@@ -16,22 +16,22 @@ extension GitHub.Path.Orgs.Item.Role {
 }
 
 extension GitHub.Path.Orgs.Item.Role {
-    public var teams: GitHub.Path.Orgs.Item.Role.Teams { .init(contract: contract, org: org, roleId: roleId) }
+    public var users: GitHub.Path.Orgs.Item.Role.Users { .init(contract: contract, org: org, roleId: roleId) }
 }
 
-extension GitHub.Path.Orgs.Item.Role.Teams {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.TeamRoleAssignment] {
-        try await self.contract.orgs.organizationRoles.teams.list(
+extension GitHub.Path.Orgs.Item.Role.Users {
+    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.UserRoleAssignment] {
+        try await self.contract.orgs.organizationRoles.users.list(
             org: self.org,
             roleId: self.roleId,
-            GitHubContracts3.Orgs.OrganizationRoles.Teams.Request.ListQuery(perPage: perPage, page: page)
+            GitHubContracts3.Orgs.OrganizationRoles.Users.Request.ListQuery(perPage: perPage, page: page)
         ).body
     }
 
     public func listReply(
         perPage: Int64? = nil,
         page: Int64? = nil
-    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.OrganizationRoles.Teams.Reply.ListHeaders, [GitHub.TeamRoleAssignment]> {
-        try await self.contract.orgs.organizationRoles.teams.list(org: self.org, roleId: self.roleId, GitHubContracts3.Orgs.OrganizationRoles.Teams.Request.ListQuery(perPage: perPage, page: page))
+    ) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts3.Orgs.OrganizationRoles.Users.Reply.ListHeaders, [GitHub.UserRoleAssignment]> {
+        try await self.contract.orgs.organizationRoles.users.list(org: self.org, roleId: self.roleId, GitHubContracts3.Orgs.OrganizationRoles.Users.Request.ListQuery(perPage: perPage, page: page))
     }
 }

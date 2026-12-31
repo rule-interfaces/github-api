@@ -4,12 +4,10 @@ public import GitHub_API_Calls_2
 import GitHub_API_Contracts_12
 public import GitHub_API_Contracts_7
 public import GitHub_Types
-public import GitHub_Types_2
-public import HTTP
-public import HTTP_Router_Reply
+public import GitHub_Types_1
 
 extension GitHub.Path.Repos.Item.Pull {
-    public struct Commits: Sendable {
+    public struct Merge: Sendable {
         package let contract: GitHubContracts.API
         package let owner: Swift.String
         package let repo: Swift.String
@@ -18,25 +16,23 @@ extension GitHub.Path.Repos.Item.Pull {
 }
 
 extension GitHub.Path.Repos.Item.Pull {
-    public var commits: GitHub.Path.Repos.Item.Pull.Commits { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber) }
+    public var merge: GitHub.Path.Repos.Item.Pull.Merge { .init(contract: contract, owner: owner, repo: repo, pullNumber: pullNumber) }
 }
 
-extension GitHub.Path.Repos.Item.Pull.Commits {
-    public func list(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> [GitHub.Commit] {
-        try await self.contract.repos.pulls.commits.list(
-            owner: self.owner,
-            repo: self.repo,
-            pullNumber: self.pullNumber,
-            GitHubContracts7.Repos.Pulls.Commits.Request.ListQuery(perPage: perPage, page: page)
-        ).body
-    }
+extension GitHub.Path.Repos.Item.Pull.Merge {
+    public func get() async throws(GitHub.Failure) { try await self.contract.repos.pulls.merge.get(owner: self.owner, repo: self.repo, pullNumber: self.pullNumber) }
 
-    public func listReply(perPage: Int64? = nil, page: Int64? = nil) async throws(GitHub.Failure) -> HTTP.Reply.Message<GitHubContracts7.Repos.Pulls.Commits.Reply.ListHeaders, [GitHub.Commit]> {
-        try await self.contract.repos.pulls.commits.list(
+    public func replace(
+        commitTitle: Swift.String? = nil,
+        commitMessage: Swift.String? = nil,
+        sha: Swift.String? = nil,
+        mergeMethod: GitHubContracts7.Repos.Pulls.Merge.Request.Replace.MergeMethod? = nil
+    ) async throws(GitHub.Failure) -> GitHub.PullRequestMergeResult {
+        try await self.contract.repos.pulls.merge.replace(
             owner: self.owner,
             repo: self.repo,
             pullNumber: self.pullNumber,
-            GitHubContracts7.Repos.Pulls.Commits.Request.ListQuery(perPage: perPage, page: page)
+            GitHubContracts7.Repos.Pulls.Merge.Request.Replace(commitTitle: commitTitle, commitMessage: commitMessage, sha: sha, mergeMethod: mergeMethod)
         )
     }
 }
