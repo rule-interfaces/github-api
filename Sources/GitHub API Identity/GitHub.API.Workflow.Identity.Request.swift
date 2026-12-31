@@ -68,4 +68,7 @@
             }
         }
     }
+
+    extension GitHub.API.Workflow.Identity.Request: Swift.Equatable {}
+    extension GitHub.API.Workflow.Identity.Request: Swift.Hashable {}
 #endif

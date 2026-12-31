@@ -38,3 +38,6 @@ extension GitHub.GraphQL.Query: Coding {
         try HTTP.Body.json(Request.self).serialize(output, into: &buffer)
     }
 }
+
+extension GitHub.GraphQL.Query: Swift.Equatable where Request: Swift.Equatable {}
+extension GitHub.GraphQL.Query: Swift.Hashable where Request: Swift.Hashable {}

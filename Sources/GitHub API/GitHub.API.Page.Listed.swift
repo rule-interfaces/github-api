@@ -42,3 +42,6 @@ extension GitHub.API.Page {
         return number
     }
 }
+
+extension GitHub.API.Page.Listed: Swift.Equatable where Element: Swift.Equatable {}
+extension GitHub.API.Page.Listed: Swift.Hashable where Element: Swift.Hashable {}
