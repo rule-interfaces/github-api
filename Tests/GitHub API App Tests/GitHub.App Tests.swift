@@ -139,6 +139,13 @@
             }
 
             @Test
+            func `a key that is read from a place names the place in its description`() {
+                let file = File("/etc/github-app/invented-key.pem")
+                #expect(GitHub.App.Key.file(file).description == "GitHub.App.Key.file(/etc/github-app/invented-key.pem)")
+                #expect(GitHub.App.Key.keychain(service: "quill").description == "GitHub.App.Key.keychain(quill)")
+            }
+
+            @Test
             func `an identity that nothing gives is asked of the keychain`() {
                 #expect(throws: GitHub.App.Error.self) {
                     try GitHub.App.resolve(identity: nil, keyPath: nil, name: File.Path.Component(unchecked: "no-such-bot-for-tests"))
