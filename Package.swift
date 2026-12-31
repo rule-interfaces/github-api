@@ -13,6 +13,7 @@ let package = Package(
     ],
     products: [
         .library(name: "GitHub API", targets: ["GitHub API"]),
+        .library(name: "GitHub API Names", targets: ["GitHub API Names"]),
         .library(name: "GitHub API App", targets: ["GitHub API App"]),
         .library(name: "GitHub API CLI", targets: ["GitHub API CLI"]),
         .library(name: "GitHub API HTTP Client", targets: ["GitHub API HTTP Client"]),
@@ -530,8 +531,17 @@ let package = Package(
             ]
         ),
         .target(
+            name: "GitHub API Names",
+            dependencies: [
+                .product(name: "Coder", package: "coder"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "Tagged", package: "tagged"),
+            ]
+        ),
+        .target(
             name: "GitHub API",
             dependencies: [
+                .target(name: "GitHub API Names"),
                 .target(name: "GitHub API Calls 1"),
                 .target(name: "GitHub API Calls 2"),
                 .target(name: "GitHub API Contracts 1"),

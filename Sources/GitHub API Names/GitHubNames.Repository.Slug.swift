@@ -1,14 +1,14 @@
 public import Tagged
 
-extension GitHub.API.Repository {
+extension GitHubNames.Repository {
 
     @frozen public struct Slug: Sendable, Hashable {
 
-        public let owner: GitHub.API.Owner.Login
+        public let owner: GitHubNames.Owner.Login
 
-        public let name: GitHub.API.Repository.Name
+        public let name: GitHubNames.Repository.Name
 
-        public init(owner: GitHub.API.Owner.Login, name: GitHub.API.Repository.Name) {
+        public init(owner: GitHubNames.Owner.Login, name: GitHubNames.Repository.Name) {
             self.owner = owner
             self.name = name
         }
@@ -22,18 +22,18 @@ extension GitHub.API.Repository {
     }
 }
 
-extension GitHub.API.Repository.Slug {
+extension GitHubNames.Repository.Slug {
 
     public init?(remote: some StringProtocol) {
         let text = Substring(remote)
         var authority: Substring
         var path: Substring
-        if let separator = text.firstRange(of: "://") {
-            let rest = text[separator.upperBound...]
+        if let colon = text.firstIndex(of: ":"), text[colon...].hasPrefix("://") {
+            let rest = text[colon...].dropFirst(3)
             guard let slash = rest.firstIndex(of: "/") else { return nil }
             authority = rest[..<slash]
             path = rest[rest.index(after: slash)...]
-            switch text[..<separator.lowerBound].lowercased() {
+            switch text[..<colon].lowercased() {
             case "https", "http":
                 if let at = authority.lastIndex(of: "@") { authority = authority[authority.index(after: at)...] }
 
@@ -60,7 +60,7 @@ extension GitHub.API.Repository.Slug {
     }
 }
 
-extension GitHub.API.Repository.Slug: CustomStringConvertible {
+extension GitHubNames.Repository.Slug: CustomStringConvertible {
 
     public var description: String { "\(owner.underlying)/\(name.underlying)" }
 }
