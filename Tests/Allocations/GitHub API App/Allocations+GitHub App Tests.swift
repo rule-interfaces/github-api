@@ -31,7 +31,7 @@
             Self.record("GitHub.App.Token.description", expected: 1) { Benchmark.consume(token.description) }
         }
 
-        private static let pem = ["-----BEGIN ", "-----END "].map { $0 + "RSA PRIVATE KEY-----\n" }.joined(
+        static let pem = ["-----BEGIN ", "-----END "].map { $0 + "RSA PRIVATE KEY-----\n" }.joined(
             separator: """
                 MIIBOgIBAAJBAMGQhYP/1KPoXLstbyR649cNRP6RH2Oyq3k2PLwy9BLxk2O5NM6q
                 OvVmSSaSVkO7apPcDe3Y+i61zZ0grIW8AusCAwEAAQJAN2bsMDnbXQa29AQvGZvq
