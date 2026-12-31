@@ -1,6 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Git
+    import GitHub
     import GitHub_API
     import Testing
 
@@ -24,6 +25,26 @@
             Self.record("GitHub.GraphQL.Commit.Authors.Answer.Coder.serialize(_:into:)", expected: 1) {
                 Benchmark.consume(Self.written(answer, by: GitHub.GraphQL.Commit.Authors.Answer.coder))
             }
+        }
+
+        @Test
+        func `the commits whose authors are asked counted by hand`() {
+            let commit = GitHub.Commit(
+                url: .init(text: "https://example.com/commit"),
+                sha: "a",
+                nodeId: "a",
+                htmlUrl: .init(text: "https://example.com/commit"),
+                commentsUrl: .init(text: "https://example.com/comments"),
+                commit: .init(
+                    url: .init(text: "https://example.com/commit"),
+                    message: "a",
+                    commentCount: 0,
+                    tree: .init(sha: "a", url: .init(text: "https://example.com/tree"))
+                ),
+                parents: []
+            )
+            let commits = [commit]
+            Self.record("GitHub.GraphQL.Commit.Authors.init(_:)", expected: 1) { Benchmark.consume(GitHub.GraphQL.Commit.Authors(commits)) }
         }
     }
 #endif
