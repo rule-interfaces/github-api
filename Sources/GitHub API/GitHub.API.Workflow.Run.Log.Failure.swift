@@ -6,9 +6,11 @@ extension GitHub.API.Workflow.Run.Log {
         public init?(log: String) {
             var excerpt: [String] = []
             var text: String?
+            var aside = false
             for raw in log.split(whereSeparator: \.isNewline) {
                 let line = Self.plain(raw)
-                guard let reported = Self.reported(line) else { continue }
+                aside = Self.aside(line, after: aside)
+                guard !aside, let reported = Self.reported(line) else { continue }
                 if text == nil { text = reported }
                 if excerpt.count < 15, !excerpt.contains(where: { $0 == line }) { excerpt.append(String(line.prefix(300))) }
             }
@@ -20,11 +22,20 @@ extension GitHub.API.Workflow.Run.Log {
 }
 
 extension GitHub.API.Workflow.Run.Log.Failure {
+    static func aside(_ line: Substring, after aside: Bool) -> Bool {
+        let trimmed = line.drop { $0 == " " || $0 == "\t" }
+        if trimmed.hasPrefix("↳") { return aside }
+        let event = trimmed.drop { $0 != " " }.drop { $0 == " " }
+        guard event.hasPrefix("Test ") || event.hasPrefix("Suite "), Self.issue(in: line) == nil else { return false }
+        return [" was cancelled", " recorded a known issue", " skipped"].contains { Self.range(of: $0, in: line) != nil }
+    }
+
     static func reported(_ line: Substring) -> String? {
         let trimmed = line.drop { $0 == " " || $0 == "\t" }
         guard !trimmed.hasPrefix("|"), !trimmed.hasPrefix("`-") else { return nil }
-        if let range = Self.range(of: " recorded an issue at ", in: line), let quote = line[..<range.lowerBound].firstIndex(of: "\"") {
-            let issue = line[range.upperBound...]
+        if let range = Self.issue(in: line), let quote = line[..<range.lowerBound].firstIndex(of: "\"") {
+            var issue = line[range.upperBound...]
+            if line[range].hasSuffix(" with "), let place = Self.range(of: " at ", in: issue) { issue = issue[place.upperBound...] }
             return "Test \(line[quote..<range.lowerBound]): \(Self.range(of: ": ", in: issue).map { issue[$0.upperBound...] } ?? issue)"
         }
         guard let range = Self.range(of: "error: ", in: line) else { return nil }
@@ -35,6 +46,10 @@ extension GitHub.API.Workflow.Run.Log.Failure {
             Self.range(of: "Process completed with exit code", in: line) == nil
         else { return nil }
         return String(line[range.upperBound...])
+    }
+
+    private static func issue(in line: Substring) -> Range<String.Index>? {
+        Self.range(of: " recorded an issue at ", in: line) ?? Self.range(of: " recorded an issue with ", in: line)
     }
 
     private static func range(of needle: String, in line: Substring) -> Range<String.Index>? {
