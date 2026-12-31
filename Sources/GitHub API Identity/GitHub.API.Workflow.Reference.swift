@@ -18,10 +18,12 @@
 
     extension GitHub.API.Workflow.Reference: LosslessStringConvertible {
         public init?(_ description: String) {
-            let parts = description.split(separator: "/", maxSplits: 2, omittingEmptySubsequences: false)
-            guard parts.count == 3, let repository = GitHub.API.Repository.Slug("\(parts[0])/\(parts[1])"),
-                let at = parts[2].firstIndex(of: "@"), let path = Git.Path(rawValue: String(parts[2][..<at])),
-                let ref = Git.Ref.Name(rawValue: String(parts[2][parts[2].index(after: at)...]))
+            guard let slash = description.firstIndex(of: "/"),
+                let end = description[description.index(after: slash)...].firstIndex(of: "/"),
+                let repository = GitHub.API.Repository.Slug(description[..<end]),
+                let at = description[end...].firstIndex(of: "@"),
+                let path = Git.Path(rawValue: String(description[description.index(after: end)..<at])),
+                let ref = Git.Ref.Name(rawValue: String(description[description.index(after: at)...]))
             else { return nil }
             self.init(repository: repository, path: path, ref: ref)
         }
