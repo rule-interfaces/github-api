@@ -1,14 +1,14 @@
 public import Tagged
 
-extension GitHub.Repository {
+extension GitHub.Names.Repository {
 
     @frozen public struct Slug: Sendable, Hashable {
 
-        public let owner: GitHub.Owner.Login
+        public let owner: GitHub.Names.Owner.Login
 
-        public let name: GitHub.Repository.Name
+        public let name: GitHub.Names.Repository.Name
 
-        public init(owner: GitHub.Owner.Login, name: GitHub.Repository.Name) {
+        public init(owner: GitHub.Names.Owner.Login, name: GitHub.Names.Repository.Name) {
             self.owner = owner
             self.name = name
         }
@@ -22,7 +22,7 @@ extension GitHub.Repository {
     }
 }
 
-extension GitHub.Repository.Slug {
+extension GitHub.Names.Repository.Slug {
 
     public init?(remote: some StringProtocol) {
         let text = Substring(remote)
@@ -60,7 +60,7 @@ extension GitHub.Repository.Slug {
     }
 }
 
-extension GitHub.Repository.Slug: CustomStringConvertible {
+extension GitHub.Names.Repository.Slug: CustomStringConvertible {
 
     public var description: String { "\(owner.underlying)/\(name.underlying)" }
 }

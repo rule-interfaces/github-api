@@ -1,4 +1,4 @@
-extension GitHub.Repository {
+extension GitHub.Names.Repository {
     // UNFROZEN: GitHub may add values to this list.
     public enum Visibility: String, Equatable, Hashable, Sendable {
         case `public`
@@ -7,11 +7,11 @@ extension GitHub.Repository {
     }
 }
 
-extension GitHub.Repository.Visibility: CustomStringConvertible {
+extension GitHub.Names.Repository.Visibility: CustomStringConvertible {
     public var description: String { self.rawValue }
 }
 
-extension GitHub.Repository.Visibility: LosslessStringConvertible {
+extension GitHub.Names.Repository.Visibility: LosslessStringConvertible {
     public init?(_ description: String) {
         self.init(rawValue: description)
     }
