@@ -1,5 +1,5 @@
 public import GitHub_API_Names
 
 extension GitHub.API {
-    public typealias Owner = GitHubNames.Owner
+    public typealias Owner = GitHub.Owner
 }

@@ -535,6 +535,7 @@ let package = Package(
             name: "GitHub API Names",
             dependencies: [
                 .product(name: "Coder", package: "coder"),
+                .product(name: "GitHub", package: "github-publications"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Tagged", package: "tagged"),
             ]
