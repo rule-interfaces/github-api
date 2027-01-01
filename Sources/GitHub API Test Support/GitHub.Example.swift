@@ -57,6 +57,14 @@ extension GitHub.Example {
             }
             return .object(filled)
 
+        case .union(let shapes):
+            guard let key = json.object?.first?.key else { return json }
+            let shape = shapes.first { shape in
+                guard case .object(let members) = shape else { return false }
+                return members.contains { $0.key == key }
+            }
+            return shape.map { fill(json, as: $0, within: named) } ?? json
+
         case .any, .string, .boolean, .integer, .number, .choice:
             return json
         }
@@ -74,6 +82,7 @@ extension GitHub.Example {
         case .named(let name, let shape): blank(shape, within: named.merging([name: shape]) { $1 })
         case .reference(let name): named[name].map { blank($0, within: named) } ?? .null
         case .choice(let values): .string(values.first ?? "")
+        case .union(let shapes): shapes.first.map { blank($0, within: named) } ?? .null
         }
     }
 }
