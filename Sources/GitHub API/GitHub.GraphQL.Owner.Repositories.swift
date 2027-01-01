@@ -1,3 +1,4 @@
+public import GitHub_API_Names
 extension GitHub.GraphQL.Owner {
     // UNFROZEN: a GitHub API request; more of its parameters may be sent.
     public struct Repositories: Equatable, Hashable, Sendable {

@@ -1,4 +1,5 @@
 #if CLI
+    public import GitHub_API_Names
     public import GitHub_API
     internal import Tagged
 

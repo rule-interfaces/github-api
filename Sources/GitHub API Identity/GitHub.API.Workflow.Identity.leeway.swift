@@ -1,4 +1,5 @@
 #if Identity
+    import GitHub_API_Names
     import Git
     public import GitHub_API
     public import IETF_RFC_7517

@@ -1,3 +1,4 @@
+public import GitHub_API_Names
 import Product_Macro
 
 extension GitHub.GraphQL.Owner.Repositories {

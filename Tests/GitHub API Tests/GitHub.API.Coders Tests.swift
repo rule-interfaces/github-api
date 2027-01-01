@@ -1,6 +1,7 @@
 import Byte
 import Cardinal
 import Git
+import GitHub_API_Names
 import GitHub_API_Test_Support
 import IETF_RFC_3986
 import JSON

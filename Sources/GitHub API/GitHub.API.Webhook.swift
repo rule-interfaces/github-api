@@ -1,3 +1,4 @@
+import GitHub_API_Names
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Interface

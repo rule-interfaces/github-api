@@ -1,4 +1,5 @@
 #if App && HTTPClient
+    import GitHub_API_Names
     import GitHub_API
 
     extension GitHub.App.Tokens {

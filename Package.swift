@@ -593,6 +593,7 @@ let package = Package(
             name: "GitHub API App",
             dependencies: [
                 .target(name: "GitHub API"),
+                .target(name: "GitHub API Names"),
                 .target(name: "GitHub API Git", condition: .when(traits: ["Git"])),
                 .target(name: "GitHub API HTTP Client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["App"])),
@@ -622,6 +623,7 @@ let package = Package(
             name: "GitHub API CLI",
             dependencies: [
                 .target(name: "GitHub API"),
+                .target(name: "GitHub API Names"),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["CLI"])),
                 .product(name: "Either", package: "either", condition: .when(platforms: [.windows], traits: ["CLI"])),
                 .product(name: "File System", package: "file-system", condition: .when(traits: ["CLI"])),
@@ -675,6 +677,7 @@ let package = Package(
             name: "GitHub API Identity",
             dependencies: [
                 .target(name: "GitHub API"),
+                .target(name: "GitHub API Names"),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Identity"])),
                 .product(name: "Git", package: "git", condition: .when(traits: ["Identity"])),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["Identity"])),
@@ -702,6 +705,7 @@ let package = Package(
             name: "GitHub API App Tests",
             dependencies: [
                 .target(name: "GitHub API"),
+                .target(name: "GitHub API Names"),
                 .target(name: "GitHub API App", condition: .when(traits: ["App"])),
                 .target(name: "GitHub API HTTP Client", condition: .when(traits: ["HTTPClient"])),
                 .target(name: "GitHub API Test Support"),
@@ -771,6 +775,7 @@ let package = Package(
             name: "GitHub API Identity Tests",
             dependencies: [
                 .target(name: "GitHub API"),
+                .target(name: "GitHub API Names"),
                 .target(name: "GitHub API Identity", condition: .when(traits: ["Identity"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Identity"])),
                 .product(name: "Git", package: "git", condition: .when(traits: ["Identity"])),
@@ -789,6 +794,7 @@ let package = Package(
             name: "GitHub API Tests",
             dependencies: [
                 .target(name: "GitHub API"),
+                .target(name: "GitHub API Names"),
                 .target(name: "GitHub API Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),

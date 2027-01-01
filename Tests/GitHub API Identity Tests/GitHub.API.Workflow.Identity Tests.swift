@@ -1,4 +1,5 @@
 #if Identity
+    import GitHub_API_Names
     import Byte
     import Git
     import GitHub_API

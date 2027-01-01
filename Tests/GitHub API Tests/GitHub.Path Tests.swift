@@ -1,4 +1,5 @@
 import GitHub_API
+import GitHub_API_Names
 import GitHub_API_Test_Support
 import IETF_RFC_3339
 import Testing

@@ -1,3 +1,4 @@
+public import GitHub_API_Names
 import JSON
 
 extension GitHub.API.Webhook {
