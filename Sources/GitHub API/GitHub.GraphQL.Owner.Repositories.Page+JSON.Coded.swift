@@ -50,6 +50,10 @@ extension GitHub.GraphQL.Owner.Repositories.Page {
 }
 
 extension GitHub.GraphQL.Owner.Repositories.Page.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.GraphQL.Owner.Repositories.Page
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.GraphQL.Owner.Repositories.Page {
@@ -80,7 +84,7 @@ extension GitHub.GraphQL.Owner.Repositories.Page.Coder {
         return GitHub.GraphQL.Owner.Repositories.Page(kind: kind, total: try GitHub.API.Reading.count(repositories.0), entries: entries, next: next)
     }
 
-    public func serialize(_ output: borrowing GitHub.GraphQL.Owner.Repositories.Page, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.GraphQL.Owner.Repositories.Page, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize(
             (
                 .some(

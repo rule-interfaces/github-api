@@ -704,7 +704,7 @@ let package = Package(
                 .target(name: "GitHub API App", condition: .when(traits: ["App"])),
                 .target(name: "GitHub API HTTP Client", condition: .when(traits: ["HTTPClient"])),
                 .target(name: "GitHub API Test Support"),
-                .product(name: "Byte", package: "byte", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["App"])),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Git"])),
                 .product(name: "File System", package: "file-system", condition: .when(traits: ["App"])),
                 .product(name: "Git", package: "git", condition: .when(traits: ["Git"])),
@@ -789,6 +789,8 @@ let package = Package(
             dependencies: [
                 .target(name: "GitHub API"),
                 .target(name: "GitHub API Test Support"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Git", package: "git"),
                 .product(name: "HTTP", package: "http"),

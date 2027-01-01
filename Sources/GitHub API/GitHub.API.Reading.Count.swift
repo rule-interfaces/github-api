@@ -9,8 +9,6 @@ extension GitHub.API.Reading.Count: JSON.Coding {
 
     typealias Output = UInt64
 
-    typealias Buffer = [UInt8]
-
     typealias Failure = JSON.Error
 
     var shape: JSON.Shape { .integer }
@@ -21,7 +19,7 @@ extension GitHub.API.Reading.Count: JSON.Coding {
         return count
     }
 
-    func serialize(_ output: borrowing UInt64, into buffer: inout [UInt8]) throws(JSON.Error) {
-        buffer.append(contentsOf: output.description.utf8)
+    func serialize(_ output: borrowing UInt64, into buffer: inout Buffer) throws(JSON.Error) {
+        try JSON.Number<UInt64>().serialize(output, into: &buffer)
     }
 }

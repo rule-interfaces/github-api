@@ -9,8 +9,6 @@ extension GitHub.API.Reading.Present: JSON.Coding {
 
     typealias Output = Bool
 
-    typealias Buffer = [UInt8]
-
     typealias Failure = JSON.Error
 
     func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Bool {
@@ -40,8 +38,8 @@ extension GitHub.API.Reading.Present: JSON.Coding {
         }
     }
 
-    func serialize(_ output: borrowing Bool, into buffer: inout [UInt8]) throws(JSON.Error) {
+    func serialize(_ output: borrowing Bool, into buffer: inout Buffer) throws(JSON.Error) {
         let present = copy output
-        buffer.append(contentsOf: (present ? "[{}]" : "null").utf8)
+        try JSON.coder.serialize(present ? [[:]] : .null, into: &buffer)
     }
 }

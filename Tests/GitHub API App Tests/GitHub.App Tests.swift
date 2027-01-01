@@ -1,4 +1,5 @@
 #if App
+    import Byte
     import File_System
     import IETF_RFC_7515
     import JSON
@@ -17,8 +18,7 @@
                 let text = #"{"token":"ghs_1","expires":1797111717}"#
                 let token = try GitHub.App.Token.coder.parse(text)
                 #expect(token == GitHub.App.Token(value: "ghs_1", expires: 1_797_111_717))
-                var written: [Swift.UInt8] = []
-                try GitHub.App.Token.coder.serialize(token, into: &written)
+                let written: [Byte] = try GitHub.App.Token.coder.serialize(token)
                 #expect(Swift.String(decoding: written, as: Swift.UTF8.self) == text)
                 guard case .object(let members) = GitHub.App.Token.coder.shape else {
                     Issue.record("expected the token's shape to be an object")

@@ -44,9 +44,9 @@ extension GitHub.API.Reading {
         with coder: Coder,
         into buffer: inout HTTP.Router.Response
     ) throws(HTTP.Router.Error) {
-        var bytes: [UInt8] = []
+        let bytes: [Byte]
         do throws(JSON.Error) {
-            try coder.serialize(value, into: &bytes)
+            bytes = try coder.serialize(value)
         } catch {
             throw .unprintable
         }
@@ -54,10 +54,10 @@ extension GitHub.API.Reading {
     }
 
     static func write(_ json: JSON, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
-        try write(json.serialize(as: [UInt8].self), into: &buffer)
+        try write(json.serialize(as: [Byte].self), into: &buffer)
     }
 
-    static func write(_ bytes: [UInt8], into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
+    static func write(_ bytes: [Byte], into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
         let field: HTTP.Field
         do throws(HTTP.Field.Error) {
             field = try HTTP.Field(contentType: .json)
@@ -66,7 +66,7 @@ extension GitHub.API.Reading {
         }
         buffer.headers.remove(.contentType)
         buffer.headers.append(field)
-        buffer.content = bytes.map(Byte.init(bitPattern:))
+        buffer.content = bytes
     }
 
     static func json(_ response: HTTP.Router.Response) throws(HTTP.Router.Error) -> JSON {

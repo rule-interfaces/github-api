@@ -4,8 +4,8 @@
     import Testing
 
     extension Allocations {
-        static func written<Coder: JSON.Coding>(_ value: Coder.Output, by coder: Coder) -> [UInt8] {
-            var bytes: [UInt8] = []
+        static func written<Coder: JSON.Coding>(_ value: Coder.Output, by coder: Coder) -> Coder.Buffer {
+            var bytes = Coder.Buffer()
             bytes.reserveCapacity(1024)
             do throws(JSON.Error) {
                 try coder.serialize(value, into: &bytes)
@@ -14,7 +14,12 @@
         }
 
         static func text<Coder: JSON.Coding>(_ value: Coder.Output, by coder: Coder) -> [Byte] {
-            Self.written(value, by: coder).map { Byte($0) }
+            do throws(JSON.Error) {
+                return try coder.serialize(value)
+            } catch {
+                Issue.record(error)
+                return []
+            }
         }
 
         static func read<Coder: JSON.Coding>(_ text: [Byte], by coder: Coder) -> Coder.Output? {

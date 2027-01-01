@@ -11,6 +11,10 @@ extension GitHub.GraphQL.Project.Item {
 }
 
 extension GitHub.GraphQL.Project.Item.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.GraphQL.Project.Item
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.GraphQL.Project.Item {
@@ -19,7 +23,7 @@ extension GitHub.GraphQL.Project.Item.Coder {
         return GitHub.GraphQL.Project.Item(id: output)
     }
 
-    public func serialize(_ output: borrowing GitHub.GraphQL.Project.Item, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.GraphQL.Project.Item, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize(
             output.id,
             into: &buffer

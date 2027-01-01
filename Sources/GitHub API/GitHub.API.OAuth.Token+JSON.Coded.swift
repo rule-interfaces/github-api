@@ -13,6 +13,10 @@ extension GitHub.API.OAuth.Token {
 }
 
 extension GitHub.API.OAuth.Token.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.API.OAuth.Token
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.API.OAuth.Token {
@@ -21,7 +25,7 @@ extension GitHub.API.OAuth.Token.Coder {
         return GitHub.API.OAuth.Token(value: output.0, type: output.1, scope: output.2 ?? "")
     }
 
-    public func serialize(_ output: borrowing GitHub.API.OAuth.Token, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.API.OAuth.Token, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize(
             (output.value, output.type, output.scope),
             into: &buffer

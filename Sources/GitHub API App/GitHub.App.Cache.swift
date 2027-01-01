@@ -1,4 +1,5 @@
 #if App
+    internal import Byte
     internal import File_System
     internal import GitHub_API
     internal import JSON
@@ -81,9 +82,9 @@
         ) throws(GitHub.App.Error) {
             try prepare()
             let file = file(owner: owner, permissions: permissions)
-            var bytes: [Swift.UInt8] = []
+            let bytes: [Byte]
             do throws(JSON.Error) {
-                try GitHub.App.Token.coder.serialize(token, into: &bytes)
+                bytes = try GitHub.App.Token.coder.serialize(token)
             } catch {
                 throw .cache("cannot write the token cache entry")
             }

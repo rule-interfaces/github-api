@@ -1,3 +1,4 @@
+import Byte
 import Coder
 import Git
 import GitHub_API
@@ -58,9 +59,8 @@ struct `GitHub.GraphQL Tests` {
         )
         #expect(request.next(after: page) == GitHub.GraphQL.Owner.Repositories(owner: "rule-codes", after: "c2"))
 
-        var written: [UInt8] = []
-        try GitHub.GraphQL.Owner.Repositories.Page.coder.serialize(page, into: &written)
-        #expect(try GitHub.GraphQL.Owner.Repositories.Page.coder.parse(String(decoding: written, as: UTF8.self)) == page)
+        let written: [Byte] = try GitHub.GraphQL.Owner.Repositories.Page.coder.serialize(page)
+        #expect(try GitHub.GraphQL.Owner.Repositories.Page.coder.parse(written.span) == page)
     }
 
     @Test

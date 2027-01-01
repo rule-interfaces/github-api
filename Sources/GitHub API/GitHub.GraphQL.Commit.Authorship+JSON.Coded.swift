@@ -19,6 +19,10 @@ extension GitHub.GraphQL.Commit.Authorship {
 }
 
 extension GitHub.GraphQL.Commit.Authorship.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.GraphQL.Commit.Authorship
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.GraphQL.Commit.Authorship {
@@ -29,7 +33,7 @@ extension GitHub.GraphQL.Commit.Authorship.Coder {
         return GitHub.GraphQL.Commit.Authorship(sha: try GitHub.API.Reading.object(output.0), authors: output.1.1)
     }
 
-    public func serialize(_ output: borrowing GitHub.GraphQL.Commit.Authorship, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.GraphQL.Commit.Authorship, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize((output.sha.description, (output.authors.count, output.authors)), into: &buffer)
     }
 }

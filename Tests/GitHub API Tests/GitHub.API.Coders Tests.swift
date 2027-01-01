@@ -1,3 +1,4 @@
+import Byte
 import Cardinal
 import Git
 import GitHub_API_Test_Support
@@ -65,8 +66,7 @@ struct `GitHub.API.Coders Tests` {
     @Test(arguments: [(false, "null"), (true, "[{}]")])
     func `the presence of errors is written as a list that reads back as it`(present: Bool, text: String) throws {
         let coder = GitHub.API.Reading.Present()
-        var written: [UInt8] = []
-        try coder.serialize(present, into: &written)
+        let written: [Byte] = try coder.serialize(present)
         #expect(String(decoding: written, as: UTF8.self) == text)
         #expect(try coder.parse(text) == present)
     }

@@ -30,6 +30,10 @@ extension GitHub.GraphQL.Owner.Repositories {
 }
 
 extension GitHub.GraphQL.Owner.Repositories.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.GraphQL.Owner.Repositories
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.GraphQL.Owner.Repositories {
@@ -45,7 +49,7 @@ extension GitHub.GraphQL.Owner.Repositories.Coder {
         return GitHub.GraphQL.Owner.Repositories(owner: .init(variables.0), public: variables.3 != nil, after: variables.1, size: size)
     }
 
-    public func serialize(_ output: borrowing GitHub.GraphQL.Owner.Repositories, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.GraphQL.Owner.Repositories, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize(
             (
                 GitHub.GraphQL.Owner.Repositories.query,

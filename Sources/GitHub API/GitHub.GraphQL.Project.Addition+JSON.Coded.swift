@@ -12,6 +12,10 @@ extension GitHub.GraphQL.Project.Addition {
 }
 
 extension GitHub.GraphQL.Project.Addition.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.GraphQL.Project.Addition
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.GraphQL.Project.Addition {
@@ -19,7 +23,7 @@ extension GitHub.GraphQL.Project.Addition.Coder {
         return GitHub.GraphQL.Project.Addition(project: output.1.0, content: output.1.1)
     }
 
-    public func serialize(_ output: borrowing GitHub.GraphQL.Project.Addition, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.GraphQL.Project.Addition, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize(
             (GitHub.GraphQL.Project.Addition.mutation, (output.project, output.content)),
             into: &buffer

@@ -16,6 +16,10 @@ extension GitHub.API.OAuth.Exchange {
 }
 
 extension GitHub.API.OAuth.Exchange.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.API.OAuth.Exchange
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.API.OAuth.Exchange {
@@ -29,7 +33,7 @@ extension GitHub.API.OAuth.Exchange.Coder {
         )
     }
 
-    public func serialize(_ output: borrowing GitHub.API.OAuth.Exchange, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.API.OAuth.Exchange, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize(
             (output.client, output.secret, output.code, output.redirect.map(GitHub.API.Reading.text), output.verifier),
             into: &buffer

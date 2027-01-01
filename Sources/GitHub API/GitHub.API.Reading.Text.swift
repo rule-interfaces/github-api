@@ -9,8 +9,6 @@ extension GitHub.API.Reading.Text: JSON.Coding {
 
     typealias Output = String?
 
-    typealias Buffer = [UInt8]
-
     typealias Failure = JSON.Error
 
     var shape: JSON.Shape { .optional(.string) }
@@ -23,7 +21,7 @@ extension GitHub.API.Reading.Text: JSON.Coding {
         return try JSON.String().parse(&input)
     }
 
-    func serialize(_ output: borrowing String?, into buffer: inout [UInt8]) throws(JSON.Error) {
+    func serialize(_ output: borrowing String?, into buffer: inout Buffer) throws(JSON.Error) {
         try JSON.Optional(JSON.String()).serialize(output, into: &buffer)
     }
 }

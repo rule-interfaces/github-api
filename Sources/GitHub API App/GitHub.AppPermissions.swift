@@ -1,4 +1,5 @@
 #if App
+    internal import Byte
     internal import GitHub_API
     internal import JSON
 
@@ -8,9 +9,8 @@
             let kept: JSON
             do throws(JSON.Error) {
                 self = try Self.coder.parse(stated.serialize())
-                var written: [Swift.UInt8] = []
-                try Self.coder.serialize(self, into: &written)
-                kept = try JSON.parse(Swift.String(decoding: written, as: Swift.UTF8.self))
+                let written: [Byte] = try Self.coder.serialize(self)
+                kept = try JSON.parse(written)
             } catch {
                 throw .permission("a permission is not one GitHub knows: \(error)")
             }

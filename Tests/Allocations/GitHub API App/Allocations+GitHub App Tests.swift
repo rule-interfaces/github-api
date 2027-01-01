@@ -21,7 +21,7 @@
             Self.record("GitHub.App.Token.Coder.shape", expected: 2) { Benchmark.consume(GitHub.App.Token.Coder().shape) }
             let token = GitHub.App.Token(value: "a", expires: 1)
             Self.record("GitHub.App.Token.Coder.serialize(_:into:)", expected: 1) {
-                var bytes: [UInt8] = []
+                var bytes = GitHub.App.Token.Coder.Buffer()
                 bytes.reserveCapacity(1024)
                 do throws(JSON.Error) {
                     try GitHub.App.Token.coder.serialize(token, into: &bytes)

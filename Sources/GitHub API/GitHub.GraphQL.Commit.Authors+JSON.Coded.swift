@@ -19,6 +19,10 @@ extension GitHub.GraphQL.Commit.Authors {
 }
 
 extension GitHub.GraphQL.Commit.Authors.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.GraphQL.Commit.Authors
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.GraphQL.Commit.Authors {
@@ -32,7 +36,7 @@ extension GitHub.GraphQL.Commit.Authors.Coder {
         return authors
     }
 
-    public func serialize(_ output: borrowing GitHub.GraphQL.Commit.Authors, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.GraphQL.Commit.Authors, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize((GitHub.GraphQL.Commit.Authors.query, output.nodes), into: &buffer)
     }
 }

@@ -14,6 +14,10 @@ extension GitHub.GraphQL.Account {
 }
 
 extension GitHub.GraphQL.Account.Coder {
+    public typealias Input = JSON.Span.Stream
+    public typealias Output = GitHub.GraphQL.Account
+    public typealias Failure = JSON.Error
+
     public var shape: JSON.Shape { object.shape }
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> GitHub.GraphQL.Account {
@@ -24,7 +28,7 @@ extension GitHub.GraphQL.Account.Coder {
         return GitHub.GraphQL.Account(id: .init(output.1), login: .init(output.2), kind: kind)
     }
 
-    public func serialize(_ output: borrowing GitHub.GraphQL.Account, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing GitHub.GraphQL.Account, into buffer: inout Buffer) throws(JSON.Error) {
         try object.serialize((output.kind.rawValue, output.id.underlying, output.login.underlying), into: &buffer)
     }
 }
