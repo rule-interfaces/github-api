@@ -2,6 +2,7 @@ import Byte
 import Coder
 import Git
 import GitHub_API
+import GitHub_API_Names
 import JSON
 import Tagged
 import Testing

@@ -1,4 +1,5 @@
 #if App
+    import GitHub_API_Names
     internal import Byte
     internal import File_System
     internal import GitHub_API

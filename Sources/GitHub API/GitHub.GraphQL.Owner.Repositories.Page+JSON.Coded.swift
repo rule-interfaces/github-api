@@ -1,4 +1,5 @@
 import Cardinal
+import GitHub_API_Names
 public import JSON
 import Tagged
 

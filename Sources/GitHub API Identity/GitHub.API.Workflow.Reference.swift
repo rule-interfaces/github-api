@@ -1,4 +1,5 @@
 #if Identity
+    public import GitHub_API_Names
     public import Git
     public import GitHub_API
 

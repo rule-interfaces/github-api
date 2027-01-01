@@ -1,4 +1,5 @@
 import Git
+import GitHub_API_Names
 import Testing
 
 @testable import GitHub_API
