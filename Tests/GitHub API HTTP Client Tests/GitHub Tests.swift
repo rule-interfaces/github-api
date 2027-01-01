@@ -4,9 +4,10 @@
     import HTTP
     import HTTP_Client
     import IETF_RFC_9110
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `GitHub Tests` {
         actor Asked {
             var targets: [Swift.String] = []

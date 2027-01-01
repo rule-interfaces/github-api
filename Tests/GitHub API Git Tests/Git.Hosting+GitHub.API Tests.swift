@@ -10,10 +10,11 @@
     import HTTP_Router
     import HTTP_Router_Interface
     import IETF_RFC_9110
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Time
 
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `Git.Hosting+GitHub.API Tests` {
         static let a = String(repeating: "a", count: 40)
         static let b = String(repeating: "b", count: 40)

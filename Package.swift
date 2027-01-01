@@ -77,6 +77,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(url: "https://github.com/rule-codes/thread", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -731,6 +732,7 @@ let package = Package(
                 .product(name: "HTTP Router", package: "http-router", condition: .when(traits: ["CLI"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["CLI"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["CLI"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["CLI"])),
             ]
         ),
         .testTarget(
@@ -748,6 +750,7 @@ let package = Package(
                 .product(name: "HTTP Router Interface", package: "http-router", condition: .when(traits: ["Git"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Git"])),
                 .product(name: "Time", package: "time", condition: .when(traits: ["Git"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Git"])),
             ]
         ),
         .testTarget(
@@ -760,6 +763,7 @@ let package = Package(
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
         .testTarget(
@@ -799,6 +803,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "Operation Walk", package: "operation"),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

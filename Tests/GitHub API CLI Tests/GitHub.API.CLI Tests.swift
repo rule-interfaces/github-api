@@ -4,6 +4,7 @@
     import HTTP
     import HTTP_Router
     import IETF_RFC_9110
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension GitHub.API.CLI {
@@ -65,7 +66,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `gh is asked with the method, the header fields, the path and the body`() async throws {
             let echo = Self.shell(#"printf 'HTTP/2.0 200 OK\n\n'; echo "$1 $2 $3 $4 $5 $6 $7"; cat "$8""#)
             let response = try await echo.send(Self.request(#"{"a":1}"#))
@@ -73,7 +74,7 @@
             #expect(Self.text(response.content) == "api -i --method POST -H Accept: application/json --input\n{\"a\":1}")
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a streamed answer keeps its status and body`() async throws {
             let answered = Self.shell(#"printf 'HTTP/2.0 201 Created\n\nmade'"#)
             let response = try await answered.stream(Self.request())
@@ -81,7 +82,7 @@
             #expect(response.status.code == 201)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `gh that writes no response says why`() async {
             await #expect(throws: GitHub.API.CLI.Error.exit("gh api POST repos/o/r/issues exited 1 and wrote no response: no auth\n")) {
                 try await Self.shell("echo 'no auth' >&2; exit 1").send(Self.request())
@@ -91,7 +92,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `gh's interface is sent through the same command`() async {
             await #expect(throws: GitHub.Failure.unreachable) {
                 _ = try await GitHub.Path(GitHub.API.CLI(command: ["false"]).api).repos("o", "r").get()
@@ -100,7 +101,7 @@
     }
 
     extension GitHub.API.CLI.Test.Unit {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a request that carries a token is not sent, so no command line holds it`() async throws {
             let github = GitHub.API.CLI(command: ["false"])
             let request = HTTP.Router.Request(

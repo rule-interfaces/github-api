@@ -5,6 +5,7 @@
     import HTTP_Client
     import IETF_RFC_3986
     import IETF_RFC_9110
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension GitHub.API {
@@ -15,7 +16,7 @@
     extension GitHub.API.Client {
         static func field(_ name: Swift.String) -> IETF.RFC.`9110`.Field.Name { .init(unchecked: name) }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the API is asked with the token and version, and OAuth's pages without them`() async throws {
             let http = HTTP.Client.answered { request in
                 let login = request.target.reference?.contains("/login/oauth/") == true

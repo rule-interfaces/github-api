@@ -6,6 +6,7 @@ import HTTP_Router_Interface
 import IETF_RFC_9110
 import Interface
 import Interface_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension GitHub.API.Webhook {
@@ -31,7 +32,7 @@ extension GitHub.API.Webhook.Test.Integration {
         })
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a signed delivery printed by the webhook's router is answered by the served interface`() async throws {
         let pushes = Interface.Recording<GitHub.API.Webhook.Push>()
         let signature = GitHub.API.Webhook.Signature(of: Array(Self.payload.utf8), secret: Self.secret)
@@ -47,7 +48,7 @@ extension GitHub.API.Webhook.Test.Integration {
         )
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a delivery whose body was changed is refused and reaches no one`() async throws {
         let pushes = Interface.Recording<GitHub.API.Webhook.Push>()
         let signature = GitHub.API.Webhook.Signature(of: Array(Self.payload.utf8), secret: Self.secret)
@@ -57,7 +58,7 @@ extension GitHub.API.Webhook.Test.Integration {
         #expect(pushes.isEmpty)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a delivery posted where a product mounts the webhook is answered, and another method is not allowed`() async throws {
         let pushes = Interface.Recording<GitHub.API.Webhook.Push>()
         let signature = GitHub.API.Webhook.Signature(of: Array(Self.payload.utf8), secret: Self.secret)

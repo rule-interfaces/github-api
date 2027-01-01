@@ -1,4 +1,5 @@
 import GitHub_API
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
@@ -13,7 +14,7 @@ struct `GitHub.API Tests` {
         #expect(MemoryLayout<GitHub.API>.size <= MemoryLayout<Int>.size)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a client is made and called on a thread of the cooperative pool`() async throws {
         let github = await GitHub.Path(Self.made())
         await #expect(throws: GitHub.Failure.self) { try await github.repos("rule-codes", "interface").get() }

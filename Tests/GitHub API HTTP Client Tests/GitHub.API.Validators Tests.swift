@@ -6,10 +6,11 @@
     import HTTP_Client
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension GitHub.API.Validators {
-        @Suite(.timeLimit(.minutes(1)))
+        @Suite(.hang)
         struct Revalidating {}
     }
 
@@ -19,7 +20,7 @@
             let tags = Mutex<[Swift.String?]>([])
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `a second identical read sends If-None-Match and gives back the kept answer on 304`() async throws {
             let sent = Sent()
             let http = HTTP.Client.answered { request in
@@ -46,7 +47,7 @@
             #expect(validators.count == 1 as Cardinal)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `a write is sent as it is and keeps nothing`() async throws {
             let sent = Sent()
             let http = HTTP.Client.answered { request in
