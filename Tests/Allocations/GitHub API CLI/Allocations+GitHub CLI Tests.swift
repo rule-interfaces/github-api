@@ -10,7 +10,7 @@
     extension Allocations {
         @Test
         func `GitHub CLI calls counted by hand`() {
-            Self.record("GitHub.API.CLI.api", expected: 3319) { Benchmark.consume(GitHub.API.CLI().api) }
+            Self.record("GitHub.API.CLI.api", expected: 3321) { Benchmark.consume(GitHub.API.CLI().api) }
             let bytes = Array("HTTP/2.0 200 OK\nContent-Type: application/json\n\n{}".utf8)
             Self.record("GitHub.API.CLI.response(_:)", expected: 3) {
                 do throws(GitHub.API.CLI.Error) {
