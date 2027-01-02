@@ -1,5 +1,6 @@
 import Git
 import GitHub_API_Names
+import GitHub_API_Test_Support
 import Testing
 
 @testable import GitHub_API
@@ -148,5 +149,13 @@ struct `GitHub.API.Webhook Tests` {
         #expect(GitHub.API.Workflow.Run.Log.Failure(log: "all passed") == nil)
         let bare = #"Test "adds" recorded an issue at A.swift:3"#
         #expect(GitHub.API.Workflow.Run.Log.Failure.reported(bare[...]) == #"Test "adds": A.swift:3"#)
+    }
+}
+
+extension `GitHub.API.Webhook Tests` {
+    @Test
+    func `a delivery is read back through the webhook's router`() throws {
+        let signature = try #require(GitHub.API.Webhook.Signature("sha256=" + String(repeating: "0", count: 64)))
+        #expect(try GitHub.API.Webhook.Laws.reads(.deliver(.init("{}", signature: signature, event: .push))))
     }
 }

@@ -3,6 +3,7 @@ import Coder
 import Git
 import GitHub_API
 import GitHub_API_Names
+import GitHub_API_Test_Support
 import JSON
 import Tagged
 import Testing
@@ -19,7 +20,7 @@ struct `GitHub.GraphQL Tests` {
         let request = try GitHub.GraphQL.router.request(for: call)
         #expect(request.method == .post && request.target.reference == "/graphql")
         #expect(try GitHub.GraphQL.router.call(for: request) == call)
-        return String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+        return String(decoding: request.content ?? [], as: UTF8.self)
     }
 
     @Test
@@ -143,5 +144,17 @@ struct `GitHub.GraphQL Tests` {
         await #expect(throws: GitHub.Failure.query([.init(message: "No node.", type: "NOT_FOUND")])) {
             try await Self.answering(#"{"data":{"nodes":[null]},"errors":[{"type":"NOT_FOUND","message":"No node."}]}"#).authors(request)
         }
+    }
+}
+
+extension `GitHub.GraphQL Tests` {
+    @Test
+    func `a call is read back through the query router`() throws {
+        #expect(try GitHub.GraphQL.Laws.reads(.add(.init(project: "PVT_1", content: "I_1"))))
+    }
+
+    @Test
+    func `a query is read back as itself by its coder`() throws {
+        #expect(try GitHub.GraphQL.Laws.reads(GitHub.GraphQL.Owner.Repositories(owner: "rule-codes")))
     }
 }
