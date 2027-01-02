@@ -1,4 +1,5 @@
 import GitHub_API
+import GitHub_API_Test_Support
 import IETF_RFC_3986
 import IETF_RFC_7636
 import Testing
@@ -12,7 +13,7 @@ struct `GitHub.API.OAuth Tests` {
         #expect(request.method == .post && request.target.reference == "/login/oauth/access_token")
         #expect(request.headers[.init(unchecked: "Accept")].first?.text == "application/json")
         #expect(try GitHub.API.OAuth.API.router.call(for: request) == .exchange(exchange))
-        return String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+        return String(decoding: request.content ?? [], as: UTF8.self)
     }
 
     @Test
@@ -61,5 +62,12 @@ struct `GitHub.API.OAuth Tests` {
             )
             await #expect(throws: GitHub.Failure.forbidden(denial)) { try await github.exchange(.init(client: "c", secret: "s", code: "x")) }
         }
+    }
+}
+
+extension `GitHub.API.OAuth Tests` {
+    @Test
+    func `a code's exchange is read back through its own router`() throws {
+        #expect(try GitHub.API.OAuth.API.Laws.reads(.exchange(.init(client: "c", secret: "s", code: "x"))))
     }
 }
