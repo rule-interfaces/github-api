@@ -1,6 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import GitHub_API
+    import GitHub_API_Names
     import HTTP
     import HTTP_Router
     import IETF_RFC_3986
