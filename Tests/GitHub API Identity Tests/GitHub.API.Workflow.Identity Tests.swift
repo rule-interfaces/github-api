@@ -1,9 +1,9 @@
 #if Identity
-    import GitHub_API_Names
     import Byte
     import Git
     import GitHub_API
     import GitHub_API_Identity
+    import GitHub_API_Names
     import HTTP
     import HTTP_Client
     import IETF_RFC_7517

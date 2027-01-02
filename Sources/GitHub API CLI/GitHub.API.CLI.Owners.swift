@@ -1,6 +1,6 @@
 #if CLI
-    public import GitHub_API_Names
     public import GitHub_API
+    public import GitHub_API_Names
     internal import Tagged
 
     extension GitHub.API.CLI {

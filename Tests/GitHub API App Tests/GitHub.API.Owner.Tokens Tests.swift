@@ -1,7 +1,7 @@
 #if App && HTTPClient
-    import GitHub_API_Names
     import Byte
     import GitHub_API
+    import GitHub_API_Names
     @testable import GitHub_API_App
     import HTTP
     import HTTP_Client

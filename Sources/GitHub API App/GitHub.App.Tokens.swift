@@ -1,8 +1,8 @@
 #if App && HTTPClient
-    public import GitHub_API_Names
     public import File_System
     public import GitHub_API
     import GitHub_API_HTTP_Client
+    public import GitHub_API_Names
     public import HTTP
     public import HTTP_Client
     import HTTP_Client_Interface

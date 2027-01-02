@@ -1,6 +1,6 @@
 #if App && HTTPClient
-    import GitHub_API_Names
     import GitHub_API
+    import GitHub_API_Names
 
     extension GitHub.App.Tokens {
         struct Held: Swift.Hashable {

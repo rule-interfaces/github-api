@@ -1,9 +1,9 @@
 #if App && Git && HTTPClient
-    import GitHub_API_Names
     import Byte
     import Cardinal
     import File_System
     import Git
+    import GitHub_API_Names
     import Git_Hosting
     import GitHub_API_Test_Support
     @testable import GitHub_API_App

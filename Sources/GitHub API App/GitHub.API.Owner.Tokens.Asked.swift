@@ -1,7 +1,7 @@
 #if App && HTTPClient
-    import GitHub_API_Names
     import Byte
     import GitHub_API
+    import GitHub_API_Names
     import HTTP
     import IETF_RFC_9110
     import JSON
